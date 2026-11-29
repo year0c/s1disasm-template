@@ -17,6 +17,8 @@ PSG_Sample_Rate:	equ Z80_Clock/16
 vdp_data_port:		equ $C00000
 vdp_control_port:	equ $C00004
 vdp_counter:		equ $C00008
+VDP_data_port:		equ vdp_data_port
+VDP_control_port: 	equ vdp_control_port
 psg_input:		equ $C00011
 debug_reg:		equ $C0001C
 
@@ -301,7 +303,9 @@ shoetime:		equ $34					; time left for speed shoes (2 bytes)
 angleright:		equ $36					; angle of floor on Sonic's right side
 angleleft:		equ $37					; angle of floor on Sonic's left side
 sticktoconvex:		equ $38					; flag set while running on an SBZ gear
-;unused:		equ $39					; unused by Sonic
+spindash_flag:		equ $39					; Spin Dash flag
+spindash_count:		equ $3A					; Spin Dash rev counter
+spindash_decay:		equ $3B					; Spin Dash rev decay timer
 restartime:		equ $3A					; time left before level restarts after dying (2 bytes)
 jumping:		equ $3C					; flag set while Sonic is jumping
 standonobject:		equ $3D					; object index Sonic stands on
@@ -619,7 +623,7 @@ ArtTile_HUDTimeSecs:		equ ArtTile_HUD+$2C
 ArtTile_HUDRings:		equ ArtTile_HUD+$30
 
 ArtTile_Sonic:			equ $780
-ArtTile_Points:			equ $797
+ArtTile_Points:			equ $79E
 ArtTile_Lamppost:		equ $7A0
 ArtTile_Ring:			equ $7B2
 ArtTile_Lives_Counter:		equ $7D4

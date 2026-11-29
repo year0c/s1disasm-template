@@ -317,6 +317,7 @@ Sonic_Water:
 
 ; Obj01_MdNormal:
 Sonic_MdNormal:	; While Sonic is on the ground and not rolling
+		bsr.w	Sonic_SpinDash
 		bsr.w	Sonic_Jump				; check if we need to jump
 		bsr.w	Sonic_SlopeResistWalk			; handle resistance from running up slopes
 		bsr.w	Sonic_Move				; handle Sonic's left/right movement
@@ -330,6 +331,7 @@ Sonic_MdNormal:	; While Sonic is on the ground and not rolling
 
 ; Obj01_MdJump:
 Sonic_MdJump:	; While Sonic is in the air but not rolling
+		bclr	#0,spindash_flag(a0)			; clear Spin Dash flag 
 		bsr.w	Sonic_JumpHeight			; handle Sonic's jump height based on whether the jump button is still held
 		bsr.w	Sonic_JumpDirection			; handle midair direction adjustments while jumping
 		bsr.w	Sonic_LevelBound			; make sure Sonic stays within level bounds and handle bottomless pits
@@ -359,6 +361,7 @@ Sonic_MdRoll:	; While Sonic is on the ground and rolling
 
 ; Obj01_MdJump2:
 Sonic_MdJump2:	; While Sonic is in the air and rolling (usually, but not limited to, jumping)
+		bclr	#0,spindash_flag(a0)			; clear Spin Dash flag 
 		bsr.w	Sonic_JumpHeight			; handle Sonic's jump height based on whether the jump button is still held
 		bsr.w	Sonic_JumpDirection			; handle midair direction adjustments while jumping
 		bsr.w	Sonic_LevelBound			; make sure Sonic stays within level bounds and handle bottomless pits
@@ -419,7 +422,7 @@ Sonic_Move:
 		lea	(v_objspace).w,a1			; load object space
 		lea	(a1,d0.w),a1				; load stood-on object
 		tst.b	obStatus(a1)				; does the object block Sonic's balancing animation?
-		bmi.s	Sonic_LookUp				; if yes, skip over balance check
+		bmi.w	Sonic_LookUp				; if yes, skip over balance check
 
 		moveq	#0,d1					; clear d1
 		move.b	obActWid(a1),d1				; get physical width of stood-on object
@@ -432,21 +435,35 @@ Sonic_Move:
 		blt.s	.leftbalance				; if yes, branch
 		cmp.w	d2,d1					; is Sonic within 4px of the object's right edge?
 		bge.s	.rightbalance				; if yes, branch
-		bra.s	Sonic_LookUp				; skip over (no balancing)
+		bra.w	Sonic_LookUp				; skip over (no balancing)
 ; ===========================================================================
 
 ; Sonic_Balance:
 .chkbalance:
 		jsr	(ObjFloorDist).l			; get distance of Sonic to nearest floor
 		cmpi.w	#12,d1					; is he within 12px to floor?
-		blt.s	Sonic_LookUp				; if yes, don't do balance animation (would look awkward)
+		blt.w	Sonic_LookUp				; if yes, don't do balance animation (would look awkward)
 		cmpi.b	#3,angleright(a0)			; is Sonic at the right edge of the floor?
 		bne.s	.chkleftedge				; if not, check for the left edge
+
+.groundrightbalance:
+        bclr    #status_xflip_bit,obStatus(a0)
+        move.w  obX(a0),-(sp)       ; save Sonic's X
+        subq.w  #6,obX(a0)          ; probe 6 pixels toward right edge
+        jsr     (ObjFloorDist).l
+        move.w  (sp)+,d3
+        move.w  d3,obX(a0)          ; restore Sonic's X
+        cmpi.w  #12,d1
+        bge.s   .balance2
+        bra.s   .balance1
 
 ; loc_12F5A:
 .rightbalance:
 		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (make Sonic face right)
-		bra.s	.balance				; do balance animation
+		addq.w  #8,d2
+        cmp.w   d2,d1
+        bge.s   .balance2
+        bra.s   .balance1
 ; ===========================================================================
 
 ; loc_12F62:
@@ -454,20 +471,38 @@ Sonic_Move:
 		cmpi.b	#3,angleleft(a0)			; is Sonic at the left edge of the floor?
 		bne.s	Sonic_LookUp				; if not, branch (no balancing)
 
+.groundleftbalance:
+        bset    #status_xflip_bit,obStatus(a0)
+        move.w  obX(a0),-(sp)       ; save Sonic's X
+        addq.w  #6,obX(a0)          ; probe 6 pixels toward left edge
+        jsr     (ObjFloorDist).l
+        move.w  (sp)+,d3
+        move.w  d3,obX(a0)          ; restore Sonic's X
+        cmpi.w  #12,d1
+        bge.s   .balance2
+
 ; loc_12F6A:
 .leftbalance:
 		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (make Sonic face left)
+        cmpi.w  #-4,d1
+        blt.s   .balance2
+.balance1:
+        move.b  #id_Balance,obAnim(a0)
+        bra.w   Sonic_ResetScr
 
-; loc_12F70:
-.balance:
-		move.b	#id_Balance,obAnim(a0)			; use "balancing" animation
-		bra.s	Sonic_ResetScr				; prevent looking up/down
+.balance2:
+        move.b  #id_Balance2,obAnim(a0)
+        bra.w   Sonic_ResetScr
 ; ===========================================================================
 
 Sonic_LookUp:
 		btst	#bitUp,(v_jpadhold2).w			; is up being held?
 		beq.s	Sonic_Duck				; if not, check for ducking instead
 		move.b	#id_LookUp,obAnim(a0)			; use "looking up" animation
+		addq.b	#1,(v_cam_y_delay).w			; add 1 to camera Y delay
+		cmpi.b	#120,(v_cam_y_delay).w			; did we reach target wait time of 120 frames (2 seconds)?
+		blo.s	Sonic_ResetScr_Part2			; if not, branch
+		move.b	#120,(v_cam_y_delay).w			; cap wait time
 		cmpi.w	#$C8,(v_lookshift).w			; has camera already fully moved up?
 		beq.s	Sonic_CheckDpadLetGo			; if yes, don't move it up further
 		addq.w	#2,(v_lookshift).w			; move camera up further
@@ -479,6 +514,10 @@ Sonic_Duck:
 		btst	#bitDn,(v_jpadhold2).w			; is down being held?
 		beq.s	Sonic_ResetScr				; if not, branch
 		move.b	#id_Duck,obAnim(a0)			; use "ducking" animation
+		addq.b	#1,(v_cam_y_delay).w			; add 1 to camera Y delay
+		cmpi.b	#120,(v_cam_y_delay).w			; did we reach target wait time of 120 frames (2 seconds)?
+		blo.s	Sonic_ResetScr_Part2			; if not, branch
+		move.b	#120,(v_cam_y_delay).w			; cap wait time
 		cmpi.w	#8,(v_lookshift).w			; has camera already fully moved down?
 		beq.s	Sonic_CheckDpadLetGo			; if yes, branch
 		subq.w	#2,(v_lookshift).w			; move camera down further
@@ -487,6 +526,9 @@ Sonic_Duck:
 
 ; Obj01_ResetScr:
 Sonic_ResetScr:
+		clr.b	(v_cam_y_delay).w			; reset camera Y delay timer
+
+Sonic_ResetScr_Part2:
 		cmpi.w	#$60,(v_lookshift).w			; is screen in its default position?
 		beq.s	Sonic_CheckDpadLetGo			; if yes, branch
 		bcc.s	.resetdown				; does camera need to go back down? if yes, branch
@@ -829,6 +871,16 @@ Sonic_RollSlowdownDone:
 
 ; loc_131CC:
 Sonic_AngledRollSpeed:
+ 		cmpi.w	#$60,(v_lookshift).w			; is vertical camera shift already at base value?
+		beq.s	.y_cam_reset_end			; if yes, branch
+		bhs.s	.y_cam_pull_up				; is camera offset downwards? if yes, branch
+		addq.w	#2,(v_lookshift).w			; pull camera back down
+		bra.s	.y_cam_reset_end			; branch over
+
+	.y_cam_pull_up:
+		subq.w	#2,(v_lookshift).w			; pull camera back up
+
+	.y_cam_reset_end:
 	if FixBugs
 		; Sonic 1 does not reset the camera to its default position when
 		; rolling. This oversight was corrected in Sonic 2.
@@ -1148,18 +1200,20 @@ Sonic_Roll:
 		tst.b	(f_slidemode).w				; is Sonic currently on a water slide?
 		bne.s	.noroll					; if yes, don't allow rolling
 
+		move.b	(v_jpadhold2).w,d0			; get held buttons
+		andi.b	#btnL+btnR,d0				; is left/right being held?
+		bne.s	.noroll					; if yes, prevent rolling (some kind of fat-fingering convenience feature?)
+		btst	#bitDn,(v_jpadhold2).w			; is down being held?
+		beq.s	.noroll					; if not, branch
+
 		move.w	obInertia(a0),d0			; get Sonic's current ground speed
 		bpl.s	.ispositive				; is it positive? if yes, branch
 		neg.w	d0					; otherwise, make it positive
 ; loc_13392:
 .ispositive:
-		cmpi.w	#$80,d0					; is Sonic moving at $80 speed or faster?
-		blo.s	.noroll					; if not, branch
-		move.b	(v_jpadhold2).w,d0			; get held buttons
-		andi.b	#btnL+btnR,d0				; is left/right being held?
-		bne.s	.noroll					; if yes, prevent rolling (some kind of fat-fingering convenience feature?)
-		btst	#bitDn,(v_jpadhold2).w			; is down being held?
-		bne.s	Sonic_ChkRoll				; if yes, branch
+		cmpi.w	#$100,d0				; is Sonic moving at $100 speed or faster?
+		bhi.s	Sonic_ChkRoll				; if yes, branch
+		move.b	#id_Duck,obAnim(a0)			; use "ducking" animation
 
 ; Obj01_NoRoll:
 .noroll:
@@ -1183,7 +1237,7 @@ Sonic_ChkRoll:
 		; Sonic_Animate doesn't take effect until one frame later, causing
 		; him to briefly enter his standing animation when at a stop. We'll
 		; fix this by forcing him into his first rolling frame.
-		move.b	#fr_Roll1,obFrame(a0)			; force Sonic into his first rolling frame
+		move.b	#$3D,obFrame(a0)			; force Sonic into his first rolling frame
 	endif
 		addq.w	#sonic_height-sonic_roll_height,obY(a0)	; adjust Y-position to align Sonic to the floor
 		move.w	#sfx_Roll,d0				; set rolling sound
@@ -2129,7 +2183,8 @@ Sonic_Animate:
 		moveq	#0,d1					; clear d1
 		move.b	obAniFrame(a0),d1			; load current frame number
 		move.b	1(a1,d1.w),d0				; read sprite number from script
-		bmi.s	.end_FF					; if animation is complete, branch
+		cmpi.b	#afChange,d0		; MJ: is it a flag from FD to FF?
+		bhs.s	.end_FF			; MJ: if so, branch to flag routines
 
 ; SAnim_Next:
 .next:
@@ -2212,23 +2267,21 @@ Sonic_Animate:
 
 ; loc_13A9C:
 .nomodspeed:
-		lea	(SonAni_Run).l,a1			; use running animation
-		cmpi.w	#$600,d2				; is Sonic at running speed?
-		bhs.s	.running				; if yes, branch
-
-		lea	(SonAni_Walk).l,a1			; use walking animation instead
-		move.b	d0,d1					; make octant modifier a multiple of 3
-		lsr.b	#1,d1					; (0, 3, 6, 9)
-		add.b	d1,d0					; this accounts for 6 total walking frames (Sonic 2 would change this to support 8)
+        lea     (SonAni_Run).l,a1       ; use running animation
+        cmpi.w  #$600,d2                ; is Sonic at running speed?
+        bhs.s   .running
+        lea     (SonAni_Walk).l,a1      ; otherwise, use walking animation
+        add.b   d0,d0                   ; walking: first doubling
 
 ; loc_13AB4:
 .running:
-		add.b	d0,d0					; multiply octant modifier by 2
-		move.b	d0,d3					; (becomes multiple of 4 for running (0, 4, 8, 12), multiple of 6 for walking (0, 6, 12, 18))
-		neg.w	d2					; make speed negative
-		addi.w	#$800,d2				; add a significant amount of speed (-$600+$800 >> 8 would result in a frame interval of 2)
-		bpl.s	.belowmax				; if result is positive, use that as frame interval
-		moveq	#0,d2					; otherwise, set max animation speed
+        add.b   d0,d0                   ; running: 2*d0; walking: 4*d0
+        move.b  d0,d3
+
+        neg.w   d2                      ; make speed negative
+        addi.w  #$800,d2                ; add a significant amount of speed
+        bpl.s   .belowmax               ; if result is positive, use that as frame interval
+        moveq   #0,d2                   ; otherwise, set max animation speed
 
 ; loc_13AC2:
 .belowmax:
@@ -2308,50 +2361,23 @@ Sonic_Animate:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Sonic graphics loading subroutine (DPLC - Dynamic Pattern Load Cues)
+; Sonic DPLC loading subroutine
 ; ---------------------------------------------------------------------------
 
 ; LoadSonicDynPLC:
 Sonic_LoadGfx:
-		moveq	#0,d0
-		move.b	obFrame(a0),d0				; load frame number
-		cmp.b	(v_sonframenum).w,d0			; has frame changed?
-		beq.s	.nochange				; if not, branch (nothing to do)
-
-		move.b	d0,(v_sonframenum).w			; remember new frame ID
-		lea	(SonicDynPLC).l,a2			; load PLC script
-		add.w	d0,d0					; double current frame for word-based indexing
-		adda.w	(a2,d0.w),a2				; find relevant DPLC definition for new frame
-		moveq	#0,d1					; clear d1
-		move.b	(a2)+,d1				; read "number of entries" value
-		subq.b	#1,d1					; subtract by 1 for first iteration
-		bmi.s	.nochange				; if this was an empty entry, nothing to do, branch
-
-		lea	(v_sgfx_buffer).w,a3			; load Sonic's graphics transfer buffer
-		move.b	#1,(f_sonframechg).w			; set flag for VBlank to update Sonic graphics via DMA
-
-; SPLC_ReadEntry:
-.readentry:
-		moveq	#0,d2					; clear d2
-		move.b	(a2)+,d2				; read next byte of DPLC entry
-		move.w	d2,d0					; copy to d0
-		lsr.b	#4,d0					; shift out lower nybble, upper nybble is number of tiles
-		lsl.w	#8,d2					; shift value into upper byte of word
-		move.b	(a2)+,d2				; read next byte of DPLC entry
-		lsl.w	#5,d2					; multiply by $20 (tile_size)
-		lea	(Art_Sonic).l,a1			; load Sonic's uncompressed graphics
-		adda.l	d2,a1					; add offset for current DPLC entry
-
-; SPLC_LoadTile:
-.loadtile:
-		movem.l	(a1)+,d2-d6/a4-a6			; copy a full tile's worth of data to 8 different registers
-		movem.l	d2-d6/a4-a6,(a3)			; write them to Sonic's graphics transfer buffer
-		lea	tile_size(a3),a3			; go to next tile
-		dbf	d0,.loadtile				; repeat for number of tiles
-		dbf	d1,.readentry				; repeat for number of entries
-
-; locret_13C96:
-.nochange:
+		move.b	obFrame(a0),d0				; get Sonic's current frame
+		cmp.b	(v_sonframenum).w,d0			; has the frame changed?
+		beq.s	.end					; if not, nothing to do
+		move.b	d0,(v_sonframenum).w			; update cached frame number
+		lea	(SonicDynPLC).l,a2			; load Sonic DPLC table
+		move.w	#ArtTile_Sonic*tile_size,d4		; starting VRAM tile
+		move.l	#Art_Sonic,d6				; base Sonic art pointer
+		jmp	(LoadDynPLC).l				; load DPLC
+.end:
 		rts						; return
 ; End of function Sonic_LoadGfx
 ; ===========================================================================
+
+
+        include "sub SpinDash.asm"

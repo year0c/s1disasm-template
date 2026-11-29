@@ -1,605 +1,1538 @@
-; ---------------------------------------------------------------------------
-; Uncompressed graphics loading array for Sonic
-; ---------------------------------------------------------------------------
-SonicDynPLC_internal:	mappingsTable
-	mappingsTableEntry.w	SonPLC_Null
-	mappingsTableEntry.w	SonPLC_Stand
-	mappingsTableEntry.w	SonPLC_Wait1
-	mappingsTableEntry.w	SonPLC_Wait2
-	mappingsTableEntry.w	SonPLC_Wait3
-	mappingsTableEntry.w	SonPLC_LookUp
-	mappingsTableEntry.w	SonPLC_Walk11
-	mappingsTableEntry.w	SonPLC_Walk12
-	mappingsTableEntry.w	SonPLC_Walk13
-	mappingsTableEntry.w	SonPLC_Walk14
-	mappingsTableEntry.w	SonPLC_Walk15
-	mappingsTableEntry.w	SonPLC_Walk16
-	mappingsTableEntry.w	SonPLC_Walk21
-	mappingsTableEntry.w	SonPLC_Walk22
-	mappingsTableEntry.w	SonPLC_Walk23
-	mappingsTableEntry.w	SonPLC_Walk24
-	mappingsTableEntry.w	SonPLC_Walk25
-	mappingsTableEntry.w	SonPLC_Walk26
-	mappingsTableEntry.w	SonPLC_Walk31
-	mappingsTableEntry.w	SonPLC_Walk32
-	mappingsTableEntry.w	SonPLC_Walk33
-	mappingsTableEntry.w	SonPLC_Walk34
-	mappingsTableEntry.w	SonPLC_Walk35
-	mappingsTableEntry.w	SonPLC_Walk36
-	mappingsTableEntry.w	SonPLC_Walk41
-	mappingsTableEntry.w	SonPLC_Walk42
-	mappingsTableEntry.w	SonPLC_Walk43
-	mappingsTableEntry.w	SonPLC_Walk44
-	mappingsTableEntry.w	SonPLC_Walk45
-	mappingsTableEntry.w	SonPLC_Walk46
-	mappingsTableEntry.w	SonPLC_Run11
-	mappingsTableEntry.w	SonPLC_Run12
-	mappingsTableEntry.w	SonPLC_Run13
-	mappingsTableEntry.w	SonPLC_Run14
-	mappingsTableEntry.w	SonPLC_Run21
-	mappingsTableEntry.w	SonPLC_Run22
-	mappingsTableEntry.w	SonPLC_Run23
-	mappingsTableEntry.w	SonPLC_Run24
-	mappingsTableEntry.w	SonPLC_Run31
-	mappingsTableEntry.w	SonPLC_Run32
-	mappingsTableEntry.w	SonPLC_Run33
-	mappingsTableEntry.w	SonPLC_Run34
-	mappingsTableEntry.w	SonPLC_Run41
-	mappingsTableEntry.w	SonPLC_Run42
-	mappingsTableEntry.w	SonPLC_Run43
-	mappingsTableEntry.w	SonPLC_Run44
-	mappingsTableEntry.w	SonPLC_Roll1
-	mappingsTableEntry.w	SonPLC_Roll2
-	mappingsTableEntry.w	SonPLC_Roll3
-	mappingsTableEntry.w	SonPLC_Roll4
-	mappingsTableEntry.w	SonPLC_Roll5
-	mappingsTableEntry.w	SonPLC_Warp1
-	mappingsTableEntry.w	SonPLC_Warp2
-	mappingsTableEntry.w	SonPLC_Warp3
-	mappingsTableEntry.w	SonPLC_Warp4
-	mappingsTableEntry.w	SonPLC_Stop1
-	mappingsTableEntry.w	SonPLC_Stop2
-	mappingsTableEntry.w	SonPLC_Duck
-	mappingsTableEntry.w	SonPLC_Balance1
-	mappingsTableEntry.w	SonPLC_Balance2
-	mappingsTableEntry.w	SonPLC_Float1
-	mappingsTableEntry.w	SonPLC_Float2
-	mappingsTableEntry.w	SonPLC_Float3
-	mappingsTableEntry.w	SonPLC_Float4
-	mappingsTableEntry.w	SonPLC_Spring
-	mappingsTableEntry.w	SonPLC_Hang1
-	mappingsTableEntry.w	SonPLC_Hang2
-	mappingsTableEntry.w	SonPLC_Leap1
-	mappingsTableEntry.w	SonPLC_Leap2
-	mappingsTableEntry.w	SonPLC_Push1
-	mappingsTableEntry.w	SonPLC_Push2
-	mappingsTableEntry.w	SonPLC_Push3
-	mappingsTableEntry.w	SonPLC_Push4
-	mappingsTableEntry.w	SonPLC_Surf
-	mappingsTableEntry.w	SonPLC_BubStand
-	mappingsTableEntry.w	SonPLC_Death
-	mappingsTableEntry.w	SonPLC_Drown
-	mappingsTableEntry.w	SonPLC_Burnt
-	mappingsTableEntry.w	SonPLC_Shrink1
-	mappingsTableEntry.w	SonPLC_Shrink2
-	mappingsTableEntry.w	SonPLC_Shrink3
-	mappingsTableEntry.w	SonPLC_Shrink4
-	mappingsTableEntry.w	SonPLC_Shrink5
-	mappingsTableEntry.w	SonPLC_Float1
-	mappingsTableEntry.w	SonPLC_Float3
-	mappingsTableEntry.w	SonPLC_Injury
-	mappingsTableEntry.w	SonPLC_GetAir
-	mappingsTableEntry.w	SonPLC_WaterSlide
-
-SonPLC_Null:	dplcHeader
-SonPLC_Null_End
-
-SonPLC_Stand:	dplcHeader
-	dplcEntry	3, 0
-	dplcEntry	8, 3
-	dplcEntry	3, $B
-	dplcEntry	3, $E
-SonPLC_Stand_End
-
-SonPLC_Wait1:	dplcHeader
-	dplcEntry	6, $11
-	dplcEntry	6, $17
-	dplcEntry	3, $1D
-SonPLC_Wait1_End
-
-SonPLC_Wait2:	dplcHeader
-	dplcEntry	6, $20
-	dplcEntry	6, $17
-	dplcEntry	3, $1D
-SonPLC_Wait2_End
-
-SonPLC_Wait3:	dplcHeader
-	dplcEntry	6, $20
-	dplcEntry	6, $17
-	dplcEntry	3, $26
-SonPLC_Wait3_End
-
-SonPLC_LookUp:	dplcHeader
-	dplcEntry	9, $29
-	dplcEntry	3, $B
-	dplcEntry	3, $E
-SonPLC_LookUp_End
-
-SonPLC_Walk11:	dplcHeader
-	dplcEntry	8, $32
-	dplcEntry	6, $3A
-	dplcEntry	6, $40
-	dplcEntry	2, $46
-SonPLC_Walk11_End
-
-SonPLC_Walk12:	dplcHeader
-	dplcEntry	8, $32
-	dplcEntry	$C, $48
-SonPLC_Walk12_End
-
-SonPLC_Walk13:	dplcHeader
-	dplcEntry	6, $54
-	dplcEntry	9, $5A
-SonPLC_Walk13_End
-
-SonPLC_Walk14:	dplcHeader
-	dplcEntry	6, $54
-	dplcEntry	6, $63
-	dplcEntry	6, $69
-	dplcEntry	2, $6F
-SonPLC_Walk14_End
-
-SonPLC_Walk15:	dplcHeader
-	dplcEntry	6, $54
-	dplcEntry	$C, $71
-SonPLC_Walk15_End
-
-SonPLC_Walk16:	dplcHeader
-	dplcEntry	8, $32
-	dplcEntry	4, $7D
-	dplcEntry	6, $81
-SonPLC_Walk16_End
-
-SonPLC_Walk21:	dplcHeader
-	dplcEntry	6, $87
-	dplcEntry	6, $8D
-	dplcEntry	3, $93
-	dplcEntry	6, $96
-	dplcEntry	1, $9C
-SonPLC_Walk21_End
-
-SonPLC_Walk22:	dplcHeader
-	dplcEntry	6, $87
-	dplcEntry	2, $9D
-	dplcEntry	4, $9F
-	dplcEntry	6, $A3
-	dplcEntry	4, $A9
-	dplcEntry	1, $AD
-SonPLC_Walk22_End
-
-SonPLC_Walk23:	dplcHeader
-	dplcEntry	6, $AE
-	dplcEntry	2, $B4
-	dplcEntry	8, $B6
-	dplcEntry	3, $BE
-SonPLC_Walk23_End
-
-SonPLC_Walk24:	dplcHeader
-	dplcEntry	6, $C1
-	dplcEntry	4, $C7
-	dplcEntry	8, $CB
-	dplcEntry	3, $D3
-	dplcEntry	2, $D6
-SonPLC_Walk24_End
-
-SonPLC_Walk25:	dplcHeader
-	dplcEntry	6, $C1
-	dplcEntry	2, $D8
-	dplcEntry	8, $DA
-	dplcEntry	3, $E2
-SonPLC_Walk25_End
-
-SonPLC_Walk26:	dplcHeader
-	dplcEntry	6, $87
-	dplcEntry	2, $9D
-	dplcEntry	1, $93
-	dplcEntry	8, $E5
-	dplcEntry	3, $ED
-SonPLC_Walk26_End
-
-SonPLC_Walk31:	dplcHeader
-	dplcEntry	8, $F0
-	dplcEntry	6, $F8
-	dplcEntry	2, $FE
-	dplcEntry	6, $100
-SonPLC_Walk31_End
-
-SonPLC_Walk32:	dplcHeader
-	dplcEntry	8, $F0
-	dplcEntry	$C, $106
-SonPLC_Walk32_End
-
-SonPLC_Walk33:	dplcHeader
-	dplcEntry	6, $112
-	dplcEntry	9, $118
-SonPLC_Walk33_End
-
-SonPLC_Walk34:	dplcHeader
-	dplcEntry	6, $112
-	dplcEntry	6, $121
-	dplcEntry	2, $127
-	dplcEntry	6, $129
-SonPLC_Walk34_End
-
-SonPLC_Walk35:	dplcHeader
-	dplcEntry	6, $112
-	dplcEntry	$C, $12F
-SonPLC_Walk35_End
-
-SonPLC_Walk36:	dplcHeader
-	dplcEntry	8, $F0
-	dplcEntry	1, $106
-	dplcEntry	9, $13B
-SonPLC_Walk36_End
-
-SonPLC_Walk41:	dplcHeader
-	dplcEntry	6, $144
-	dplcEntry	2, $14A
-	dplcEntry	2, $14C
-	dplcEntry	9, $14E
-	dplcEntry	1, $157
-	dplcEntry	1, $158
-SonPLC_Walk41_End
-
-SonPLC_Walk42:	dplcHeader
-	dplcEntry	6, $144
-	dplcEntry	3, $159
-	dplcEntry	2, $15C
-	dplcEntry	2, $15E
-	dplcEntry	9, $160
-	dplcEntry	1, $157
-SonPLC_Walk42_End
-
-SonPLC_Walk43:	dplcHeader
-	dplcEntry	6, $169
-	dplcEntry	2, $16F
-	dplcEntry	9, $171
-	dplcEntry	2, $17A
-SonPLC_Walk43_End
-
-SonPLC_Walk44:	dplcHeader
-	dplcEntry	6, $17C
-	dplcEntry	3, $182
-	dplcEntry	2, $185
-	dplcEntry	8, $187
-	dplcEntry	3, $18F
-SonPLC_Walk44_End
-
-SonPLC_Walk45:	dplcHeader
-	dplcEntry	6, $17C
-	dplcEntry	2, $192
-	dplcEntry	9, $194
-	dplcEntry	2, $19D
-SonPLC_Walk45_End
-
-SonPLC_Walk46:	dplcHeader
-	dplcEntry	6, $144
-	dplcEntry	9, $19F
-	dplcEntry	2, $15E
-	dplcEntry	2, $1A8
-	dplcEntry	1, $157
-SonPLC_Walk46_End
-
-SonPLC_Run11:	dplcHeader
-	dplcEntry	6, $1AA
-	dplcEntry	$C, $1B0
-SonPLC_Run11_End
-
-SonPLC_Run12:	dplcHeader
-	dplcEntry	6, $54
-	dplcEntry	$C, $1BC
-SonPLC_Run12_End
-
-SonPLC_Run13:	dplcHeader
-	dplcEntry	6, $1AA
-	dplcEntry	$C, $1C8
-SonPLC_Run13_End
-
-SonPLC_Run14:	dplcHeader
-	dplcEntry	6, $54
-	dplcEntry	$C, $1D4
-SonPLC_Run14_End
-
-SonPLC_Run21:	dplcHeader
-	dplcEntry	6, $1E0
-	dplcEntry	2, $1E6
-	dplcEntry	$C, $1E8
-	dplcEntry	1, $1F4
-SonPLC_Run21_End
-
-SonPLC_Run22:	dplcHeader
-	dplcEntry	6, $1F5
-	dplcEntry	2, $1FB
-	dplcEntry	$C, $1FD
-SonPLC_Run22_End
-
-SonPLC_Run23:	dplcHeader
-	dplcEntry	6, $1E0
-	dplcEntry	2, $209
-	dplcEntry	$C, $20B
-	dplcEntry	1, $1F4
-SonPLC_Run23_End
-
-SonPLC_Run24:	dplcHeader
-	dplcEntry	6, $1F5
-	dplcEntry	2, $1FB
-	dplcEntry	$C, $217
-SonPLC_Run24_End
-
-SonPLC_Run31:	dplcHeader
-	dplcEntry	6, $223
-	dplcEntry	$C, $229
-SonPLC_Run31_End
-
-SonPLC_Run32:	dplcHeader
-	dplcEntry	6, $112
-	dplcEntry	$C, $235
-SonPLC_Run32_End
-
-SonPLC_Run33:	dplcHeader
-	dplcEntry	6, $223
-	dplcEntry	$C, $241
-SonPLC_Run33_End
-
-SonPLC_Run34:	dplcHeader
-	dplcEntry	6, $112
-	dplcEntry	$C, $24D
-SonPLC_Run34_End
-
-SonPLC_Run41:	dplcHeader
-	dplcEntry	6, $259
-	dplcEntry	2, $25F
-	dplcEntry	$C, $261
-	dplcEntry	1, $26D
-SonPLC_Run41_End
-
-SonPLC_Run42:	dplcHeader
-	dplcEntry	8, $26E
-	dplcEntry	$C, $276
-SonPLC_Run42_End
-
-SonPLC_Run43:	dplcHeader
-	dplcEntry	6, $259
-	dplcEntry	2, $282
-	dplcEntry	$C, $284
-	dplcEntry	1, $26D
-SonPLC_Run43_End
-
-SonPLC_Run44:	dplcHeader
-	dplcEntry	8, $26E
-	dplcEntry	$C, $290
-SonPLC_Run44_End
-
-SonPLC_Roll1:	dplcHeader
-	dplcEntry	$10, $29C
-SonPLC_Roll1_End
-
-SonPLC_Roll2:	dplcHeader
-	dplcEntry	$10, $2AC
-SonPLC_Roll2_End
-
-SonPLC_Roll3:	dplcHeader
-	dplcEntry	$10, $2BC
-SonPLC_Roll3_End
-
-SonPLC_Roll4:	dplcHeader
-	dplcEntry	$10, $2CC
-SonPLC_Roll4_End
-
-SonPLC_Roll5:	dplcHeader
-	dplcEntry	$10, $2DC
-SonPLC_Roll5_End
-
-SonPLC_Warp1:	dplcHeader
-	dplcEntry	$C, $2EC
-	dplcEntry	3, $2F8
-SonPLC_Warp1_End
-
-SonPLC_Warp2:	dplcHeader
-	dplcEntry	$10, $2FB
-SonPLC_Warp2_End
-
-SonPLC_Warp3:	dplcHeader
-	dplcEntry	$C, $30B
-	dplcEntry	3, $317
-SonPLC_Warp3_End
-
-SonPLC_Warp4:	dplcHeader
-	dplcEntry	$10, $31A
-SonPLC_Warp4_End
-
-SonPLC_Stop1:	dplcHeader
-	dplcEntry	6, $32A
-	dplcEntry	$C, $330
-SonPLC_Stop1_End
-
-SonPLC_Stop2:	dplcHeader
-	dplcEntry	6, $33C
-	dplcEntry	8, $342
-	dplcEntry	2, $34A
-	dplcEntry	1, $34C
-SonPLC_Stop2_End
-
-SonPLC_Duck:	dplcHeader
-	dplcEntry	2, $34D
-	dplcEntry	8, $34F
-	dplcEntry	3, $357
-	dplcEntry	1, $35A
-SonPLC_Duck_End
-
-SonPLC_Balance1:	dplcHeader
-	dplcEntry	3, $35B
-	dplcEntry	3, $35E
-	dplcEntry	$10, $361
-SonPLC_Balance1_End
-
-SonPLC_Balance2:	dplcHeader
-	dplcEntry	$C, $371
-	dplcEntry	8, $37D
-	dplcEntry	1, $71
-SonPLC_Balance2_End
-
-SonPLC_Float1:	dplcHeader
-	dplcEntry	8, $385
-	dplcEntry	4, $38D
-	dplcEntry	3, $391
-SonPLC_Float1_End
-
-SonPLC_Float2:	dplcHeader
-	dplcEntry	9, $394
-SonPLC_Float2_End
-
-SonPLC_Float3:	dplcHeader
-	dplcEntry	8, $39D
-	dplcEntry	1, $3A5
-	dplcEntry	4, $3A6
-SonPLC_Float3_End
-
-SonPLC_Float4:	dplcHeader
-	dplcEntry	8, $3AA
-	dplcEntry	4, $3B2
-	dplcEntry	3, $3B6
-SonPLC_Float4_End
-
-SonPLC_Spring:	dplcHeader
-	dplcEntry	$C, $3B9
-	dplcEntry	2, $3C5
-	dplcEntry	1, $3C7
-SonPLC_Spring_End
-
-SonPLC_Hang1:	dplcHeader
-	dplcEntry	$C, $3C8
-	dplcEntry	4, $3D4
-	dplcEntry	1, $3D8
-	dplcEntry	1, $3D9
-SonPLC_Hang1_End
-
-SonPLC_Hang2:	dplcHeader
-	dplcEntry	$C, $3DA
-	dplcEntry	4, $3E6
-	dplcEntry	1, $3EA
-	dplcEntry	1, $3EB
-SonPLC_Hang2_End
-
-SonPLC_Leap1:	dplcHeader
-	dplcEntry	9, $3EC
-	dplcEntry	2, $3F5
-	dplcEntry	6, $3F7
-	dplcEntry	2, $3FD
-	dplcEntry	1, $3FF
-SonPLC_Leap1_End
-
-SonPLC_Leap2:	dplcHeader
-	dplcEntry	9, $400
-	dplcEntry	2, $409
-	dplcEntry	6, $3F7
-	dplcEntry	2, $3FD
-	dplcEntry	1, $3FF
-SonPLC_Leap2_End
-
-SonPLC_Push1:	dplcHeader
-	dplcEntry	9, $40B
-	dplcEntry	8, $414
-SonPLC_Push1_End
-
-SonPLC_Push2:	dplcHeader
-	dplcEntry	9, $41C
-	dplcEntry	3, $425
-	dplcEntry	2, $428
-SonPLC_Push2_End
-
-SonPLC_Push3:	dplcHeader
-	dplcEntry	9, $42A
-	dplcEntry	8, $433
-SonPLC_Push3_End
-
-SonPLC_Push4:	dplcHeader
-	dplcEntry	9, $41C
-	dplcEntry	3, $43B
-	dplcEntry	2, $43E
-SonPLC_Push4_End
-
-SonPLC_Surf:	dplcHeader
-	dplcEntry	6, $440
-	dplcEntry	$C, $446
-SonPLC_Surf_End
-
-SonPLC_BubStand:	dplcHeader
-	dplcEntry	9, $452
-	dplcEntry	4, $45B
-	dplcEntry	1, $45F
-SonPLC_BubStand_End
-
-SonPLC_Death:	dplcHeader
-	dplcEntry	8, $460
-	dplcEntry	2, $468
-	dplcEntry	$C, $46A
-SonPLC_Death_End
-
-SonPLC_Drown:	dplcHeader
-	dplcEntry	8, $476
-	dplcEntry	2, $47E
-	dplcEntry	6, $480
-	dplcEntry	4, $486
-	dplcEntry	1, $48A
-SonPLC_Drown_End
-
-SonPLC_Burnt:	dplcHeader
-	dplcEntry	8, $48B
-	dplcEntry	2, $47E
-	dplcEntry	6, $493
-	dplcEntry	4, $486
-	dplcEntry	1, $48A
-SonPLC_Burnt_End
-
-SonPLC_Shrink1:	dplcHeader
-	dplcEntry	3, $499
-	dplcEntry	$10, $49C
-SonPLC_Shrink1_End
-
-SonPLC_Shrink2:	dplcHeader
-	dplcEntry	3, $4AC
-	dplcEntry	$C, $4AF
-	dplcEntry	3, $4BB
-SonPLC_Shrink2_End
-
-SonPLC_Shrink3:	dplcHeader
-	dplcEntry	$C, $4BE
-SonPLC_Shrink3_End
-
-SonPLC_Shrink4:	dplcHeader
-	dplcEntry	6, $4CA
-SonPLC_Shrink4_End
-
-SonPLC_Shrink5:	dplcHeader
-	dplcEntry	2, $4D0
-SonPLC_Shrink5_End
-
-SonPLC_Injury:	dplcHeader
-	dplcEntry	$C, $4D2
-	dplcEntry	2, $4DE
-	dplcEntry	4, $4E0
-SonPLC_Injury_End
-
-SonPLC_GetAir:	dplcHeader
-	dplcEntry	6, $4E4
-	dplcEntry	$C, $4EA
-	dplcEntry	2, $6D
-SonPLC_GetAir_End
-
-SonPLC_WaterSlide:	dplcHeader
-	dplcEntry	$10, $4F6
-	dplcEntry	3, $506
-SonPLC_WaterSlide_End
+DPLC_9e64: mappingsTable
+	mappingsTableEntry.w	SonicDplcVer_frame0
+	mappingsTableEntry.w	SonicDplcVer_frame1
+	mappingsTableEntry.w	SonicDplcVer_frame2
+	mappingsTableEntry.w	SonicDplcVer_frame3
+	mappingsTableEntry.w	SonicDplcVer_frame4
+	mappingsTableEntry.w	SonicDplcVer_frame5
+	mappingsTableEntry.w	SonicDplcVer_frame6
+	mappingsTableEntry.w	SonicDplcVer_frame7
+	mappingsTableEntry.w	SonicDplcVer_frame8
+	mappingsTableEntry.w	SonicDplcVer_frame9
+	mappingsTableEntry.w	SonicDplcVer_frame10
+	mappingsTableEntry.w	SonicDplcVer_frame11
+	mappingsTableEntry.w	SonicDplcVer_frame12
+	mappingsTableEntry.w	SonicDplcVer_frame13
+	mappingsTableEntry.w	SonicDplcVer_frame14
+	mappingsTableEntry.w	SonicDplcVer_frame15
+	mappingsTableEntry.w	SonicDplcVer_frame16
+	mappingsTableEntry.w	SonicDplcVer_frame17
+	mappingsTableEntry.w	SonicDplcVer_frame18
+	mappingsTableEntry.w	SonicDplcVer_frame19
+	mappingsTableEntry.w	SonicDplcVer_frame20
+	mappingsTableEntry.w	SonicDplcVer_frame21
+	mappingsTableEntry.w	SonicDplcVer_frame22
+	mappingsTableEntry.w	SonicDplcVer_frame23
+	mappingsTableEntry.w	SonicDplcVer_frame24
+	mappingsTableEntry.w	SonicDplcVer_frame25
+	mappingsTableEntry.w	SonicDplcVer_frame26
+	mappingsTableEntry.w	SonicDplcVer_frame27
+	mappingsTableEntry.w	SonicDplcVer_frame28
+	mappingsTableEntry.w	SonicDplcVer_frame29
+	mappingsTableEntry.w	SonicDplcVer_frame30
+	mappingsTableEntry.w	SonicDplcVer_frame31
+	mappingsTableEntry.w	SonicDplcVer_frame32
+	mappingsTableEntry.w	SonicDplcVer_frame33
+	mappingsTableEntry.w	SonicDplcVer_frame34
+	mappingsTableEntry.w	SonicDplcVer_frame35
+	mappingsTableEntry.w	SonicDplcVer_frame36
+	mappingsTableEntry.w	SonicDplcVer_frame37
+	mappingsTableEntry.w	SonicDplcVer_frame38
+	mappingsTableEntry.w	SonicDplcVer_frame39
+	mappingsTableEntry.w	SonicDplcVer_frame40
+	mappingsTableEntry.w	SonicDplcVer_frame41
+	mappingsTableEntry.w	SonicDplcVer_frame42
+	mappingsTableEntry.w	SonicDplcVer_frame43
+	mappingsTableEntry.w	SonicDplcVer_frame44
+	mappingsTableEntry.w	SonicDplcVer_frame45
+	mappingsTableEntry.w	SonicDplcVer_frame46
+	mappingsTableEntry.w	SonicDplcVer_frame47
+	mappingsTableEntry.w	SonicDplcVer_frame48
+	mappingsTableEntry.w	SonicDplcVer_frame49
+	mappingsTableEntry.w	SonicDplcVer_frame50
+	mappingsTableEntry.w	SonicDplcVer_frame51
+	mappingsTableEntry.w	SonicDplcVer_frame52
+	mappingsTableEntry.w	SonicDplcVer_frame53
+	mappingsTableEntry.w	SonicDplcVer_frame54
+	mappingsTableEntry.w	SonicDplcVer_frame55
+	mappingsTableEntry.w	SonicDplcVer_frame56
+	mappingsTableEntry.w	SonicDplcVer_frame57
+	mappingsTableEntry.w	SonicDplcVer_frame58
+	mappingsTableEntry.w	SonicDplcVer_frame59
+	mappingsTableEntry.w	SonicDplcVer_frame60
+	mappingsTableEntry.w	SonicDplcVer_frame61
+	mappingsTableEntry.w	SonicDplcVer_frame62
+	mappingsTableEntry.w	SonicDplcVer_frame63
+	mappingsTableEntry.w	SonicDplcVer_frame64
+	mappingsTableEntry.w	SonicDplcVer_frame65
+	mappingsTableEntry.w	SonicDplcVer_frame66
+	mappingsTableEntry.w	SonicDplcVer_frame67
+	mappingsTableEntry.w	SonicDplcVer_frame68
+	mappingsTableEntry.w	SonicDplcVer_frame69
+	mappingsTableEntry.w	SonicDplcVer_frame70
+	mappingsTableEntry.w	SonicDplcVer_frame71
+	mappingsTableEntry.w	SonicDplcVer_frame72
+	mappingsTableEntry.w	SonicDplcVer_frame73
+	mappingsTableEntry.w	SonicDplcVer_frame74
+	mappingsTableEntry.w	SonicDplcVer_frame75
+	mappingsTableEntry.w	SonicDplcVer_frame76
+	mappingsTableEntry.w	SonicDplcVer_frame77
+	mappingsTableEntry.w	SonicDplcVer_frame78
+	mappingsTableEntry.w	SonicDplcVer_frame79
+	mappingsTableEntry.w	SonicDplcVer_frame80
+	mappingsTableEntry.w	SonicDplcVer_frame81
+	mappingsTableEntry.w	SonicDplcVer_frame82
+	mappingsTableEntry.w	SonicDplcVer_frame83
+	mappingsTableEntry.w	SonicDplcVer_frame84
+	mappingsTableEntry.w	SonicDplcVer_frame85
+	mappingsTableEntry.w	SonicDplcVer_frame84
+	mappingsTableEntry.w	SonicDplcVer_frame87
+	mappingsTableEntry.w	SonicDplcVer_frame87
+	mappingsTableEntry.w	SonicDplcVer_frame89
+	mappingsTableEntry.w	SonicDplcVer_frame90
+	mappingsTableEntry.w	SonicDplcVer_frame91
+	mappingsTableEntry.w	SonicDplcVer_frame92
+	mappingsTableEntry.w	SonicDplcVer_frame93
+	mappingsTableEntry.w	SonicDplcVer_frame94
+	mappingsTableEntry.w	SonicDplcVer_frame95
+	mappingsTableEntry.w	SonicDplcVer_frame96
+	mappingsTableEntry.w	SonicDplcVer_frame97
+	mappingsTableEntry.w	SonicDplcVer_frame98
+	mappingsTableEntry.w	SonicDplcVer_frame99
+	mappingsTableEntry.w	SonicDplcVer_frame100
+	mappingsTableEntry.w	SonicDplcVer_frame101
+	mappingsTableEntry.w	SonicDplcVer_frame102
+	mappingsTableEntry.w	SonicDplcVer_frame103
+	mappingsTableEntry.w	SonicDplcVer_frame104
+	mappingsTableEntry.w	SonicDplcVer_frame105
+	mappingsTableEntry.w	SonicDplcVer_frame106
+	mappingsTableEntry.w	SonicDplcVer_frame107
+	mappingsTableEntry.w	SonicDplcVer_frame108
+	mappingsTableEntry.w	SonicDplcVer_frame109
+	mappingsTableEntry.w	SonicDplcVer_frame110
+	mappingsTableEntry.w	SonicDplcVer_frame111
+	mappingsTableEntry.w	SonicDplcVer_frame112
+	mappingsTableEntry.w	SonicDplcVer_frame113
+	mappingsTableEntry.w	SonicDplcVer_frame114
+	mappingsTableEntry.w	SonicDplcVer_frame115
+	mappingsTableEntry.w	SonicDplcVer_frame116
+	mappingsTableEntry.w	SonicDplcVer_frame117
+	mappingsTableEntry.w	SonicDplcVer_frame118
+	mappingsTableEntry.w	SonicDplcVer_frame119
+	mappingsTableEntry.w	SonicDplcVer_frame120
+	mappingsTableEntry.w	SonicDplcVer_frame121
+	mappingsTableEntry.w	SonicDplcVer_frame122
+	mappingsTableEntry.w	SonicDplcVer_frame123
+	mappingsTableEntry.w	SonicDplcVer_frame124
+	mappingsTableEntry.w	SonicDplcVer_frame125
+	mappingsTableEntry.w	SonicDplcVer_frame126
+	mappingsTableEntry.w	SonicDplcVer_frame127
+	mappingsTableEntry.w	SonicDplcVer_frame128
+	mappingsTableEntry.w	SonicDplcVer_frame129
+	mappingsTableEntry.w	SonicDplcVer_frame130
+	mappingsTableEntry.w	SonicDplcVer_frame131
+	mappingsTableEntry.w	SonicDplcVer_frame132
+	mappingsTableEntry.w	SonicDplcVer_frame133
+	mappingsTableEntry.w	SonicDplcVer_frame134
+	mappingsTableEntry.w	SonicDplcVer_frame135
+	mappingsTableEntry.w	SonicDplcVer_frame136
+	mappingsTableEntry.w	SonicDplcVer_frame137
+	mappingsTableEntry.w	SonicDplcVer_frame138
+	mappingsTableEntry.w	SonicDplcVer_frame139
+	mappingsTableEntry.w	SonicDplcVer_frame140
+	mappingsTableEntry.w	SonicDplcVer_frame141
+	mappingsTableEntry.w	SonicDplcVer_frame142
+	mappingsTableEntry.w	SonicDplcVer_frame143
+	mappingsTableEntry.w	SonicDplcVer_frame144
+	mappingsTableEntry.w	SonicDplcVer_frame145
+	mappingsTableEntry.w	SonicDplcVer_frame146
+	mappingsTableEntry.w	SonicDplcVer_frame147
+	mappingsTableEntry.w	SonicDplcVer_frame148
+	mappingsTableEntry.w	SonicDplcVer_frame149
+	mappingsTableEntry.w	SonicDplcVer_frame150
+	mappingsTableEntry.w	SonicDplcVer_frame151
+	mappingsTableEntry.w	SonicDplcVer_frame152
+	mappingsTableEntry.w	SonicDplcVer_frame153
+	mappingsTableEntry.w	SonicDplcVer_frame154
+	mappingsTableEntry.w	SonicDplcVer_frame155
+	mappingsTableEntry.w	SonicDplcVer_frame156
+	mappingsTableEntry.w	SonicDplcVer_frame157
+	mappingsTableEntry.w	SonicDplcVer_frame158
+	mappingsTableEntry.w	SonicDplcVer_frame159
+	mappingsTableEntry.w	SonicDplcVer_frame160
+	mappingsTableEntry.w	SonicDplcVer_frame161
+	mappingsTableEntry.w	SonicDplcVer_frame162
+	mappingsTableEntry.w	SonicDplcVer_frame163
+	mappingsTableEntry.w	SonicDplcVer_frame164
+	mappingsTableEntry.w	SonicDplcVer_frame165
+	mappingsTableEntry.w	SonicDplcVer_frame166
+	mappingsTableEntry.w	SonicDplcVer_frame167
+	mappingsTableEntry.w	SonicDplcVer_frame168
+	mappingsTableEntry.w	SonicDplcVer_frame169
+	mappingsTableEntry.w	SonicDplcVer_frame170
+	mappingsTableEntry.w	SonicDplcVer_frame171
+	mappingsTableEntry.w	SonicDplcVer_frame172
+	mappingsTableEntry.w	SonicDplcVer_frame173
+	mappingsTableEntry.w	SonicDplcVer_frame174
+	mappingsTableEntry.w	SonicDplcVer_frame175
+	mappingsTableEntry.w	SonicDplcVer_frame176
+	mappingsTableEntry.w	SonicDplcVer_frame177
+	mappingsTableEntry.w	SonicDplcVer_frame178
+	mappingsTableEntry.w	SonicDplcVer_frame179
+	mappingsTableEntry.w	SonicDplcVer_frame180
+	mappingsTableEntry.w	SonicDplcVer_frame181
+	mappingsTableEntry.w	SonicDplcVer_frame182
+	mappingsTableEntry.w	SonicDplcVer_frame183
+	mappingsTableEntry.w	SonicDplcVer_frame184
+	mappingsTableEntry.w	SonicDplcVer_frame185
+	mappingsTableEntry.w	SonicDplcVer_frame186
+	mappingsTableEntry.w	SonicDplcVer_frame187
+	mappingsTableEntry.w	SonicDplcVer_frame188
+	mappingsTableEntry.w	SonicDplcVer_frame189
+	mappingsTableEntry.w	SonicDplcVer_frame190
+	mappingsTableEntry.w	SonicDplcVer_frame191
+	mappingsTableEntry.w	SonicDplcVer_frame192
+	mappingsTableEntry.w	SonicDplcVer_frame193
+	mappingsTableEntry.w	SonicDplcVer_frame194
+	mappingsTableEntry.w	SonicDplcVer_frame195
+	mappingsTableEntry.w	SonicDplcVer_frame196
+	mappingsTableEntry.w	SonicDplcVer_frame197
+	mappingsTableEntry.w	SonicDplcVer_frame198
+	mappingsTableEntry.w	SonicDplcVer_frame199
+	mappingsTableEntry.w	SonicDplcVer_frame200
+	mappingsTableEntry.w	SonicDplcVer_frame201
+	mappingsTableEntry.w	SonicDplcVer_frame202
+	mappingsTableEntry.w	SonicDplcVer_frame203
+	mappingsTableEntry.w	SonicDplcVer_frame204
+	mappingsTableEntry.w	SonicDplcVer_frame205
+	mappingsTableEntry.w	SonicDplcVer_frame206
+	mappingsTableEntry.w	SonicDplcVer_frame207
+	mappingsTableEntry.w	SonicDplcVer_frame208
+	mappingsTableEntry.w	SonicDplcVer_frame209
+	mappingsTableEntry.w	SonicDplcVer_frame210
+	mappingsTableEntry.w	SonicDplcVer_frame211
+	mappingsTableEntry.w	SonicDplcVer_frame212
+	mappingsTableEntry.w	SonicDplcVer_frame213
+
+SonicDplcVer_frame0:	dplcHeader
+SonicDplcVer_frame0_End
+
+SonicDplcVer_frame1:	dplcHeader
+ dplcEntry 4, 0
+ dplcEntry 4, 4
+ dplcEntry 6, 8
+ dplcEntry 6, $E
+SonicDplcVer_frame1_End
+
+SonicDplcVer_frame2:	dplcHeader
+ dplcEntry $C, $14
+ dplcEntry 6, $20
+SonicDplcVer_frame2_End
+
+SonicDplcVer_frame3:	dplcHeader
+ dplcEntry 4, $26
+ dplcEntry 4, $2A
+ dplcEntry 4, $2E
+ dplcEntry 6, $32
+SonicDplcVer_frame3_End
+
+SonicDplcVer_frame4:	dplcHeader
+ dplcEntry 4, $26
+ dplcEntry 4, $38
+ dplcEntry 4, $2E
+ dplcEntry 6, $32
+SonicDplcVer_frame4_End
+
+SonicDplcVer_frame5:	dplcHeader
+ dplcEntry 4, $26
+ dplcEntry 4, $38
+ dplcEntry 4, $2E
+ dplcEntry 2, $32
+ dplcEntry 4, $3C
+SonicDplcVer_frame5_End
+
+SonicDplcVer_frame6:	dplcHeader
+ dplcEntry 4, $26
+ dplcEntry 8, $40
+ dplcEntry 6, $32
+SonicDplcVer_frame6_End
+
+SonicDplcVer_frame7:	dplcHeader
+ dplcEntry $C, $48
+ dplcEntry 2, $54
+SonicDplcVer_frame7_End
+
+SonicDplcVer_frame8:	dplcHeader
+ dplcEntry $C, $56
+ dplcEntry 4, $62
+SonicDplcVer_frame8_End
+
+SonicDplcVer_frame9:	dplcHeader
+ dplcEntry $C, $56
+ dplcEntry 4, $66
+SonicDplcVer_frame9_End
+
+SonicDplcVer_frame10:	dplcHeader
+ dplcEntry $C, $6A
+ dplcEntry 8, $76
+SonicDplcVer_frame10_End
+
+SonicDplcVer_frame11:	dplcHeader
+ dplcEntry 4, $7E
+ dplcEntry 4, $82
+ dplcEntry 6, $86
+ dplcEntry 6, $E
+SonicDplcVer_frame11_End
+
+SonicDplcVer_frame12:	dplcHeader
+ dplcEntry 4, $8C
+ dplcEntry 4, $90
+ dplcEntry 4, $94
+ dplcEntry 6, $E
+SonicDplcVer_frame12_End
+
+SonicDplcVer_frame13:	dplcHeader
+ dplcEntry 8, $98
+ dplcEntry 2, $A0
+ dplcEntry $10, $A2
+SonicDplcVer_frame13_End
+
+SonicDplcVer_frame14:	dplcHeader
+ dplcEntry 8, $98
+ dplcEntry 2, $B2
+ dplcEntry $C, $B4
+ dplcEntry 2, $C0
+SonicDplcVer_frame14_End
+
+SonicDplcVer_frame15:	dplcHeader
+ dplcEntry 8, $C2
+ dplcEntry 6, $CA
+ dplcEntry 4, $D0
+SonicDplcVer_frame15_End
+
+SonicDplcVer_frame16:	dplcHeader
+ dplcEntry 6, $D4
+ dplcEntry $10, $DA
+SonicDplcVer_frame16_End
+
+SonicDplcVer_frame17:	dplcHeader
+ dplcEntry 6, $D4
+ dplcEntry $10, $EA
+ dplcEntry 2, $FA
+SonicDplcVer_frame17_End
+
+SonicDplcVer_frame18:	dplcHeader
+ dplcEntry 6, $D4
+ dplcEntry 2, $FC
+ dplcEntry $C, $FE
+ dplcEntry 2, $10A
+SonicDplcVer_frame18_End
+
+SonicDplcVer_frame19:	dplcHeader
+ dplcEntry 8, $C2
+ dplcEntry 6, $10C
+ dplcEntry 4, $112
+SonicDplcVer_frame19_End
+
+SonicDplcVer_frame20:	dplcHeader
+ dplcEntry 8, $98
+ dplcEntry $C, $116
+SonicDplcVer_frame20_End
+
+SonicDplcVer_frame21:	dplcHeader
+ dplcEntry 6, $122
+ dplcEntry 6, $128
+ dplcEntry 4, $12E
+ dplcEntry 2, $132
+SonicDplcVer_frame21_End
+
+SonicDplcVer_frame22:	dplcHeader
+ dplcEntry 6, $122
+ dplcEntry 2, $134
+ dplcEntry 8, $136
+ dplcEntry 4, $13E
+ dplcEntry 2, $142
+SonicDplcVer_frame22_End
+
+SonicDplcVer_frame23:	dplcHeader
+ dplcEntry 8, $144
+ dplcEntry 4, $14C
+ dplcEntry 2, $150
+ dplcEntry 4, $152
+SonicDplcVer_frame23_End
+
+SonicDplcVer_frame24:	dplcHeader
+ dplcEntry 6, $156
+ dplcEntry 2, $15C
+ dplcEntry 4, $15E
+ dplcEntry $C, $162
+SonicDplcVer_frame24_End
+
+SonicDplcVer_frame25:	dplcHeader
+ dplcEntry 6, $156
+ dplcEntry 2, $16E
+ dplcEntry 8, $170
+ dplcEntry 2, $178
+ dplcEntry 4, $17A
+SonicDplcVer_frame25_End
+
+SonicDplcVer_frame26:	dplcHeader
+ dplcEntry 6, $156
+ dplcEntry 2, $17E
+ dplcEntry 8, $180
+ dplcEntry 4, $188
+ dplcEntry 2, $18C
+SonicDplcVer_frame26_End
+
+SonicDplcVer_frame27:	dplcHeader
+ dplcEntry 8, $144
+ dplcEntry 4, $18E
+ dplcEntry 2, $192
+ dplcEntry 4, $194
+SonicDplcVer_frame27_End
+
+SonicDplcVer_frame28:	dplcHeader
+ dplcEntry 6, $122
+ dplcEntry 6, $198
+ dplcEntry 2, $19E
+ dplcEntry 2, $1A0
+ dplcEntry 4, $1A2
+SonicDplcVer_frame28_End
+
+SonicDplcVer_frame29:	dplcHeader
+ dplcEntry 8, $1A6
+ dplcEntry $C, $1AE
+ dplcEntry 4, $1BA
+SonicDplcVer_frame29_End
+
+SonicDplcVer_frame30:	dplcHeader
+ dplcEntry 8, $1A6
+ dplcEntry $C, $1BE
+ dplcEntry 4, $1CA
+SonicDplcVer_frame30_End
+
+SonicDplcVer_frame31:	dplcHeader
+ dplcEntry 8, $1CE
+ dplcEntry 4, $1D6
+ dplcEntry 4, $1DA
+SonicDplcVer_frame31_End
+
+SonicDplcVer_frame32:	dplcHeader
+ dplcEntry 8, $1DE
+ dplcEntry $C, $1E6
+SonicDplcVer_frame32_End
+
+SonicDplcVer_frame33:	dplcHeader
+ dplcEntry 8, $1DE
+ dplcEntry 4, $1F2
+ dplcEntry $C, $1F6
+SonicDplcVer_frame33_End
+
+SonicDplcVer_frame34:	dplcHeader
+ dplcEntry 8, $1DE
+ dplcEntry $C, $202
+ dplcEntry 4, $20E
+SonicDplcVer_frame34_End
+
+SonicDplcVer_frame35:	dplcHeader
+ dplcEntry 8, $1CE
+ dplcEntry 4, $212
+ dplcEntry 4, $216
+SonicDplcVer_frame35_End
+
+SonicDplcVer_frame36:	dplcHeader
+ dplcEntry 8, $1A6
+ dplcEntry $C, $21A
+SonicDplcVer_frame36_End
+
+SonicDplcVer_frame37:	dplcHeader
+ dplcEntry 4, $226
+ dplcEntry 8, $22A
+ dplcEntry 8, $232
+ dplcEntry 2, $23A
+SonicDplcVer_frame37_End
+
+SonicDplcVer_frame38:	dplcHeader
+ dplcEntry 4, $23C
+ dplcEntry 6, $240
+ dplcEntry 8, $22A
+ dplcEntry 8, $246
+ dplcEntry 2, $23A
+SonicDplcVer_frame38_End
+
+SonicDplcVer_frame39:	dplcHeader
+ dplcEntry 8, $24E
+ dplcEntry 8, $256
+ dplcEntry 4, $25E
+ dplcEntry 2, $262
+SonicDplcVer_frame39_End
+
+SonicDplcVer_frame40:	dplcHeader
+ dplcEntry 8, $264
+ dplcEntry 8, $26C
+ dplcEntry 6, $274
+ dplcEntry 2, $27A
+SonicDplcVer_frame40_End
+
+SonicDplcVer_frame41:	dplcHeader
+ dplcEntry 6, $27C
+ dplcEntry 8, $26C
+ dplcEntry 8, $282
+ dplcEntry 2, $27A
+SonicDplcVer_frame41_End
+
+SonicDplcVer_frame42:	dplcHeader
+ dplcEntry 4, $28A
+ dplcEntry 6, $28E
+ dplcEntry 8, $26C
+ dplcEntry 8, $294
+ dplcEntry 2, $27A
+SonicDplcVer_frame42_End
+
+SonicDplcVer_frame43:	dplcHeader
+ dplcEntry 8, $29C
+ dplcEntry 8, $256
+ dplcEntry 4, $2A4
+ dplcEntry 2, $262
+SonicDplcVer_frame43_End
+
+SonicDplcVer_frame44:	dplcHeader
+ dplcEntry 8, $2A8
+ dplcEntry 8, $22A
+ dplcEntry 6, $2B0
+ dplcEntry 2, $23A
+SonicDplcVer_frame44_End
+
+SonicDplcVer_frame45:	dplcHeader
+ dplcEntry 6, $2B6
+ dplcEntry $10, $2BC
+SonicDplcVer_frame45_End
+
+SonicDplcVer_frame46:	dplcHeader
+ dplcEntry 6, $2CC
+ dplcEntry $10, $2D2
+SonicDplcVer_frame46_End
+
+SonicDplcVer_frame47:	dplcHeader
+ dplcEntry 6, $2B6
+ dplcEntry $10, $2E2
+SonicDplcVer_frame47_End
+
+SonicDplcVer_frame48:	dplcHeader
+ dplcEntry 6, $2CC
+ dplcEntry $10, $2F2
+SonicDplcVer_frame48_End
+
+SonicDplcVer_frame49:	dplcHeader
+ dplcEntry 6, $302
+ dplcEntry 2, $308
+ dplcEntry 8, $30A
+ dplcEntry 6, $312
+SonicDplcVer_frame49_End
+
+SonicDplcVer_frame50:	dplcHeader
+ dplcEntry 8, $318
+ dplcEntry 8, $320
+ dplcEntry 6, $328
+SonicDplcVer_frame50_End
+
+SonicDplcVer_frame51:	dplcHeader
+ dplcEntry 6, $302
+ dplcEntry 2, $32E
+ dplcEntry 8, $330
+ dplcEntry 6, $338
+SonicDplcVer_frame51_End
+
+SonicDplcVer_frame52:	dplcHeader
+ dplcEntry 8, $318
+ dplcEntry 8, $33E
+ dplcEntry 6, $346
+SonicDplcVer_frame52_End
+
+SonicDplcVer_frame53:	dplcHeader
+ dplcEntry 8, $34C
+ dplcEntry $C, $354
+SonicDplcVer_frame53_End
+
+SonicDplcVer_frame54:	dplcHeader
+ dplcEntry 8, $360
+ dplcEntry $C, $368
+SonicDplcVer_frame54_End
+
+SonicDplcVer_frame55:	dplcHeader
+ dplcEntry 8, $34C
+ dplcEntry $C, $374
+SonicDplcVer_frame55_End
+
+SonicDplcVer_frame56:	dplcHeader
+ dplcEntry 8, $360
+ dplcEntry $C, $380
+SonicDplcVer_frame56_End
+
+SonicDplcVer_frame57:	dplcHeader
+ dplcEntry 2, $38C
+ dplcEntry 8, $38E
+ dplcEntry $C, $396
+SonicDplcVer_frame57_End
+
+SonicDplcVer_frame58:	dplcHeader
+ dplcEntry 8, $3A2
+ dplcEntry $C, $3AA
+SonicDplcVer_frame58_End
+
+SonicDplcVer_frame59:	dplcHeader
+ dplcEntry 2, $3B6
+ dplcEntry 8, $38E
+ dplcEntry $C, $3C0
+SonicDplcVer_frame59_End
+
+SonicDplcVer_frame60:	dplcHeader
+ dplcEntry 8, $3A2
+ dplcEntry $C, $3CC
+SonicDplcVer_frame60_End
+
+SonicDplcVer_frame61:	dplcHeader
+ dplcEntry $10, $400
+SonicDplcVer_frame61_End
+
+SonicDplcVer_frame62:	dplcHeader
+ dplcEntry $10, $410
+SonicDplcVer_frame62_End
+
+SonicDplcVer_frame63:	dplcHeader
+ dplcEntry $10, $420
+SonicDplcVer_frame63_End
+
+SonicDplcVer_frame64:	dplcHeader
+ dplcEntry $10, $430
+SonicDplcVer_frame64_End
+
+SonicDplcVer_frame65:	dplcHeader
+ dplcEntry $10, $440
+SonicDplcVer_frame65_End
+
+SonicDplcVer_frame66:	dplcHeader
+ dplcEntry $10, $450
+SonicDplcVer_frame66_End
+
+SonicDplcVer_frame67:	dplcHeader
+ dplcEntry $10, $460
+SonicDplcVer_frame67_End
+
+SonicDplcVer_frame68:	dplcHeader
+ dplcEntry $10, $470
+SonicDplcVer_frame68_End
+
+SonicDplcVer_frame69:	dplcHeader
+ dplcEntry $10, $480
+SonicDplcVer_frame69_End
+
+SonicDplcVer_frame70:	dplcHeader
+ dplcEntry $10, $490
+SonicDplcVer_frame70_End
+
+SonicDplcVer_frame71:	dplcHeader
+ dplcEntry $10, $4A0
+SonicDplcVer_frame71_End
+
+SonicDplcVer_frame72:	dplcHeader
+ dplcEntry 6, $3D8
+ dplcEntry 6, $3DE
+ dplcEntry 8, $3E4
+SonicDplcVer_frame72_End
+
+SonicDplcVer_frame73:	dplcHeader
+ dplcEntry 6, $3D8
+ dplcEntry 6, $3EC
+ dplcEntry 6, $3F2
+SonicDplcVer_frame73_End
+
+SonicDplcVer_frame74:	dplcHeader
+ dplcEntry 6, $3D8
+ dplcEntry 6, $3DE
+ dplcEntry 8, $3B8
+SonicDplcVer_frame74_End
+
+SonicDplcVer_frame75:	dplcHeader
+ dplcEntry 6, $3D8
+ dplcEntry 6, $3EC
+ dplcEntry 6, $4B0
+SonicDplcVer_frame75_End
+
+SonicDplcVer_frame76:	dplcHeader
+ dplcEntry $C, $4B6
+SonicDplcVer_frame76_End
+
+SonicDplcVer_frame77:	dplcHeader
+ dplcEntry $10, $4C2
+SonicDplcVer_frame77_End
+
+SonicDplcVer_frame78:	dplcHeader
+ dplcEntry 2, $4D2
+ dplcEntry $10, $4D4
+SonicDplcVer_frame78_End
+
+SonicDplcVer_frame79:	dplcHeader
+ dplcEntry 4, $4E4
+ dplcEntry $10, $4E8
+SonicDplcVer_frame79_End
+
+SonicDplcVer_frame80:	dplcHeader
+ dplcEntry $10, $4F8
+ dplcEntry 2, $508
+ dplcEntry 4, $50A
+SonicDplcVer_frame80_End
+
+SonicDplcVer_frame81:	dplcHeader
+ dplcEntry $10, $50E
+ dplcEntry 2, $51E
+ dplcEntry 4, $520
+SonicDplcVer_frame81_End
+
+SonicDplcVer_frame82:	dplcHeader
+ dplcEntry $C, $524
+ dplcEntry 6, $530
+SonicDplcVer_frame82_End
+
+SonicDplcVer_frame83:	dplcHeader
+ dplcEntry $C, $536
+ dplcEntry 6, $542
+SonicDplcVer_frame83_End
+
+SonicDplcVer_frame84:	dplcHeader
+ dplcEntry 4, $548
+ dplcEntry $C, $54C
+ dplcEntry 2, $558
+SonicDplcVer_frame84_End
+
+SonicDplcVer_frame85:	dplcHeader
+ dplcEntry 2, $55A
+ dplcEntry 8, $55C
+SonicDplcVer_frame85_End
+
+SonicDplcVer_frame87:	dplcHeader
+ dplcEntry 2, $564
+ dplcEntry $C, $566
+ dplcEntry 2, $572
+SonicDplcVer_frame87_End
+
+SonicDplcVer_frame89:	dplcHeader
+ dplcEntry 4, $574
+ dplcEntry $C, $578
+ dplcEntry 2, $584
+SonicDplcVer_frame89_End
+
+SonicDplcVer_frame90:	dplcHeader
+ dplcEntry 6, $586
+ dplcEntry $10, $58C
+ dplcEntry 2, $59C
+SonicDplcVer_frame90_End
+
+SonicDplcVer_frame91:	dplcHeader
+ dplcEntry $C, $59E
+ dplcEntry 4, $5AA
+SonicDplcVer_frame91_End
+
+SonicDplcVer_frame92:	dplcHeader
+ dplcEntry 2, $5AE
+ dplcEntry $C, $5B0
+ dplcEntry 2, $5BC
+ dplcEntry 8, $5BE
+SonicDplcVer_frame92_End
+
+SonicDplcVer_frame93:	dplcHeader
+ dplcEntry 2, $5AE
+ dplcEntry $C, $5C6
+ dplcEntry 2, $5BC
+ dplcEntry 8, $5BE
+SonicDplcVer_frame93_End
+
+SonicDplcVer_frame94:	dplcHeader
+ dplcEntry 8, $5D2
+ dplcEntry 2, $5DA
+ dplcEntry $C, $5DC
+SonicDplcVer_frame94_End
+
+SonicDplcVer_frame95:	dplcHeader
+ dplcEntry 6, $5E8
+ dplcEntry $C, $5EE
+ dplcEntry 2, $5FA
+SonicDplcVer_frame95_End
+
+SonicDplcVer_frame96:	dplcHeader
+ dplcEntry $C, $5FC
+ dplcEntry 2, $608
+ dplcEntry 4, $60A
+SonicDplcVer_frame96_End
+
+SonicDplcVer_frame97:	dplcHeader
+ dplcEntry $C, $60E
+ dplcEntry 2, $61A
+SonicDplcVer_frame97_End
+
+SonicDplcVer_frame98:	dplcHeader
+ dplcEntry $10, $61C
+SonicDplcVer_frame98_End
+
+SonicDplcVer_frame99:	dplcHeader
+ dplcEntry $C, $62C
+ dplcEntry 2, $638
+SonicDplcVer_frame99_End
+
+SonicDplcVer_frame100:	dplcHeader
+ dplcEntry 2, $63A
+ dplcEntry $C, $63C
+ dplcEntry 2, $648
+SonicDplcVer_frame100_End
+
+SonicDplcVer_frame101:	dplcHeader
+ dplcEntry 6, $64A
+ dplcEntry $C, $650
+ dplcEntry 4, $65C
+SonicDplcVer_frame101_End
+
+SonicDplcVer_frame102:	dplcHeader
+ dplcEntry 4, $660
+ dplcEntry $C, $664
+ dplcEntry 2, $670
+SonicDplcVer_frame102_End
+
+SonicDplcVer_frame103:	dplcHeader
+ dplcEntry $C, $672
+ dplcEntry 2, $67E
+SonicDplcVer_frame103_End
+
+SonicDplcVer_frame104:	dplcHeader
+ dplcEntry 2, $680
+ dplcEntry $C, $682
+SonicDplcVer_frame104_End
+
+SonicDplcVer_frame105:	dplcHeader
+ dplcEntry 4, $68E
+ dplcEntry $C, $692
+ dplcEntry 2, $69E
+SonicDplcVer_frame105_End
+
+SonicDplcVer_frame106:	dplcHeader
+ dplcEntry 4, $6A0
+ dplcEntry $10, $6A4
+SonicDplcVer_frame106_End
+
+SonicDplcVer_frame107:	dplcHeader
+ dplcEntry 8, $6B4
+ dplcEntry 4, $6BC
+ dplcEntry 6, $6C0
+SonicDplcVer_frame107_End
+
+SonicDplcVer_frame108:	dplcHeader
+ dplcEntry 8, $6C6
+ dplcEntry 4, $6BC
+ dplcEntry 6, $6CE
+SonicDplcVer_frame108_End
+
+SonicDplcVer_frame109:	dplcHeader
+ dplcEntry $C, $7D6
+SonicDplcVer_frame109_End
+
+SonicDplcVer_frame110:	dplcHeader
+ dplcEntry $C, $7E2
+ dplcEntry 2, $7EE
+ dplcEntry 6, $7F0
+SonicDplcVer_frame110_End
+
+SonicDplcVer_frame111:	dplcHeader
+ dplcEntry 9, $7F6
+ dplcEntry 1, $A18
+ dplcEntry 9, $800
+SonicDplcVer_frame111_End
+
+SonicDplcVer_frame112:	dplcHeader
+ dplcEntry 3, $809
+ dplcEntry 2, $80C
+ dplcEntry 4, $80E
+ dplcEntry 9, $812
+ dplcEntry 1, $81B
+SonicDplcVer_frame112_End
+
+SonicDplcVer_frame113:	dplcHeader
+ dplcEntry 3, $81C
+ dplcEntry 2, $81F
+ dplcEntry 4, $80E
+ dplcEntry 9, $812
+ dplcEntry 1, $81B
+SonicDplcVer_frame113_End
+
+SonicDplcVer_frame114:	dplcHeader
+ dplcEntry 9, $821
+ dplcEntry 9, $82A
+SonicDplcVer_frame114_End
+
+SonicDplcVer_frame115:	dplcHeader
+ dplcEntry 9, $833
+ dplcEntry 9, $82A
+SonicDplcVer_frame115_End
+
+SonicDplcVer_frame116:	dplcHeader
+ dplcEntry 9, $83C
+ dplcEntry 9, $82A
+SonicDplcVer_frame116_End
+
+SonicDplcVer_frame117:	dplcHeader
+ dplcEntry $C, $6D4
+ dplcEntry 2, $A0
+ dplcEntry $10, $A2
+SonicDplcVer_frame117_End
+
+SonicDplcVer_frame118:	dplcHeader
+ dplcEntry $C, $6D4
+ dplcEntry 2, $B2
+ dplcEntry $C, $B4
+ dplcEntry 2, $C0
+SonicDplcVer_frame118_End
+
+SonicDplcVer_frame119:	dplcHeader
+ dplcEntry $C, $6E0
+ dplcEntry 6, $CA
+ dplcEntry 4, $D0
+SonicDplcVer_frame119_End
+
+SonicDplcVer_frame120:	dplcHeader
+ dplcEntry 9, $6EC
+ dplcEntry $10, $DA
+SonicDplcVer_frame120_End
+
+SonicDplcVer_frame121:	dplcHeader
+ dplcEntry 9, $6EC
+ dplcEntry $10, $EA
+ dplcEntry 2, $FA
+SonicDplcVer_frame121_End
+
+SonicDplcVer_frame122:	dplcHeader
+ dplcEntry 9, $6EC
+ dplcEntry 2, $FC
+ dplcEntry $C, $FE
+ dplcEntry 2, $10A
+SonicDplcVer_frame122_End
+
+SonicDplcVer_frame123:	dplcHeader
+ dplcEntry $C, $6E0
+ dplcEntry 6, $10C
+ dplcEntry 4, $112
+SonicDplcVer_frame123_End
+
+SonicDplcVer_frame124:	dplcHeader
+ dplcEntry $C, $6D4
+ dplcEntry $C, $116
+SonicDplcVer_frame124_End
+
+SonicDplcVer_frame125:	dplcHeader
+ dplcEntry 8, $6F5
+ dplcEntry 4, $12E
+ dplcEntry 6, $128
+ dplcEntry 2, $132
+SonicDplcVer_frame125_End
+
+SonicDplcVer_frame126:	dplcHeader
+ dplcEntry 8, $6F5
+ dplcEntry 2, $134
+ dplcEntry 8, $136
+ dplcEntry 4, $13E
+ dplcEntry 2, $142
+SonicDplcVer_frame126_End
+
+SonicDplcVer_frame127:	dplcHeader
+ dplcEntry 9, $6FD
+ dplcEntry 4, $14C
+ dplcEntry 1, $706
+ dplcEntry 2, $150
+ dplcEntry 4, $152
+SonicDplcVer_frame127_End
+
+SonicDplcVer_frame128:	dplcHeader
+ dplcEntry 1, $707
+ dplcEntry 8, $708
+ dplcEntry 2, $15C
+ dplcEntry 4, $15E
+ dplcEntry $C, $162
+SonicDplcVer_frame128_End
+
+SonicDplcVer_frame129:	dplcHeader
+ dplcEntry 1, $707
+ dplcEntry 8, $708
+ dplcEntry 2, $16E
+ dplcEntry 2, $178
+ dplcEntry 8, $170
+ dplcEntry 4, $17A
+SonicDplcVer_frame129_End
+
+SonicDplcVer_frame130:	dplcHeader
+ dplcEntry 1, $707
+ dplcEntry 8, $708
+ dplcEntry 2, $17E
+ dplcEntry 8, $180
+ dplcEntry 4, $188
+ dplcEntry 2, $18C
+SonicDplcVer_frame130_End
+
+SonicDplcVer_frame131:	dplcHeader
+ dplcEntry 9, $6FD
+ dplcEntry 4, $18E
+ dplcEntry 1, $706
+ dplcEntry 2, $192
+ dplcEntry 4, $194
+SonicDplcVer_frame131_End
+
+SonicDplcVer_frame132:	dplcHeader
+ dplcEntry 8, $6F5
+ dplcEntry 2, $19E
+ dplcEntry 6, $198
+ dplcEntry 1, $1A0
+ dplcEntry 4, $1A2
+SonicDplcVer_frame132_End
+
+SonicDplcVer_frame133:	dplcHeader
+ dplcEntry $C, $710
+ dplcEntry $C, $1AE
+ dplcEntry 4, $1BA
+SonicDplcVer_frame133_End
+
+SonicDplcVer_frame134:	dplcHeader
+ dplcEntry $C, $710
+ dplcEntry $C, $1BE
+ dplcEntry 4, $1CA
+SonicDplcVer_frame134_End
+
+SonicDplcVer_frame135:	dplcHeader
+ dplcEntry $C, $71C
+ dplcEntry 4, $1D6
+ dplcEntry 4, $1DA
+SonicDplcVer_frame135_End
+
+SonicDplcVer_frame136:	dplcHeader
+ dplcEntry 9, $728
+ dplcEntry $C, $1E6
+SonicDplcVer_frame136_End
+
+SonicDplcVer_frame137:	dplcHeader
+ dplcEntry 9, $728
+ dplcEntry 4, $1F2
+ dplcEntry $C, $1F6
+SonicDplcVer_frame137_End
+
+SonicDplcVer_frame138:	dplcHeader
+ dplcEntry 9, $728
+ dplcEntry $C, $202
+ dplcEntry 4, $20E
+SonicDplcVer_frame138_End
+
+SonicDplcVer_frame139:	dplcHeader
+ dplcEntry $C, $71C
+ dplcEntry 4, $212
+ dplcEntry 4, $216
+SonicDplcVer_frame139_End
+
+SonicDplcVer_frame140:	dplcHeader
+ dplcEntry $C, $710
+ dplcEntry $C, $21A
+SonicDplcVer_frame140_End
+
+SonicDplcVer_frame141:	dplcHeader
+ dplcEntry 4, $226
+ dplcEntry 8, $731
+ dplcEntry 8, $232
+ dplcEntry 1, $739
+SonicDplcVer_frame141_End
+
+SonicDplcVer_frame142:	dplcHeader
+ dplcEntry 4, $23C
+ dplcEntry 6, $240
+ dplcEntry 8, $731
+ dplcEntry 8, $246
+ dplcEntry 1, $739
+SonicDplcVer_frame142_End
+
+SonicDplcVer_frame143:	dplcHeader
+ dplcEntry 8, $24E
+ dplcEntry 8, $73A
+ dplcEntry 4, $25E
+ dplcEntry 2, $742
+SonicDplcVer_frame143_End
+
+SonicDplcVer_frame144:	dplcHeader
+ dplcEntry 8, $264
+ dplcEntry $C, $744
+ dplcEntry 6, $274
+ dplcEntry 1, $750
+SonicDplcVer_frame144_End
+
+SonicDplcVer_frame145:	dplcHeader
+ dplcEntry 6, $27C
+ dplcEntry $C, $744
+ dplcEntry 8, $282
+ dplcEntry 1, $750
+SonicDplcVer_frame145_End
+
+SonicDplcVer_frame146:	dplcHeader
+ dplcEntry 4, $28A
+ dplcEntry 6, $28E
+ dplcEntry $C, $744
+ dplcEntry 8, $294
+ dplcEntry 1, $750
+SonicDplcVer_frame146_End
+
+SonicDplcVer_frame147:	dplcHeader
+ dplcEntry 8, $29C
+ dplcEntry 8, $73A
+ dplcEntry 4, $2A4
+ dplcEntry 2, $742
+SonicDplcVer_frame147_End
+
+SonicDplcVer_frame148:	dplcHeader
+ dplcEntry 8, $2A8
+ dplcEntry 8, $731
+ dplcEntry 6, $2B0
+ dplcEntry 1, $739
+SonicDplcVer_frame148_End
+
+SonicDplcVer_frame149:	dplcHeader
+ dplcEntry $C, $751
+ dplcEntry 2, $A0
+ dplcEntry $10, $A2
+SonicDplcVer_frame149_End
+
+SonicDplcVer_frame150:	dplcHeader
+ dplcEntry $C, $751
+ dplcEntry 2, $B2
+ dplcEntry $C, $B4
+ dplcEntry 2, $C0
+SonicDplcVer_frame150_End
+
+SonicDplcVer_frame151:	dplcHeader
+ dplcEntry $C, $75D
+ dplcEntry 6, $CA
+ dplcEntry 4, $D0
+SonicDplcVer_frame151_End
+
+SonicDplcVer_frame152:	dplcHeader
+ dplcEntry 9, $769
+ dplcEntry $10, $DA
+SonicDplcVer_frame152_End
+
+SonicDplcVer_frame153:	dplcHeader
+ dplcEntry 9, $769
+ dplcEntry $10, $EA
+ dplcEntry 2, $FA
+SonicDplcVer_frame153_End
+
+SonicDplcVer_frame154:	dplcHeader
+ dplcEntry 9, $769
+ dplcEntry 2, $FC
+ dplcEntry $C, $FE
+ dplcEntry 2, $10A
+SonicDplcVer_frame154_End
+
+SonicDplcVer_frame155:	dplcHeader
+ dplcEntry $C, $75D
+ dplcEntry 6, $10C
+ dplcEntry 4, $112
+SonicDplcVer_frame155_End
+
+SonicDplcVer_frame156:	dplcHeader
+ dplcEntry $C, $751
+ dplcEntry $C, $116
+SonicDplcVer_frame156_End
+
+SonicDplcVer_frame157:	dplcHeader
+ dplcEntry 2, $772
+ dplcEntry 8, $774
+ dplcEntry 6, $128
+ dplcEntry 4, $12E
+ dplcEntry 2, $132
+SonicDplcVer_frame157_End
+
+SonicDplcVer_frame158:	dplcHeader
+ dplcEntry 2, $772
+ dplcEntry 8, $774
+ dplcEntry 2, $134
+ dplcEntry 8, $136
+ dplcEntry 4, $13E
+ dplcEntry 2, $142
+SonicDplcVer_frame158_End
+
+SonicDplcVer_frame159:	dplcHeader
+ dplcEntry 6, $77C
+ dplcEntry 4, $782
+ dplcEntry 4, $14C
+ dplcEntry 2, $150
+ dplcEntry 4, $152
+SonicDplcVer_frame159_End
+
+SonicDplcVer_frame160:	dplcHeader
+ dplcEntry 2, $786
+ dplcEntry 8, $788
+ dplcEntry 2, $15C
+ dplcEntry 4, $15E
+ dplcEntry $C, $162
+SonicDplcVer_frame160_End
+
+SonicDplcVer_frame161:	dplcHeader
+ dplcEntry 2, $786
+ dplcEntry 8, $788
+ dplcEntry 2, $16E
+ dplcEntry 2, $178
+ dplcEntry 8, $170
+ dplcEntry 4, $17A
+SonicDplcVer_frame161_End
+
+SonicDplcVer_frame162:	dplcHeader
+ dplcEntry 2, $786
+ dplcEntry 8, $788
+ dplcEntry 2, $17E
+ dplcEntry 8, $180
+ dplcEntry 4, $188
+ dplcEntry 2, $18C
+SonicDplcVer_frame162_End
+
+SonicDplcVer_frame163:	dplcHeader
+ dplcEntry 6, $77C
+ dplcEntry 4, $782
+ dplcEntry 4, $18E
+ dplcEntry 2, $192
+ dplcEntry 4, $194
+SonicDplcVer_frame163_End
+
+SonicDplcVer_frame164:	dplcHeader
+ dplcEntry 2, $772
+ dplcEntry 8, $774
+ dplcEntry 6, $198
+ dplcEntry 2, $19E
+ dplcEntry 4, $1A2
+ dplcEntry 2, $1A0
+SonicDplcVer_frame164_End
+
+SonicDplcVer_frame165:	dplcHeader
+ dplcEntry $C, $790
+ dplcEntry $C, $1AE
+ dplcEntry 4, $1BA
+SonicDplcVer_frame165_End
+
+SonicDplcVer_frame166:	dplcHeader
+ dplcEntry $C, $790
+ dplcEntry $C, $1BE
+ dplcEntry 4, $1CA
+SonicDplcVer_frame166_End
+
+SonicDplcVer_frame167:	dplcHeader
+ dplcEntry $C, $79C
+ dplcEntry 4, $1D6
+ dplcEntry 4, $1DA
+SonicDplcVer_frame167_End
+
+SonicDplcVer_frame168:	dplcHeader
+ dplcEntry 9, $7A8
+ dplcEntry $C, $1E6
+SonicDplcVer_frame168_End
+
+SonicDplcVer_frame169:	dplcHeader
+ dplcEntry 9, $7A8
+ dplcEntry 4, $1F2
+ dplcEntry $C, $1F6
+SonicDplcVer_frame169_End
+
+SonicDplcVer_frame170:	dplcHeader
+ dplcEntry 9, $7A8
+ dplcEntry $C, $202
+ dplcEntry 4, $20E
+SonicDplcVer_frame170_End
+
+SonicDplcVer_frame171:	dplcHeader
+ dplcEntry $C, $79C
+ dplcEntry 4, $212
+ dplcEntry 4, $216
+SonicDplcVer_frame171_End
+
+SonicDplcVer_frame172:	dplcHeader
+ dplcEntry $C, $790
+ dplcEntry $C, $21A
+SonicDplcVer_frame172_End
+
+SonicDplcVer_frame173:	dplcHeader
+ dplcEntry 4, $226
+ dplcEntry $C, $7B1
+ dplcEntry 8, $232
+ dplcEntry 1, $7BD
+SonicDplcVer_frame173_End
+
+SonicDplcVer_frame174:	dplcHeader
+ dplcEntry 4, $23C
+ dplcEntry 6, $240
+ dplcEntry $C, $7B1
+ dplcEntry 8, $246
+ dplcEntry 1, $7BD
+SonicDplcVer_frame174_End
+
+SonicDplcVer_frame175:	dplcHeader
+ dplcEntry 8, $24E
+ dplcEntry 2, $7BE
+ dplcEntry 8, $7C0
+ dplcEntry 4, $25E
+ dplcEntry 1, $7C8
+SonicDplcVer_frame175_End
+
+SonicDplcVer_frame176:	dplcHeader
+ dplcEntry 8, $264
+ dplcEntry $C, $7C9
+ dplcEntry 6, $274
+ dplcEntry 1, $7D5
+SonicDplcVer_frame176_End
+
+SonicDplcVer_frame177:	dplcHeader
+ dplcEntry 6, $27C
+ dplcEntry $C, $7C9
+ dplcEntry 8, $282
+ dplcEntry 1, $7D5
+SonicDplcVer_frame177_End
+
+SonicDplcVer_frame178:	dplcHeader
+ dplcEntry 4, $28A
+ dplcEntry 6, $28E
+ dplcEntry $C, $7C9
+ dplcEntry 8, $294
+ dplcEntry 1, $7D5
+SonicDplcVer_frame178_End
+
+SonicDplcVer_frame179:	dplcHeader
+ dplcEntry 8, $29C
+ dplcEntry 2, $7BE
+ dplcEntry 8, $7C0
+ dplcEntry 4, $2A4
+ dplcEntry 1, $7C8
+SonicDplcVer_frame179_End
+
+SonicDplcVer_frame180:	dplcHeader
+ dplcEntry 8, $2A8
+ dplcEntry 2, $7B2
+ dplcEntry 8, $7B5
+ dplcEntry 6, $2B0
+ dplcEntry 1, $7BD
+SonicDplcVer_frame180_End
+
+SonicDplcVer_frame181:	dplcHeader
+ dplcEntry 3, $845
+ dplcEntry 1, $848
+ dplcEntry 4, $849
+ dplcEntry 6, $84D
+SonicDplcVer_frame181_End
+
+SonicDplcVer_frame182:	dplcHeader
+ dplcEntry 2, $853
+ dplcEntry $C, $855
+ dplcEntry 3, $861
+ dplcEntry 2, $864
+SonicDplcVer_frame182_End
+
+SonicDplcVer_frame183:	dplcHeader
+ dplcEntry 3, $866
+ dplcEntry 4, $869
+ dplcEntry 3, $86D
+ dplcEntry 4, $870
+SonicDplcVer_frame183_End
+
+SonicDplcVer_frame184:	dplcHeader
+ dplcEntry 3, $874
+ dplcEntry 8, $877
+ dplcEntry 4, $87F
+ dplcEntry 2, $883
+ dplcEntry 1, $885
+SonicDplcVer_frame184_End
+
+SonicDplcVer_frame185:	dplcHeader
+ dplcEntry 6, $886
+ dplcEntry 1, $88C
+ dplcEntry 4, $849
+ dplcEntry 6, $88D
+SonicDplcVer_frame185_End
+
+SonicDplcVer_frame186:	dplcHeader
+ dplcEntry 2, $893
+ dplcEntry $C, $895
+ dplcEntry 3, $861
+ dplcEntry 1, $8A1
+SonicDplcVer_frame186_End
+
+SonicDplcVer_frame187:	dplcHeader
+ dplcEntry 6, $8A2
+ dplcEntry 4, $869
+ dplcEntry 1, $8A8
+ dplcEntry 6, $8A9
+SonicDplcVer_frame187_End
+
+SonicDplcVer_frame188:	dplcHeader
+ dplcEntry 3, $874
+ dplcEntry 8, $8AF
+ dplcEntry 4, $8B7
+ dplcEntry 2, $8BB
+ dplcEntry 1, $885
+SonicDplcVer_frame188_End
+
+SonicDplcVer_frame189:	dplcHeader
+ dplcEntry 6, $8BD
+ dplcEntry 4, $8C3
+ dplcEntry 4, $8C7
+ dplcEntry 8, $8CB
+SonicDplcVer_frame189_End
+
+SonicDplcVer_frame190:	dplcHeader
+ dplcEntry 6, $8D3
+ dplcEntry 4, $8D9
+ dplcEntry 4, $8C7
+ dplcEntry 8, $8DD
+SonicDplcVer_frame190_End
+
+SonicDplcVer_frame191:	dplcHeader
+ dplcEntry 6, $8BD
+ dplcEntry 4, $8C3
+ dplcEntry 4, $8C7
+ dplcEntry 8, $8E5
+SonicDplcVer_frame191_End
+
+SonicDplcVer_frame192:	dplcHeader
+ dplcEntry 6, $8D3
+ dplcEntry 4, $8D9
+ dplcEntry 4, $8C7
+ dplcEntry 8, $8ED
+SonicDplcVer_frame192_End
+
+SonicDplcVer_frame193:	dplcHeader
+ dplcEntry 3, $8F5
+ dplcEntry $C, $8F8
+SonicDplcVer_frame193_End
+
+SonicDplcVer_frame194:	dplcHeader
+ dplcEntry 9, $904
+ dplcEntry 3, $90D
+ dplcEntry 4, $910
+SonicDplcVer_frame194_End
+
+SonicDplcVer_frame195:	dplcHeader
+ dplcEntry 9, $833
+ dplcEntry 3, $90D
+ dplcEntry 4, $910
+SonicDplcVer_frame195_End
+
+SonicDplcVer_frame196:	dplcHeader
+ dplcEntry 9, $83C
+ dplcEntry 3, $90D
+ dplcEntry 4, $910
+SonicDplcVer_frame196_End
+
+SonicDplcVer_frame197:	dplcHeader
+ dplcEntry 9, $904
+ dplcEntry 3, $90D
+ dplcEntry 4, $914
+SonicDplcVer_frame197_End
+
+SonicDplcVer_frame198:	dplcHeader
+ dplcEntry 9, $833
+ dplcEntry 3, $90D
+ dplcEntry 4, $914
+SonicDplcVer_frame198_End
+
+SonicDplcVer_frame199:	dplcHeader
+ dplcEntry 9, $83C
+ dplcEntry 3, $90D
+ dplcEntry 4, $914
+SonicDplcVer_frame199_End
+
+SonicDplcVer_frame200:	dplcHeader
+ dplcEntry $C, $918
+ dplcEntry 4, $924
+ dplcEntry 4, $928
+SonicDplcVer_frame200_End
+
+SonicDplcVer_frame201:	dplcHeader
+ dplcEntry $C, $92C
+ dplcEntry 4, $938
+ dplcEntry 4, $928
+SonicDplcVer_frame201_End
+
+SonicDplcVer_frame202:	dplcHeader
+ dplcEntry $C, $93C
+ dplcEntry 4, $948
+ dplcEntry 4, $928
+SonicDplcVer_frame202_End
+
+SonicDplcVer_frame203:	dplcHeader
+ dplcEntry $C, $94C
+ dplcEntry 2, $924
+ dplcEntry 2, $958
+ dplcEntry 2, $93A
+ dplcEntry 4, $928
+SonicDplcVer_frame203_End
+
+SonicDplcVer_frame204:	dplcHeader
+ dplcEntry 8, $95A
+ dplcEntry 6, $962
+ dplcEntry 4, $968
+ dplcEntry 6, $96C
+SonicDplcVer_frame204_End
+
+SonicDplcVer_frame205:	dplcHeader
+ dplcEntry 8, $972
+ dplcEntry 6, $962
+ dplcEntry 4, $97A
+ dplcEntry 6, $97E
+SonicDplcVer_frame205_End
+
+SonicDplcVer_frame206:	dplcHeader
+ dplcEntry 8, $984
+ dplcEntry 6, $962
+ dplcEntry 6, $98C
+ dplcEntry 6, $992
+SonicDplcVer_frame206_End
+
+SonicDplcVer_frame207:	dplcHeader
+ dplcEntry 4, $998
+ dplcEntry $C, $99C
+ dplcEntry 4, $9A8
+SonicDplcVer_frame207_End
+
+SonicDplcVer_frame208:	dplcHeader
+ dplcEntry 4, $9AC
+ dplcEntry $C, $9B0
+ dplcEntry 4, $9BC
+SonicDplcVer_frame208_End
+
+SonicDplcVer_frame209:	dplcHeader
+ dplcEntry 4, $9C0
+ dplcEntry $C, $9C4
+ dplcEntry 4, $9BC
+SonicDplcVer_frame209_End
+
+SonicDplcVer_frame210:	dplcHeader
+ dplcEntry 8, $9D0
+ dplcEntry 8, $9D8
+ dplcEntry 2, $9E0
+ dplcEntry 4, $9E2
+SonicDplcVer_frame210_End
+
+SonicDplcVer_frame211:	dplcHeader
+ dplcEntry 8, $9E6
+ dplcEntry 8, $9EE
+ dplcEntry 2, $9E0
+ dplcEntry 4, $9E2
+SonicDplcVer_frame211_End
+
+SonicDplcVer_frame212:	dplcHeader
+ dplcEntry 8, $9F6
+ dplcEntry 8, $9FE
+ dplcEntry 2, $9E0
+ dplcEntry 4, $9E2
+SonicDplcVer_frame212_End
+
+SonicDplcVer_frame213:	dplcHeader
+ dplcEntry 6, $A06
+ dplcEntry $C, $A0C
+SonicDplcVer_frame213_End
 
 	even

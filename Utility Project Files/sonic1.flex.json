@@ -18,7 +18,8 @@
                         "path": "../artunc/Sonic.unc",
                         "compression": "Uncompressed",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Sonic.asm",
@@ -47,7 +48,8 @@
                         "path": "../artnem/Signpost.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Signpost.asm",
@@ -76,7 +78,8 @@
                         "path": "../artnem/Rings.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Rings (REV00).asm",
@@ -105,7 +108,8 @@
                         "path": "../artnem/Rings.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Rings (REV01).asm",
@@ -134,7 +138,8 @@
                         "path": "../artnem/Monitors.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Monitor.asm",
@@ -163,7 +168,8 @@
                         "path": "../artnem/Spikes.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Spikes.asm",
@@ -196,7 +202,8 @@
                         "path": "../artnem/Prison Capsule.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Prison Capsule.asm",
@@ -225,7 +232,8 @@
                         "path": "../artunc/Giant Ring.unc",
                         "compression": "Uncompressed",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Giant Ring.asm",
@@ -254,7 +262,8 @@
                         "path": "../artnem/Monitors.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Invisible Barriers.asm",
@@ -287,7 +296,8 @@
                         "path": "../artnem/Lamppost.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Lamppost.asm",
@@ -316,7 +326,8 @@
                         "path": "../artnem/Hidden Bonuses.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Hidden Bonuses.asm",
@@ -348,7 +359,8 @@
                                 "path": "../artnem/Shield.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Shield and Invincibility.asm",
@@ -376,7 +388,8 @@
                                 "path": "../artnem/Invincibility Stars.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Shield and Invincibility.asm",
@@ -416,7 +429,8 @@
                                 "path": "../artnem/Spring Horizontal.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Springs.asm",
@@ -449,7 +463,8 @@
                                 "path": "../artnem/Spring Vertical.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Springs.asm",
@@ -486,7 +501,8 @@
                                 "path": "../artnem/Animal Chicken.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 2.asm",
@@ -514,7 +530,8 @@
                                 "path": "../artnem/Animal Flicky.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 2.asm",
@@ -543,7 +560,8 @@
                                 "path": "../artnem/Animal Penguin.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 1.asm",
@@ -571,7 +589,8 @@
                                 "path": "../artnem/Animal Pig.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 3.asm",
@@ -599,7 +618,8 @@
                                 "path": "../artnem/Animal Rabbit.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 1.asm",
@@ -627,7 +647,8 @@
                                 "path": "../artnem/Animal Squirrel.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 3.asm",
@@ -655,7 +676,8 @@
                                 "path": "../artnem/Animal Seal.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "../_maps/Animals 2.asm",
@@ -677,7 +699,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -696,7 +718,8 @@
                         "path": "../artnem/GHZ Giant Ball.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/GHZ Ball.asm",
@@ -725,7 +748,8 @@
                         "path": "../artnem/GHZ Bridge.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Bridge.asm",
@@ -758,7 +782,8 @@
                         "path": "../artnem/GHZ Swinging Platform.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Swinging Platforms (GHZ).asm",
@@ -786,7 +811,8 @@
                         "path": "../artnem/GHZ Spiked Log.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Spiked Pole Helix.asm",
@@ -815,7 +841,8 @@
                         "path": "../artnem/8x8 - GHZ1.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Platforms (GHZ).asm",
@@ -844,7 +871,8 @@
                         "path": "../artnem/8x8 - GHZ1.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Collapsing Ledge.asm",
@@ -873,7 +901,8 @@
                         "path": "../artnem/GHZ Bridge.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Bridge.asm",
@@ -902,7 +931,8 @@
                         "path": "../artnem/GHZ Purple Rock.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Purple Rock.asm",
@@ -931,7 +961,8 @@
                         "path": "../artnem/GHZ Breakable Wall.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Smashable Walls.asm",
@@ -960,7 +991,8 @@
                         "path": "../artnem/GHZ Edge Wall.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/GHZ Edge Walls.asm",
@@ -992,7 +1024,8 @@
                         "path": "../artnem/Enemy Buzz Bomber.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Buzz Bomber.asm",
@@ -1021,7 +1054,8 @@
                         "path": "../artnem/Enemy Chopper.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Chopper.asm",
@@ -1049,7 +1083,8 @@
                         "path": "../artnem/Enemy Crabmeat.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Crabmeat.asm",
@@ -1078,7 +1113,8 @@
                         "path": "../artnem/Enemy Motobug.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Moto Bug.asm",
@@ -1111,7 +1147,8 @@
                         "path": "../artnem/Enemy Newtron.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Newtron.asm",
@@ -1148,7 +1185,8 @@
                         "path": "../artnem/Fireballs.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Fireballs.asm",
@@ -1177,7 +1215,8 @@
                         "path": "../artnem/8x8 - MZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/MZ Large Grassy Platforms.asm",
@@ -1209,7 +1248,8 @@
                         "path": "../artnem/MZ Green Glass Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/MZ Large Green Glass Blocks.asm",
@@ -1238,7 +1278,8 @@
                         "path": "../artnem/MZ Switch.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Button.asm",
@@ -1267,7 +1308,8 @@
                         "path": "../artnem/MZ Green Pushable Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Pushable Blocks.asm",
@@ -1296,7 +1338,8 @@
                         "path": "../artnem/MZ Metal Blocks.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Sideways Stomper.asm",
@@ -1325,7 +1368,8 @@
                         "path": "../artnem/8x8 - MZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/MZ Bricks.asm",
@@ -1354,7 +1398,8 @@
                         "path": "../artnem/MZ Lava.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Wall of Lava.asm",
@@ -1383,7 +1428,8 @@
                         "path": "../artnem/MZ Green Pushable Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Smashable Green Block.asm",
@@ -1412,7 +1458,8 @@
                         "path": "../artnem/MZ Green Pushable Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Moving Blocks (MZ and SBZ).asm",
@@ -1441,7 +1488,8 @@
                         "path": "../artnem/MZ Green Pushable Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Collapsing Floors.asm",
@@ -1470,7 +1518,8 @@
                         "path": "../artnem/Enemy Basaran.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Basaran.asm",
@@ -1503,7 +1552,8 @@
                         "path": "../artnem/Enemy Buzz Bomber.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Buzz Bomber.asm",
@@ -1532,7 +1582,8 @@
                         "path": "../artnem/Enemy Caterkiller.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Caterkiller.asm",
@@ -1561,7 +1612,8 @@
                         "path": "../artnem/Enemy Yadrin.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Yadrin.asm",
@@ -1598,7 +1650,8 @@
                         "path": "../artnem/8x8 - SYZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Light.asm",
@@ -1627,7 +1680,8 @@
                         "path": "../artnem/8x8 - SYZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Platforms (SYZ).asm",
@@ -1655,7 +1709,8 @@
                         "path": "../artnem/Switch.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Button.asm",
@@ -1683,7 +1738,8 @@
                         "path": "../artnem/SYZ Bumper.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Bumper.asm",
@@ -1711,7 +1767,8 @@
                         "path": "../artnem/8x8 - SYZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Floating Blocks and Doors.asm",
@@ -1739,7 +1796,8 @@
                         "path": "../artnem/SYZ Small Spikeball.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Spiked Ball and Chain (SYZ).asm",
@@ -1767,7 +1825,8 @@
                         "path": "../artnem/SYZ Large Spikeball.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Big Spiked Ball.asm",
@@ -1800,7 +1859,8 @@
                         "path": "../artnem/Enemy Buzz Bomber.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Buzz Bomber.asm",
@@ -1832,7 +1892,8 @@
                         "path": "../artnem/Enemy Crabmeat.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Crabmeat.asm",
@@ -1864,7 +1925,8 @@
                         "path": "../artnem/Enemy Roller.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Roller.asm",
@@ -1892,7 +1954,8 @@
                         "path": "../artnem/Enemy Yadrin.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Yadrin.asm",
@@ -1928,7 +1991,8 @@
                         "path": "../artnem/LZ Breakable Pole.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Pole that Breaks.asm",
@@ -1956,7 +2020,8 @@
                         "path": "../artnem/LZ Flapping Door.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Flapping Door.asm",
@@ -1984,7 +2049,8 @@
                         "path": "../artnem/LZ Harpoon.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Harpoon.asm",
@@ -2013,7 +2079,8 @@
                         "path": "../artnem/Switch.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Button.asm",
@@ -2041,7 +2108,8 @@
                         "path": "../artnem/LZ 32x16 Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Moving Blocks (LZ).asm",
@@ -2069,7 +2137,8 @@
                         "path": "../artnem/LZ Vertical Door.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Floating Blocks and Doors.asm",
@@ -2097,7 +2166,8 @@
                         "path": "../artnem/LZ Spiked Ball & Chain.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Spiked Ball and Chain (LZ).asm",
@@ -2129,7 +2199,8 @@
                         "path": "../artnem/LZ Gargoyle & Fireball.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Gargoyle.asm",
@@ -2162,7 +2233,8 @@
                         "path": "../artnem/LZ Wheel.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/LZ Conveyor.asm",
@@ -2195,7 +2267,8 @@
                         "path": "../artnem/LZ Bubbles & Countdown.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Bubbles and Drowning Countdown.asm",
@@ -2224,7 +2297,8 @@
                         "path": "../artnem/LZ Horizontal Door.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/LZ Blocks.asm",
@@ -2253,7 +2327,8 @@
                         "path": "../artnem/LZ Water & Splashes.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Waterfalls.asm",
@@ -2282,7 +2357,8 @@
                         "path": "../artnem/Enemy Burrobot.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Burrobot.asm",
@@ -2311,7 +2387,8 @@
                         "path": "../artnem/Enemy Jaws.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Jaws.asm",
@@ -2344,7 +2421,8 @@
                         "path": "../artnem/Enemy Orbinaut.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Orbinaut.asm",
@@ -2381,7 +2459,8 @@
                         "path": "../artnem/Fireballs.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Fireballs.asm",
@@ -2409,7 +2488,8 @@
                         "path": "../artnem/SLZ Swinging Platform.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Swinging Platforms (SLZ).asm",
@@ -2437,7 +2517,8 @@
                         "path": "../artnem/8x8 - SLZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Platforms (SLZ).asm",
@@ -2465,7 +2546,8 @@
                         "path": "../artnem/SLZ Cannon.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Scenery.asm",
@@ -2494,7 +2576,8 @@
                         "path": "../artnem/SLZ Breakable Wall.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Smashable Walls.asm",
@@ -2523,7 +2606,8 @@
                         "path": "../artnem/SLZ 32x32 Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Collapsing Floors.asm",
@@ -2552,7 +2636,8 @@
                         "path": "../artnem/8x8 - SLZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/SLZ Elevators.asm",
@@ -2581,7 +2666,8 @@
                         "path": "../artnem/8x8 - SLZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/SLZ Circling Platform.asm",
@@ -2610,7 +2696,8 @@
                         "path": "../artnem/8x8 - SLZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Staircase.asm",
@@ -2639,7 +2726,8 @@
                         "path": "../artnem/SLZ Fan.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Fan.asm",
@@ -2668,7 +2756,8 @@
                         "path": "../artnem/SLZ Seesaw.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Seesaw.asm",
@@ -2701,7 +2790,8 @@
                         "path": "../artnem/Enemy Orbinaut.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Orbinaut.asm",
@@ -2730,7 +2820,8 @@
                         "path": "../artnem/Enemy Bomb.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Bomb Enemy.asm",
@@ -2771,7 +2862,8 @@
                         "path": "../artnem/SYZ Large Spikeball.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Big Spiked Ball.asm",
@@ -2800,7 +2892,8 @@
                         "path": "../artnem/SBZ Small Vertical Door.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/SBZ Small Door.asm",
@@ -2828,7 +2921,8 @@
                         "path": "../artnem/Switch.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Button.asm",
@@ -2856,7 +2950,8 @@
                         "path": "../artnem/SBZ Sliding Floor Trap.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Moving Blocks (MZ and SBZ).asm",
@@ -2884,7 +2979,8 @@
                         "path": "../artnem/SBZ Collapsing Floor.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Collapsing Floors.asm",
@@ -2912,7 +3008,8 @@
                         "path": "../artnem/SBZ Junction Wheel.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Rotating Junction.asm",
@@ -2944,7 +3041,8 @@
                         "path": "../artnem/SBZ Spinning Platform.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/SBZ Spinning Platforms.asm",
@@ -2972,7 +3070,8 @@
                         "path": "../artnem/SBZ Vanishing Block.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/SBZ Vanishing Platforms.asm",
@@ -3005,7 +3104,8 @@
                         "path": "../artnem/SBZ Flaming Pipe.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Flamethrower.asm",
@@ -3037,7 +3137,8 @@
                         "path": "../artnem/SBZ Electrocuter.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Electrocuter.asm",
@@ -3065,7 +3166,8 @@
                         "path": "../artnem/SBZ Crushing Girder.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Girder Block.asm",
@@ -3094,7 +3196,8 @@
                         "path": "../artnem/Enemy Ball Hog.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Ball Hog.asm",
@@ -3123,7 +3226,8 @@
                         "path": "../artnem/Enemy Caterkiller.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Caterkiller.asm",
@@ -3156,7 +3260,8 @@
                         "path": "../artnem/Enemy Orbinaut.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Orbinaut.asm",
@@ -3184,7 +3289,8 @@
                         "path": "../artnem/Enemy Bomb.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Bomb Enemy.asm",
@@ -3221,7 +3327,8 @@
                         "path": "../artnem/Ending - Sonic.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Ending Sequence Sonic.asm",
@@ -3250,7 +3357,8 @@
                         "path": "../artnem/Ending - StH Logo.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Ending Sequence STH.asm",
@@ -3279,7 +3387,8 @@
                         "path": "../artnem/Ending - Emeralds.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Ending Sequence Emeralds.asm",
@@ -3308,7 +3417,8 @@
                         "path": "../artnem/Ending - Try Again.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Try Again & End Eggman.asm",
@@ -3345,7 +3455,8 @@
                         "path": "../artnem/Title Screen Sonic.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Title Screen Sonic.asm",
@@ -3374,7 +3485,8 @@
                         "path": "../artnem/Title Screen Foreground.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Press Start and TM.asm",
@@ -3403,7 +3515,8 @@
                         "path": "../artnem/Title Screen TM.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Press Start and TM.asm",
@@ -3440,7 +3553,8 @@
                         "path": "../artnem/Continue Screen Sonic.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Continue Screen.asm",
@@ -3469,7 +3583,8 @@
                         "path": "../artnem/Continue Screen Stuff.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Continue Screen.asm",
@@ -3510,7 +3625,8 @@
                         "path": "../artnem/HUD.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/HUD.asm",
@@ -3542,7 +3658,8 @@
                                 "path": "../artnem/HUD - Life Counter Icon.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/Lives Icon.asm",
@@ -3571,7 +3688,8 @@
                                 "path": "../artunc/HUD Numbers.unc",
                                 "compression": "Uncompressed",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/8x16 Hud Numbers.asm",
@@ -3600,7 +3718,8 @@
                                 "path": "../artunc/Lives Counter Numbers.unc",
                                 "compression": "Uncompressed",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/8x8 Hud Numbers.asm",
@@ -3629,7 +3748,8 @@
                                 "path": "../artunc/Level Select & Debug Text.unc",
                                 "compression": "Uncompressed",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/DebugSymbols.asm",
@@ -3675,7 +3795,8 @@
                         "path": "../artnem/Boss - Main.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Eggman.asm",
@@ -3708,7 +3829,8 @@
                         "path": "../artnem/Boss - Weapons.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Boss Items.asm",
@@ -3741,7 +3863,8 @@
                         "path": "../artnem/Boss - Eggman in SBZ2 & FZ.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/Eggman - Scrap Brain 2.asm",
@@ -3774,7 +3897,8 @@
                         "path": "../artnem/Boss - Eggman after FZ Fight.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/FZ Damaged Eggmobile.asm",
@@ -3807,7 +3931,8 @@
                         "path": "../artnem/Boss - Eggman after FZ Fight.nem",
                         "compression": "Nemesis",
                         "offset": 0,
-                        "extra": []
+                        "extra": [],
+                        "paletteLine": 0
                     },
                     "mappings": {
                         "path": "../_maps/FZ Eggmobile Legs.asm",
@@ -3825,7 +3950,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -3847,7 +3972,8 @@
                                 "path": "../artnem/Title Cards.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/TitleCardFont.asm",
@@ -3884,7 +4010,8 @@
                                 "path": "../artnem/Boss - Exhaust Flame.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/Exhaust Flame.asm",
@@ -3921,7 +4048,8 @@
                                 "path": "../artnem/Special Walls.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialWalls.asm",
@@ -3950,7 +4078,8 @@
                                 "path": "../artnem/Special Red-White.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -3979,7 +4108,8 @@
                                 "path": "../artnem/Special R.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4008,7 +4138,8 @@
                                 "path": "../artnem/Special UP-DOWN.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialUpAndDown.asm",
@@ -4037,7 +4168,8 @@
                                 "path": "../artnem/Special Ghost.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4066,7 +4198,8 @@
                                 "path": "../artnem/Special Glass.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4095,7 +4228,8 @@
                                 "path": "../artnem/Special GOAL.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialGOAL.asm",
@@ -4124,7 +4258,8 @@
                                 "path": "../artnem/Special Emeralds.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialChaosEmeralds.asm",
@@ -4153,7 +4288,8 @@
                                 "path": "../artnem/Special Result Emeralds.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/resultsChaosEmeralds.asm",
@@ -4182,7 +4318,8 @@
                                 "path": "../artnem/Special Emerald Twinkle.nem",
                                 "compression": "Nemesis",
                                 "offset": 0,
-                                "extra": []
+                                "extra": [],
+                                "paletteLine": 0
                             },
                             "mappings": {
                                 "path": "Scratch Mappings (Flex2 only)/specialEmeraldTwinkle.asm",
@@ -4214,7 +4351,8 @@
                                         "path": "../artnem/Special 1UP.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4243,7 +4381,8 @@
                                         "path": "../artnem/Special W.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4271,7 +4410,8 @@
                                         "path": "../artnem/Special ZONE1.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4299,7 +4439,8 @@
                                         "path": "../artnem/Special ZONE2.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4327,7 +4468,8 @@
                                         "path": "../artnem/Special ZONE3.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4355,7 +4497,8 @@
                                         "path": "../artnem/Special ZONE4.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4383,7 +4526,8 @@
                                         "path": "../artnem/Special ZONE5.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",
@@ -4411,7 +4555,8 @@
                                         "path": "../artnem/Special ZONE6.nem",
                                         "compression": "Nemesis",
                                         "offset": 0,
-                                        "extra": []
+                                        "extra": [],
+                                        "paletteLine": 0
                                     },
                                     "mappings": {
                                         "path": "Scratch Mappings (Flex2 only)/specialItemStandard.asm",

@@ -36,7 +36,7 @@ Debug_Init:	; Routine 0
 		andi.w	#$3FF,(v_bgscreenposy).w		; wrap background Y-position
 	.wrapDone:
 
-		move.b	#fr_Null,obFrame(a0)			; set Sonic's frame to null (blank)
+		move.b	#0,obFrame(a0)			; set Sonic's frame to null (blank)
 		move.b	#id_Walk,obAnim(a0)			; set Sonic's animation to walk (0)
 
 	if FixBugs

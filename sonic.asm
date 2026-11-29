@@ -14,13 +14,13 @@
 DebugPathSwappers: = 1
 ;	| If 1, show path swappers in debug mode and play SFX when passing one (ProjectSonic1TwoEight only)
 
-Revision = 1
+Revision = 0
 ; 	| If 0, build the original version of the game, dubbed REV00
 ; 	| If 1, build the later version, dubbed REV01, which includes various bugfixes and enhancements
 ; 	| If 2, build the hacked version from Sonic Mega Collection, dubbed REVXB,
 ;	|       which (sloppily) fixes the infamous "spike bug" -- not recommended
 
-FixBugs = 0
+FixBugs = 1
 ;	| If 1, enables various bugfixes across the game and sound driver
 ;	|       (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
 
@@ -28,13 +28,13 @@ CheatsEnabled = 0
 ;	| If 1, all in-game cheats (Level Select, Debug Mode, Slow-Motion, Japanese Credits)
 ;	|       will be enabled by default, without requiring any title screen button inputs
 
-AllOptimizations = 0
+AllOptimizations = 1
 ;	| If 1, enables all optimizations
-SkipChecksumCheck = 0|AllOptimizations
+SkipChecksumCheck = 1|AllOptimizations
 ;	| If 1, disables the slow bootup checksum calculation
-ZeroOffsetOptimization = 0|AllOptimizations
+ZeroOffsetOptimization = 1|AllOptimizations
 ;	| If 1, makes a handful of zero-offset instructions smaller
-PaddingOptimization = 0|AllOptimizations
+PaddingOptimization = 1|AllOptimizations
 ;	| If 1, removes about 3 KB of various superfluous padding
 
 EnableSRAM = 0
@@ -418,6 +418,7 @@ GameInit:
 .clearRAM:	move.l	d7,(a6)+				; clear RAM
 		dbf	d6,.clearRAM				; loop until done
 
+		jsr	(InitDMAQueue).l
 		bsr.w	VDPSetupGame				; initialize (proper) VDP registers
 		bsr.w	DACDriverLoad				; initialize Z80 DAC driver
 		bsr.w	JoypadInit				; initialize controller ports
@@ -833,13 +834,9 @@ VBlank_Levels:
 		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
 
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
+		jsr	ProcessDMAQueue(pc)
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
-
-		tst.b	(f_sonframechg).w			; has Sonic's sprite changed?
-		beq.s	.nochg					; if not, branch
-		writeVRAM	v_sgfx_buffer,ArtTile_Sonic*tile_size ; load new Sonic gfx
-		move.b	#0,(f_sonframechg).w			; clear Sonic gfx update flag
-	.nochg:
+		jsr	ProcessDMAQueue(pc)
 
 		startZ80					; restart Z80
 
@@ -891,16 +888,12 @@ VBlank_SpecialStage:
 		bsr.w	ReadJoypads				; read joypads and update buffered inputs in RAM
 		writeCRAM	v_palette,0			; write regular palette buffer to CRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
+		jsr	ProcessDMAQueue(pc)
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
+		jsr	ProcessDMAQueue(pc)
 		startZ80					; restart Z80
 
 		bsr.w	PalCycle_SS				; advance special stage palette cycle and animate bird/fish graphics
-
-		tst.b	(f_sonframechg).w			; has Sonic's sprite changed?
-		beq.s	.nochg					; if not, branch
-		writeVRAM	v_sgfx_buffer,ArtTile_Sonic*tile_size ; load new Sonic gfx
-		move.b	#0,(f_sonframechg).w			; clear Sonic gfx update flag
-	.nochg:
 
 		tst.w	(v_generictimer).w			; is generic timer set?
 		beq.w	.end					; if not, branch
@@ -931,13 +924,9 @@ VBlank_Ending:
 		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
 
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
+		jsr	ProcessDMAQueue(pc)
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
-
-		tst.b	(f_sonframechg).w			; has Sonic's sprite changed?
-		beq.s	.nochg					; if not, branch
-		writeVRAM	v_sgfx_buffer,ArtTile_Sonic*tile_size ; load new Sonic gfx
-		move.b	#0,(f_sonframechg).w			; clear Sonic gfx update flag
-	.nochg:
+		jsr	ProcessDMAQueue(pc)
 
 		startZ80					; restart Z80
 
@@ -988,14 +977,10 @@ VBlank_Continue:
 
 		writeCRAM	v_palette,0			; write regular palette buffer to CRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
+		jsr	ProcessDMAQueue(pc)
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
+		jsr	ProcessDMAQueue(pc)
 		startZ80					; restart Z80
-
-		tst.b	(f_sonframechg).w			; has Sonic's sprite changed?
-		beq.s	.nochg					; if not, branch
-		writeVRAM	v_sgfx_buffer,ArtTile_Sonic*tile_size ; load new Sonic gfx
-		move.b	#0,(f_sonframechg).w			; clear Sonic gfx update flag
-	.nochg:
 
 		tst.w	(v_generictimer).w			; is generic timer set?
 		beq.w	.end					; if not, branch
@@ -1023,7 +1008,9 @@ VBlank_StandardTransfers:
 	.waterBelow:
 
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
+		jsr	ProcessDMAQueue(pc)
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
+		jsr	ProcessDMAQueue(pc)
 
 		startZ80					; restart Z80
 		rts						; return
@@ -1191,6 +1178,9 @@ VDPSetupArray:
 VDPSetupArray_End:
 
 
+		include	"_inc/DMA-Queue.asm"
+
+
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Subroutine to clear the screen (plane mappings, sprites, and scroll data)
@@ -1218,7 +1208,7 @@ ClearScreen:
 		clearRAM v_spritetablebuffer,v_spritetablebuffer_end+4 ; clear sprite table buffer
 		clearRAM v_hscrolltablebuffer,v_hscrolltablebuffer_end_padded+4 ; clear H-Scroll table buffer
 	endif
-
+		ResetDMAQueue
 		rts						; return
 ; End of function ClearScreen
 
@@ -3808,7 +3798,7 @@ End_MoveSon2:
 		move.w	d0,(v_player+obInertia).w		; clear ground speed to make Sonic stop immediately
 		move.b	#$81,(f_playerctrl).w			; set control ignore and disabled object interaction flags
 
-		move.b	#fr_Wait2,(v_player+obFrame).w		; force Sonic to a specific waiting frame
+		move.b	#4,(v_player+obFrame).w		; force Sonic to a specific waiting frame
 		move.w	#(id_Wait<<8)+id_Wait,(v_player+obAnim).w ; use "standing" animation and prevent it from getting immediately restarted
 		move.b	#3,(v_player+obTimeFrame).w		; set a bit of an animation interval so Sonic keeps looking when he gets replaced on the next frame
 		rts						; return
@@ -4709,7 +4699,7 @@ Nem_Monitors:	binclude	"artnem/Monitors.nem"
 		even
 Nem_Explode:	binclude	"artnem/Explosion.nem"
 		even
-Nem_Points:	binclude	"artnem/Points.nem" ; points from destroyed enemy or object
+Art_Points:	binclude	"artunc/Points.unc" ; points from destroyed enemy or object
 		even
 Nem_GameOver:	binclude	"artnem/Game Over.nem" ; game over / time over
 		even

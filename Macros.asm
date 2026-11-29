@@ -396,3 +396,18 @@ __LABEL__:	label	 *
 		binclude path
 __LABEL___end:	label	 *
 		endm
+
+; ---------------------------------------------------------------------------
+; macro to declare an offset table
+; ---------------------------------------------------------------------------
+offsetTable macro {INTLABEL}
+current_offset_table := __LABEL__
+__LABEL__ label *
+    endm
+
+; ---------------------------------------------------------------------------
+; macro to declare an entry in an offset table
+; ---------------------------------------------------------------------------
+offsetTableEntry macro ptr
+	dc.ATTRIBUTE ptr-current_offset_table
+    endm
