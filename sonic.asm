@@ -55,6 +55,10 @@ ZoneCount = 6
 	include "MacroSetup.asm"
 
 ; ===========================================================================
+; Equates section - Names for S2CD definitions
+	include "sound/Sonic-2-Clone-Driver-v2/Definitions.asm"
+
+; ===========================================================================
 ; Simplifying macros and functions
 	include	"Macros.asm"
 
@@ -686,9 +690,8 @@ VBlank:
 		jsr	VBlank_Index(pc,d0.w)			; jump to VBlank routine and then return here
 
 VBlank_Music:
-		jsr	(UpdateMusic).l				; run sound driver to advance music
-
 VBlank_Exit:
+		SMPS_UpdateSoundDriver
 		addq.l	#1,(v_vblank_count).w			; increment VBlank counter
 		movem.l	(sp)+,d0-a6				; restore all backed-up registers
 		rte						; return from interrupt and resume normal operation
@@ -853,8 +856,7 @@ VBlank_Levels:
 		cmpi.b	#96,(v_hblank_line).w			; is LZ water surface within 96 pixels of the top of the screen?
 		bhs.s	VBlank_UpdateScreen			; if not, do screen updates now
 		move.b	#1,(f_doupdatesinhblank).w		; otherwise, we don't have enough time to do them now before HBlank hits, defer updates to then
-		addq.l	#4,sp					; skip return address (i.e. postpone updating the sound driver as well)
-		bra.w	VBlank_Exit				; go straight back to to the VBlank exit
+		rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1052,7 +1054,6 @@ HBlank:
 		clr.b	(f_doupdatesinhblank).w			; clear delayed updates flag
 		movem.l	d0-a6,-(sp)				; backup all registers except stack pointer (a7)
 		bsr.w	VBlank_UpdateScreen			; do all the screen updates that were skipped during VBlank now
-		jsr	(UpdateMusic).l				; update the sound driver
 		movem.l	(sp)+,d0-a6				; restore registers
 		rte						; return from horizontal interrupt and resume normal operation
 ; End of function HBlank
@@ -1212,34 +1213,10 @@ ClearScreen:
 		rts						; return
 ; End of function ClearScreen
 
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Subroutine to load the DAC driver
-; ---------------------------------------------------------------------------
-
-; SoundDriverLoad: <-- old misnomer
-DACDriverLoad:
-		nop						; delay
-		stopZ80						; request Z80 stop on
-		deassertZ80Reset				; request Z80 reset off
-		lea	(DACDriver).l,a0			; load compressed DAC driver address as source
-		lea	(z80_ram).l,a1				; set Z80 RAM address as target
-		bsr.w	KosDec					; decompress the DAC driver into Z80 RAM
-		assertZ80Reset					; request Z80 reset on
-		nop						; delay (while the Z80 resets)
-		nop						; ''
-		nop						; ''
-		nop						; ''
-		deassertZ80Reset				; request Z80 reset off
-		startZ80					; request Z80 stop off
-		rts						; return
-; End of function DACDriverLoad
 
 ; ===========================================================================
-; >>> Subroutines to queue sound commands to be executed by the sound driver during VBlank
-	; includes QueueSound1, QueueSound2, QueueSound3
-	; (formerly called PlaySound, PlaySound_Special, PlaySound_Unknown)
-	include	"_inc/Queue Sound Routines.asm"
+; >>> Subroutines for S2CD
+	include "sound/Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 
 
 ; ===========================================================================
@@ -2211,19 +2188,11 @@ LevSel_SelectionMade:
 		; 9E/9F shortcuts with hidden Japanese Credits cheat
 		tst.b	(f_creditscheat).w			; is hidden Japanese Credits cheat on?
 		beq.s	LevSel_NoCheat				; if not, branch
-		cmpi.w	#$9F,d0					; is sound $9F being played?
+		cmpi.w	#$1F,d0					; is sound $9F being played?
 		beq.s	LevSel_Ending				; if yes, go to Ending Sequence
-		cmpi.w	#$9E,d0					; is sound $9E being played?
+		cmpi.w	#$1E,d0					; is sound $9E being played?
 		beq.s	LevSel_Credits				; if yes, go to Credits
 LevSel_NoCheat:
-	if FixBugs=0
-		; This is a workaround for a bug (see PlaySoundID in the sound driver for more info)
-		cmpi.w	#bgm__Last+1,d0				; is sound $80-$93 being played?
-		blo.s	LevSel_PlaySnd				; if yes, branch
-		cmpi.w	#sfx__First,d0				; is sound $94-$9F being played?
-		blo.s	LevelSelect				; if yes, branch
-LevSel_PlaySnd:
-	endif
 		bsr.w	QueueSound2				; play selected sound
 		bra.s	LevelSelect				; loop level select
 ; ===========================================================================
@@ -2484,16 +2453,11 @@ LevSel_SndTest:
 		btst	#bitL,d1				; is left pressed?
 		beq.s	LevSel_Right				; if not, branch
 		subq.w	#1,d0					; subtract 1 from sound test
-		bhs.s	LevSel_Right				; is result still positive? if yes, branch
-		moveq	#sfx__Last-$80,d0 			; if sound test moves below 0, set to last entry (non-$80 based)
 
 LevSel_Right:
 		btst	#bitR,d1				; is right pressed?
 		beq.s	LevSel_Refresh2				; if not, branch
 		addq.w	#1,d0					; add 1 to sound test
-		cmpi.w	#sfx__Last-$80+1,d0			; is result now past the last entry?
-		blo.s	LevSel_Refresh2				; if not, branch
-		moveq	#0,d0					; if sound test moves above last entry, set to 0
 
 LevSel_Refresh2:
 		move.w	d0,(v_levselsound).w			; set sound test number
@@ -2566,7 +2530,6 @@ LevSelTextLoad:
 LevSel_DrawSnd:
 		locVRAM	levsel_vram_sndtestnum			; write sound test number position to VRAM
 		move.w	(v_levselsound).w,d0			; get currently selected sound test number
-		addi.w	#$80,d0					; make sound ID to be drawn $80-based
 		move.b	d0,d2					; backup number
 		lsr.b	#4,d0					; move first digit to lower nybble
 		bsr.w	LevSel_ChgSnd				; draw 1st digit
@@ -5225,7 +5188,7 @@ ObjPos_Null:	dc.b $FF, $FF, 0, 0, 0,	0
 
 ; ---------------------------------------------------------------------------
 
-SoundDriver:	include "s1.sounddriver.asm"
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
 		even
 
 ; ---------------------------------------------------------------------------
