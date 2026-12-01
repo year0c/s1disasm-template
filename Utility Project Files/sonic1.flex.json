@@ -32,7 +32,8 @@
                     },
                     "expanded": true,
                     "config": {
-                        "mapMacros": true
+                        "mapMacros": true,
+                        "format": "sonic"
                     }
                 },
                 {
