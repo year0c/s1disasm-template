@@ -42,14 +42,8 @@ Mon_Main:	; Routine 0
 		move.w	#priority3,obPriority(a0)			; set sprite priority to 3
 		move.b	#30/2,obActWid(a0)			; set render width
 
-		lea	(v_objstate).w,a2			; get object respawn table
-		moveq	#0,d0					; clear d0
-		move.b	obRespawnNo(a0),d0			; get monitor's respawn table index number
-	if FixBugs=0
-		; This has been relocated into the RememberState fix below
-		bclr	#7,2(a2,d0.w)				; immediately clear the respawn block flag (...why?)
-	endif
-		btst	#0,2(a2,d0.w)				; has monitor already been broken?
+		respawn_entry.s	.notbroken
+		btst	#0,(a2)					; has monitor already been broken?
 		beq.s	.notbroken				; if not, branch
 
 		move.b	#8,obRoutine(a0)			; run "Mon_Display" routine
@@ -169,15 +163,7 @@ Mon_Animate:	; Routine 6
 		bsr.w	AnimateSprite				; animate monitor
 
 Mon_Display:	; Routine 8
-	if FixBugs
 		bra.w	RememberState				; handle display, respawn table, and offscreen delete
-	else
-		; Objects shouldn't call DisplaySprite and DeleteObject in
-		; the same frame or else cause a null-pointer dereference.
-		bsr.w	DisplaySprite				; display monitor
-		out_of_range.w	DeleteObject			; check if monitor has gone offscreen and delete it if so
-		rts						; return
-	endif
 ; ===========================================================================
 
 Mon_BreakOpen:	; Routine 4 (set from ReactToItem)
@@ -201,10 +187,9 @@ Mon_Explode:
 
 ; .fail:
 Mon_RememberBroken:
-		lea	(v_objstate).w,a2			; get object respawn table
-		moveq	#0,d0					; clear d0
-		move.b	obRespawnNo(a0),d0			; get monitor's respawn table index number
-		bset	#0,2(a2,d0.w)				; remember that this monitor has been broken in respawn table
+		respawn_entry.s	.broken
+		bset	#0,(a2)
+.broken:
 
 		move.b	#9,obAnim(a0)				; set monitor animation to broken
 		bra.w	DisplaySprite				; keep displaying broken monitor
