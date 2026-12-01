@@ -16,7 +16,7 @@ BossMarble_Index:
 		dc.w BossMarble_FlameMain-BossMarble_Index
 		dc.w BossMarble_TubeMain-BossMarble_Index
 
-BossFire_GenericTimer:	equ objoff_29				; timer used for fireball that is spawned by Eggman, as well as used for a counter
+BossFire_GenericTimer:	equ objoff_2B				; timer used for fireball that is spawned by Eggman, as well as used for a counter
 BossFire_SpreadX:	equ objoff_32				; scratch RAM used to save X of where the first fireball hit
 BossMarble_ParentObj:	equ objoff_34 				; Pointer to main boss controller
 BossMarble_LavaTimer:	equ objoff_34				; countdown for lava spawn timer
@@ -55,7 +55,10 @@ BossMarble_LoadBoss:
 		clr.b	ob2ndRout(a1)				; clear second routine status (ShipIndex below)
 		move.b	(a2)+,obRoutine(a1)			; load first objData byte and increment
 		move.b	(a2)+,obAnim(a1)
-		move.b	(a2)+,obPriority(a1)
+		moveq	#0,d5
+		move.b	(a2)+,d5			; read byte priority index: 0-7
+		lsl.w	#7,d5				; convert to queue offset: $000-$380
+		move.w	d5,obPriority(a1)		; set sprite priority
 		move.l	#Map_Eggman,obMap(a1)			; load mappings and graphics for the object
 		move.w	#ArtTile_Eggman,obGfx(a1)
 		move.b	#sprite_cam_field,obRender(a1)		; set the object to position based on where it is in the level and not a static position on screen
@@ -546,7 +549,7 @@ BossFire_Main:		; Routine 0
 		move.l	#Map_Fire,obMap(a0)			; load mappings, graphics, and set render style
 		move.w	#ArtTile_MZ_Fireball,obGfx(a0)
 		move.b	#sprite_cam_field,obRender(a0)
-		move.b	#5,obPriority(a0)			; set render priority (to allow to hide behind lava)
+		move.w	#priority5,obPriority(a0)			; set render priority (to allow to hide behind lava)
 		move.w	obY(a0),obBossY(a0)			; copy Y
 		move.b	#16/2,obActWid(a0)			; set object width
 		addq.b	#2,obRoutine(a0)			; increment the object routine

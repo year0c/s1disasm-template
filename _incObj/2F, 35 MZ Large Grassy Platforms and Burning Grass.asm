@@ -12,7 +12,7 @@ LargeGrass:
 LGrass_Index:	dc.w LGrass_Main-LGrass_Index
 		dc.w LGrass_Action-LGrass_Index
 
-lgrass_origX:	equ objoff_2A	; initial X-position
+lgrass_origX:	equ obAngle	; initial X-position
 lgrass_origY:	equ objoff_2C	; initial Y-position
 lgrass_coldata:	equ objoff_30	; pointer to platform slope collision data
 lgrass_nudge:	equ objoff_34	; (type $x5 only, burnable) nudge Y-offset while Sonic is standing on platform
@@ -37,7 +37,7 @@ LGrass_Main:	; Routine 0
 		move.l	#Map_LGrass,obMap(a0)			; set mappings
 		move.w	#ArtTile_Level|Tile_Pal3|Tile_Prio,obGfx(a0) ; set art tile, palette line, and high-priority flag
 		move.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
-		move.b	#5,obPriority(a0)			; set sprite priority
+		move.w	#priority5,obPriority(a0)			; set sprite priority
 		move.w	obY(a0),lgrass_origY(a0)		; remember initial Y-position
 		move.w	obX(a0),lgrass_origX(a0)		; remember initial X-position
 
@@ -356,7 +356,7 @@ GFire_Index:	dc.w GFire_Main-GFire_Index
 		dc.w GFire_Spread-GFire_Index
 		dc.w GFire_Move-GFire_Index
 
-gfire_origX:	equ objoff_2A	; initial X-position
+gfire_origX:	equ obAngle	; initial X-position
 gfire_origY:	equ objoff_2C	; initial Y-position (set from parent)
 gfire_coldata:	equ objoff_30	; pointer to platform slope collision data
 gfire_platform:	equ objoff_38	; pointer to parent platform object
@@ -369,7 +369,7 @@ GFire_Main:	; Routine 0
 		move.w	#ArtTile_MZ_Fireball,obGfx(a0)		; set art tile
 		move.w	obX(a0),gfire_origX(a0)			; remember initial X-position
 		move.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
-		move.b	#1,obPriority(a0)			; set sprite priority (above platform and Sonic)
+		move.w	#priority1,obPriority(a0)			; set sprite priority (above platform and Sonic)
 		move.b	#col_16x16|col_hurt,obColType(a0)	; make fire balls harmful on touch
 		move.b	#16/2,obActWid(a0)			; set sprite display width
 

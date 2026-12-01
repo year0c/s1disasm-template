@@ -20,7 +20,7 @@ BossStarLight_Index:
 		dc.w BossStarLight_FlameMain-BossStarLight_Index
 		dc.w BossStarLight_PipeMain-BossStarLight_Index
 
-BossStarLight_SeesawList:	equ objoff_2A 			; location within boss object to store a list of all seesaw objects
+BossStarLight_SeesawList:	equ obAngle 			; location within boss object to store a list of all seesaw objects
 BossStarLight_ParentObj:	equ objoff_34 			; Pointer to main boss controller
 BossStarLight_SeesawSide:	equ objoff_3A			; stores basic value of which side of the saw the spike ball is on, doubled for word-traversal
 BossStarLight_GenericTimer:	equ objoff_3C 			; timer for how many frames to do an action, whether its wait for explosions, or to move in a direction
@@ -60,7 +60,10 @@ BossStarLight_LoadBoss:
 		clr.b	ob2ndRout(a1) 				; clear second routine status (ShipIndex below)
 		move.b	(a2)+,obRoutine(a1) 			; load first objData byte and increment
 		move.b	(a2)+,obAnim(a1)
-		move.b	(a2)+,obPriority(a1)
+		moveq	#0,d5
+		move.b	(a2)+,d5			; read byte priority index: 0-7
+		lsl.w	#7,d5				; convert to queue offset: $000-$380
+		move.w	d5,obPriority(a1)		; set sprite priority
 		move.l	#Map_Eggman,obMap(a1) 			; load mappings and graphics for the object
 		move.w	#ArtTile_Eggman,obGfx(a1)
 		move.b	#sprite_cam_field,obRender(a1) 		; set the object to position based on where it is in the level and not a static position on screen
@@ -535,7 +538,7 @@ BossSpikeball_Main:	; Routine 0
 		move.w	#ArtTile_Eggman_Spikeball,obGfx(a0)
 		move.b	#1,obFrame(a0)				; set frame
 		ori.b	#sprite_cam_field,obRender(a0)		; keep all other bits, set render mode to playfield coordinate mode
-		move.b	#4,obPriority(a0)			; set render priority (on the lower side)
+		move.w	#priority4,obPriority(a0)			; set render priority (on the lower side)
 		move.b	#col_16x16|col_hurt,obColType(a0)	; set collision type
 		move.b	#24/2,obActWid(a0)			; set radius of object in pixels (used for hiding sprites when off-screen)
 		movea.l	BossSpikeball_SeesawPtr(a0),a1		; copy offset address, a1 now contains the seesaw that this ball is tied to
@@ -896,7 +899,7 @@ BossSpikeball_Loop:
 		move.b	#id_BossSpikeball,obID(a1) 	; load shrapnel object
 		move.b	#$A,obRoutine(a1)		; set routine to routine 10 (below)
 		move.l	#Map_BSBall,obMap(a1)		; set mappings
-		move.b	#3,obPriority(a1)		; set priority (to appear in front of background)
+		move.w	#priority3,obPriority(a1)		; set priority (to appear in front of background)
 		move.w	#ArtTile_Eggman_Spikeball,obGfx(a1) ; set art
 		move.w	obX(a0),obX(a1)			; copy position of fragment to ball
 		move.w	obY(a0),obY(a1)

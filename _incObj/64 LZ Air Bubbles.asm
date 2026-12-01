@@ -33,7 +33,7 @@ Bub_Main:	; Routine 0
 		move.w	#ArtTile_LZ_Bubbles|Tile_Prio,obGfx(a0)	; set art tile and priority flag
 		move.b	#sprite_rendered|sprite_cam_field,obRender(a0) ; set to playfield-positioned mode and set rendered flag (avoid immediate deletion)
 		move.b	#32/2,obActWid(a0)			; set sprite display width
-		move.b	#1,obPriority(a0)			; set sprite priority (above Sonic)
+		move.w	#priority1,obPriority(a0)			; set sprite priority (above Sonic)
 
 		move.b	obSubtype(a0),d0			; get bubble type
 		bpl.s	.bubble					; is this a bubble maker? (subtype $80 or above)

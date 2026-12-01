@@ -46,7 +46,7 @@ SonicSS_Main:	; Routine 0
 		move.l	#Map_Sonic,obMap(a0)			; set mappings
 		move.w	#ArtTile_Sonic,obGfx(a0)		; set VRAM location
 		move.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
-		move.b	#0,obPriority(a0)			; set sprite priority to top
+		move.w	#priority0,obPriority(a0)			; set sprite priority to top
 
 		move.b	#id_Roll,obAnim(a0)			; set to rolling animation
 		bset	#status_rolling_bit,obStatus(a0)	; set rolling flag

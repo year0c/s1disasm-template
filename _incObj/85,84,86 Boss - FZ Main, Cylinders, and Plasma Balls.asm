@@ -22,7 +22,7 @@ BossFinal_Index:
 		dc.w BossFinal_EmptyShip-BossFinal_Index
 		dc.w BossFinal_Flame-BossFinal_Index
 
-BossFinal_ChildCmd:		equ objoff_29			; offset used to send command to child objects, treated as a one-shot (cleared right after command is sent)
+BossFinal_ChildCmd:		equ objoff_2B			; offset used to send command to child objects, treated as a one-shot (cleared right after command is sent)
 BossFinal_AttackState:		equ objoff_30			; offset used to store attack states so other sub-objects can see status
 BossFinal_EscapeTimer:		equ objoff_30			; offset used to play the hit sound, wait, and then start exploding as Eggman is fleeing
 BossFinal_ChildCounter:		equ objoff_32			; offset used to keep track of how many objects tied to the fight are still executing (for phase control). on the plasma launcher, -1 signifies the plasma phase is over
@@ -93,7 +93,10 @@ BossFinal_LoadBoss:
 		move.l	(a2)+,obMap(a1)
 		move.b	(a3)+,obRoutine(a1)
 		move.b	(a3)+,obAnim(a1)
-		move.b	(a3)+,obPriority(a1)
+		moveq	#0,d5
+		move.b	(a3)+,d5			; read byte priority index: 0-7
+		lsl.w	#7,d5				; convert to queue offset: $000-$380
+		move.w	d5,obPriority(a1)		; set sprite priority
 	if Revision=0
 		move.b	(a3)+,obWidth(a1)
 	else
@@ -651,7 +654,7 @@ BossFinal_Cockpit: ; Routine 8
 		bpl.w	BossFinal_Delete			; if so, branch
 	endif
 		bsr.w	BossDefeated				; spawn explosions
-		move.b	#2,obPriority(a0)			; set priority to 2 in order to overwrite old cockpit, but re-use a few un-damaged cockpit tiles in the middle of the ship
+		move.w	#priority2,obPriority(a0)			; set priority to 2 in order to overwrite old cockpit, but re-use a few un-damaged cockpit tiles in the middle of the ship
 		move.b	#0,obAnim(a0)				; set object animation to 0
 		move.l	#Map_FZDamaged,obMap(a0)		; copy damaged mappings and art
 		move.w	#ArtTile_FZ_Eggman_Fleeing,obGfx(a0)
@@ -780,7 +783,7 @@ EggmanCylinder_Main:	; Routine 0
 	endif
 		move.b	#64/2,obActWid(a0)
 		move.b	#192/2,obHeight(a0)
-		move.b	#3,obPriority(a0)			; set priority
+		move.w	#priority3,obPriority(a0)			; set priority
 		addq.b	#2,obRoutine(a0)			; increment routine
 
 ; loc_1A4CE:
@@ -993,7 +996,7 @@ BossPlasma_Main:	; Routine 0
 		move.w	#ArtTile_FZ_Boss,obGfx(a0)		; load art and mappings
 		move.l	#Map_PLaunch,obMap(a0)
 		move.b	#0,obAnim(a0)				; set initial animation frame
-		move.b	#3,obPriority(a0)			; set priority, width, and height
+		move.w	#priority3,obPriority(a0)			; set priority, width, and height
 		move.b	#16/2,obWidth(a0)
 		move.b	#16/2,obHeight(a0)
 		move.b	#sprite_cam_field,obRender(a0)		; set render bits
@@ -1067,7 +1070,7 @@ BossPlasma_MakeBalls:; Routine 4
 		move.b	#24/2,obHeight(a1)			; copy height and collisions
 		move.b	#24/2,obWidth(a1)
 		move.b	#col_none,obColType(a1)
-		move.b	#3,obPriority(a1)			; set priority
+		move.w	#priority3,obPriority(a1)			; set priority
 		move.w	#62,obSubtype(a1)			; set timer and also zero out ChildCmd
 		move.b	#sprite_cam_field,obRender(a1)		; set render bits
 		bset	#sprite_rendered_bit,obRender(a1)

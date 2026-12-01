@@ -14,7 +14,7 @@
 DebugPathSwappers: = 1
 ;	| If 1, show path swappers in debug mode and play SFX when passing one (ProjectSonic1TwoEight only)
 
-Revision = 0
+Revision = 1
 ; 	| If 0, build the original version of the game, dubbed REV00
 ; 	| If 1, build the later version, dubbed REV01, which includes various bugfixes and enhancements
 ; 	| If 2, build the hacked version from Sonic Mega Collection, dubbed REVXB,
@@ -24,7 +24,7 @@ FixBugs = 1
 ;	| If 1, enables various bugfixes across the game and sound driver
 ;	|       (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
 
-CheatsEnabled = 0
+CheatsEnabled = 1
 ;	| If 1, all in-game cheats (Level Select, Debug Mode, Slow-Motion, Japanese Credits)
 ;	|       will be enabled by default, without requiring any title screen button inputs
 
@@ -3313,7 +3313,7 @@ GM_Continue:
 		move.b	#id_ContSonic,(v_player).w		; load continue screen Sonic object
 		move.b	#id_ContScrItem,(v_continuetext).w	; load continue screen objects (text and misc elements)
 		move.b	#id_ContScrItem,(v_continuelight).w	; load floor light object Sonic is laying on
-		move.b	#3,(v_continuelight+obPriority).w	; set priority to be behind Sonic
+		move.w	#priority3,(v_continuelight+obPriority).w	; set priority to be behind Sonic
 		move.b	#4,(v_continuelight+obFrame).w		; set correct frame for the light
 		move.b	#id_ContScrItem,(v_continueicon).w	; load continue icons object
 		move.b	#4,(v_continueicon+obRoutine).w		; set to continue icons routine

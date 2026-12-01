@@ -276,22 +276,22 @@ obInertia:		equ $14					; potential speed (2 bytes)
 obHeight:		equ $16					; height/2
 obWidth:		equ $17					; width/2
 obPriority:		equ $18					; sprite stack priority -- 0 is front
-obActWid:		equ $19					; action width
-obFrame:		equ $1A					; current frame displayed
-obAniFrame:		equ $1B					; current frame in animation script
-obAnim:			equ $1C					; current animation
-obPrevAni:		equ $1D					; previous animation
-obTimeFrame:		equ $1E					; time to next frame
-obDelayAni:		equ $1F					; time to delay animation
-obColType:		equ $20					; collision response type
-obColProp:		equ $21					; collision extra property
-obStatus:		equ $22					; orientation or mode
-obRespawnNo:		equ $23					; respawn list index number
-obRoutine:		equ $24					; routine number
-ob2ndRout:		equ $25					; secondary routine number
+obActWid:		equ $1A					; action width
+obFrame:		equ $1B					; current frame displayed
+obAniFrame:		equ $1C					; current frame in animation script
+obAnim:			equ $1E					; current animation
+obPrevAni:		equ $1F					; previous animation
+obTimeFrame:		equ $20					; time to next frame
+obDelayAni:		equ $21					; time to delay animation
+obColType:		equ $22					; collision response type
+obColProp:		equ $23					; collision extra property
+obStatus:		equ $24					; orientation or mode
+obRespawnNo:		equ $25					; respawn list index number
+obRoutine:		equ $26					; routine number
+ob2ndRout:		equ $27					; secondary routine number
 obSolid:		equ ob2ndRout				; solid status flag
-obAngle:		equ $26					; angle
-obSubtype:		equ $28					; object subtype
+obAngle:		equ $28					; angle
+obSubtype:		equ $2A					; object subtype
 
 ; Object variables used by Sonic
 flashtime:		equ $30					; time between flashes after getting hit (2 bytes)
@@ -319,8 +319,6 @@ sonic_duck_height:	equ 20/2				; Sonic's height (object collision, ducking)
 sonic_quick_size:	equ 20/2				; Sonic's size (quick terrain find)
 
 ; Miscellaneous object scratch-RAM
-objoff_29:		equ $29
-objoff_2A:		equ $2A
 objoff_2B:		equ $2B
 objoff_2C:		equ $2C
 objoff_2E:		equ $2E
