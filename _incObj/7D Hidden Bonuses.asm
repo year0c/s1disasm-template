@@ -49,7 +49,7 @@ Bonus_Touched:	; Sonic hit the invisible marker
 
 		move.b	obSubtype(a0),obFrame(a0)		; use subtype as frame ID
 		move.w	#120-1,bonus_timelen(a0)		; set display time to 2 seconds
-		move.w	#sfx_Bonus,d0				; set bonus ding sound
+		move.w	#sfx_HiddenBonus,d0				; set bonus ding sound
 		jsr	(QueueSound2).l				; play it
 
 		moveq	#0,d0					; clear d0 for word-based addressing

@@ -8,7 +8,7 @@ SMPS_GloopSFXBehaviour		= 0
 ;	| If 1, SndID_Gloop only plays on every other call.
 ;
 SMPS_PushSFXBehaviour		= 0
-;	| If 1, sfx_push plays similarly to a continuous SFX.
+;	| If 1, sfx_PushBlock plays similarly to a continuous SFX.
 ;
 SMPS_EnableSpecSFX		= 0
 ;	| If 1, include the Special SFX system. Used by S1's waterfall SFX
@@ -16,10 +16,10 @@ SMPS_EnableSpecSFX		= 0
 SMPS_EnableSpinDashSFX		= 1
 ;	| If 1, include S2's spin dash SFX pitch system
 ;
-SMPS_EnableContSFX		= 0
+SMPS_EnableContSFX		= 1
 ;	| If 1, include S3K's continuous SFX system
 ;
-SMPS_First_ContSFX		= $BC
+SMPS_First_ContSFX		= sfx_RobotnikSiren
 ;	| Set this to the sound ID of your first continuous SFX. This ID must be a higher number than any of your normal SFXes
 ;	| (Default value is S&K's)
 ;
@@ -54,7 +54,7 @@ SMPS_SKDACSamples		= 1
 SMPS_S3DDACSamples		= 0
 SMPS_SCDACSamples		= 0
 
-SMPS_S1PSGEnvelopes		= 0
+SMPS_S1PSGEnvelopes		= 1
 SMPS_S2PSGEnvelopes		= 0
 SMPS_S3PSGEnvelopes		= 1
 SMPS_SKPSGEnvelopes		= 1
@@ -77,33 +77,33 @@ QueueSound2			= SMPS_QueueSound2
 PlaySound_Unused		= SMPS_QueueSound3
 Play_Sample			= SMPS_PlayDACSample
 
-mus_FadeOut			= mus_Fade
-mus_StopSFX			= sfx_Stop
+bgm_FadeOut			= bgm_Fade
+bgm_StopSFX			= sfx_Stop
 
 Clone_Driver_RAM		= (-(Snd_driver_RAM&$80000000)<<1)|Snd_driver_RAM
 
 ; ---SOUND ID BOUNDARIES---
-MusID__First			= mus__First
+MusID__First			= bgm__First
 ;	| ID of your first song
 ;
-MusID__End			= mus__Last+1
+MusID__End			= bgm__End+1
 ;	| ID of your last song+1
 ;
 SndID__First			= sfx__First
 ;	| ID of your first SFX
 ;
-SndID__End			= sfx__Last+1
+SndID__End			= sfx__End+1
 ;	| ID of your last SFX+1
 ;
 FlgID__First			= flg__First
 ;	| ID of your first command
 ;
-FlgID__End			= flg__Last+1
+FlgID__End			= flg__End+1
 ;	| ID of your last command+1
 ;
 
 ; ---MUSIC CONSTANTS---
-MusID_ExtraLife			= mus_ExtraLife
+MusID_ExtraLife			= bgm_ExtraLife
 ;	| ID of your Extra Life jingle
 ;
 

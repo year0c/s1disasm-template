@@ -371,7 +371,7 @@ FFloor_MakeFrag:
 		dbf	d1,FFloor_LoopFrag 			; repeat sequence 3 more times
 
 FFloor_BreakSnd:
-		move.w	#sfx_WallSmash,d0
+		move.w	#sfx_Collapse,d0
 		jsr	(QueueSound2).l				; play smashing sound
 		jmp	(DisplaySprite).l
 

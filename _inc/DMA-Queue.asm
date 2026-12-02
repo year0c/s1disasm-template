@@ -151,17 +151,6 @@ vdpCommReg macro reg,type,rwd,clr
 	endm
 	endif
 ; ---------------------------------------------------------------------------
-	ifndef intMacros_defined
-intMacros_defined = 1
-enableInts macro
-	move	#$2300,sr
-	endm
-
-disableInts macro
-	move	#$2700,sr
-	endm
-	endif
-; ---------------------------------------------------------------------------
 	ifndef DMAEntry_defined
 DMAEntry_defined = 1
 DMAEntry STRUCT DOTS

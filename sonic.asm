@@ -434,7 +434,7 @@ GameInit:
 
 		jsr	(InitDMAQueue).l
 		bsr.w	VDPSetupGame				; initialize (proper) VDP registers
-		bsr.w	DACDriverLoad				; initialize Z80 DAC driver
+		bsr.w	SoundDriverLoad				; initialize Z80 DAC driver
 		bsr.w	JoypadInit				; initialize controller ports
 		move.b	#id_Sega,(v_gamemode).w			; set first Game Mode to Sega Screen
 
@@ -1710,8 +1710,8 @@ Sega_WaitPal:		; while light scanning effect is active
 ; ---------------------------------------------------------------------------
 
 		; while "SEGA" sound is playing
-		move.b	#bgm_Sega,d0				; set "SEGA" sound
-		bsr.w	QueueSound2				; queue it
+		move.b	#sfx_Sega,d0				; set "SEGA" sound
+		bsr.w	QueueSound1				; queue it
 		move.b	#id_VBlank_SegaPCM,(v_vblank_routine).w	; set VBlank routine to $14
 		bsr.w	WaitForVBlank				; wait for VBlank to play the sound (CPU is frozen here until sound finished playing)
 ; ---------------------------------------------------------------------------
@@ -1729,7 +1729,7 @@ Sega_WaitEnd:
 ; ---------------------------------------------------------------------------
 
 Sega_GotoTitle:		; transition to title screen
-		move.b	#bgm_Stop,d0			; set "stop SEGA" sound
+		move.b	#sfx_Stop,d0			; set "stop SEGA" sound
 		bsr.w	QueueSound1			; queue it
 
 		; wait stop SEGA sound
@@ -1985,7 +1985,7 @@ Tit_ActivateCheat:
 
 Tit_PlayRing:
 		move.b	#1,(a0,d1.w)				; activate cheat depending on C-press count
-		move.b	#sfx_Ring,d0				; set ring sound when code is entered
+		move.b	#SndID_Ring,d0				; set ring sound when code is entered
 		bsr.w	QueueSound2				; play it
 		bra.s	Tit_CountC				; skip over cheat reset
 ; ===========================================================================
@@ -2099,7 +2099,7 @@ LevSel_Ending:
 
 LevSel_Credits:
 		move.b	#id_Credits,(v_gamemode).w		; set screen mode to $1C (Credits)
-		move.b	#bgm_Credits,d0				; set credits music
+		move.b	#bgm_S3Credits,d0				; set credits music
 		bsr.w	QueueSound2				; play it
 		move.w	#0,(v_creditsnum).w			; start at the first credits page
 		rts
@@ -2349,7 +2349,7 @@ LevSel_SndTest:
 		beq.s	LevSel_Right				; if not, branch
 		subq.w	#1,d0					; subtract 1 from sound test
 		bhs.s	LevSel_Right				; is result still positive? if yes, branch
-		moveq	#sfx__End,d0 				; if sound test moves below 0, set to last entry (non-$80 based)
+		move.w	#sfx__End,d0 				; if sound test moves below 0, set to last entry (non-$80 based)
 
 LevSel_Right:
 		btst	#bitR,d1				; is right pressed?
@@ -3149,7 +3149,7 @@ GM_Special:		; white fade-out from previous game mode
 		bsr.w	PalCycle_SS				; initialize palette cycle and background for fade-in
 		clr.w	(v_ssangle).w				; set stage angle to "upright"
 		move.w	#ss_rotatespeed,(v_ssrotate).w		; set initial stage rotation speed ($40, see object 09)
-		move.w	#bgm_SS,d0				; play special stage BG music
+		move.w	#bgm_SpecialStage,d0				; play special stage BG music
 		bsr.w	QueueSound1				; play it
 
 		move.w	#0,(v_btnpushtime1).w			; clear button push counters for demos
@@ -3566,7 +3566,7 @@ End_MainLoop:
 
 End_GoToCredits:
 		move.b	#id_Credits,(v_gamemode).w		; change game mode to credits
-		move.b	#bgm_Credits,d0				; play credits music
+		move.b	#bgm_S3Credits,d0				; play credits music
 		bsr.w	QueueSound2				; play it
 		move.w	#0,(v_creditsnum).w			; set credits page number to 0 ("Sonic Team Staff")
 		rts						; return to MainGameLoop
@@ -5201,15 +5201,15 @@ Rings_Null:	dc.w $FFFF, $0000
 ; Vladikcomper's Mega PCM 2.1 - DAC Sound Driver
 ; ---------------------------------------------------------------------------
 
-		include "sound/engine/MegaPCM.asm"
-		include "sound/MegaPCM - DAC Table.asm"
-		include "sound/DAC Samples.asm"
+		include "Sound/Engine/MegaPCM.asm"
+		include "Sound/MegaPCM - DAC Table.asm"
+		include "Sound/DAC Samples.asm"
 
 ; ---------------------------------------------------------------------------
 ; Clone sound driver subroutines
 ; ---------------------------------------------------------------------------
 
-		include "sound/engine/Sonic 2 Clone Driver v2.asm"
+		include "Sound/Engine/Sonic 2 Clone Driver v2.asm"
 
 	if MSUMode
 
@@ -5217,7 +5217,7 @@ Rings_Null:	dc.w $FFFF, $0000
 ; MegaCD Driver
 ; ---------------------------------------------------------------------------
 
-		include "sound/MSU/MSU.asm"
+		include "Sound/MSU/MSU.asm"
 
 	endif
 

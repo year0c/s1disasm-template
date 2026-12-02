@@ -241,7 +241,7 @@ Drown_Countdown:; Routine $A
 ; ---------------------------------------------------------------------------
 
 	.warningSound:
-		move.w	#sfx_Warning,d0				; set "ding-ding" warning sound
+		move.w	#sfx_AirDing,d0				; set "ding-ding" warning sound
 		jsr	(QueueSound2).l				; play it
 
 .reduceAir:

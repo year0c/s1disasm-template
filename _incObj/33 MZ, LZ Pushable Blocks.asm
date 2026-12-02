@@ -399,7 +399,7 @@ PushB_SolidAction_NotOnPlatform:
 		move.w	#0,obVelX(a1)				; cancel other horizontal speed
 
 		move.w	d0,-(sp)				; backup X-distance to block
-		move.w	#sfx_Push,d0				; play pushing sound
+		move.w	#sfx_PushBlock,d0				; play pushing sound
 		jsr	(QueueSound2).l				; (hardcoded in the sound driver to not be interruptible by itself)
 		move.w	(sp)+,d0				; restore X-distance to block
 

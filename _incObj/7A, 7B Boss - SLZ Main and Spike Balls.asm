@@ -166,7 +166,7 @@ BSLZ_StatusUpdate:
 		tst.b	obBossFlash(a0)				; is this a non-zero value (collision disabled if so, must mean boss is already flashing)
 		bne.s	.flash					; we are flashing already, skip ahead
 		move.b	#$20,obBossFlash(a0)			; set number of times to flash
-		move.w	#sfx_HitBoss,d0
+		move.w	#sfx_BossHit,d0
 		jsr	(QueueSound2).l				; play boss damage sound
 
 ; loc_18A28:

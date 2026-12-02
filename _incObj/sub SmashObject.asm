@@ -66,6 +66,6 @@ SmashObject:
 		dbf	d1,.loopFragments			; loop until all fragments have been spawned
 
 .playSmashSound:
-		move.w	#sfx_WallSmash,d0			; set smashing sound
+		move.w	#sfx_Collapse,d0			; set smashing sound
 		jmp	(QueueSound2).l				; play it
 ; End of function SmashObject

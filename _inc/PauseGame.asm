@@ -15,7 +15,7 @@ PauseGame:
 	; Pause_StopGame:
 	.startPause:
 		move.w	#1,(f_pause).w				; pause the game
-        SMPS_Pause
+        SMPS_PauseMusic
 ; ---------------------------------------------------------------------------
 
 ; Pause_Loop:
@@ -47,7 +47,7 @@ PauseGame:
 
 	; Pause_EndMusic:
 	.unpauseMusic:
-		SMPS_Unpause
+		SMPS_UnpauseMusic
 
 	; Unpause:
 	.unpauseGame:
@@ -61,6 +61,6 @@ PauseGame:
 ; Pause_SlowMo:
 .slowMotion:
 		move.w	#1,(f_pause).w				; keep flag set so pause is triggered on next frame again
-		SMPS_Unpause
+		SMPS_UnpauseMusic
 		rts						; return to main level loop
 ; End of function PauseGame

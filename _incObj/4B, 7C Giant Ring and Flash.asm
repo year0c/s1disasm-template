@@ -61,7 +61,7 @@ GRing_Collect:	; Routine 4
 		bset	#sprite_xflip_bit,obRender(a1)		; set X-flip flag for flash object
 
 GRing_PlaySnd:
-		move.w	#sfx_GiantRing,d0			; set giant ring sound
+		move.w	#sfx_BigRing,d0			; set giant ring sound
 		jsr	(QueueSound2).l				; play it
 		bra.s	GRing_Animate				; keep animating ring until it's deleted by flash
 ; ===========================================================================

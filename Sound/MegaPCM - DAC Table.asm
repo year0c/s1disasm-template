@@ -50,8 +50,8 @@ dacA1:	dcSample	TYPE_PCM, ElectricTom, 20513			; $A1	- Electric High-Tom
 dacA2:	dcSample	TYPE_PCM, ElectricTom, 15803			; $A2	- Electric Mid-Tom
 dacA3:	dcSample	TYPE_PCM, ElectricTom, 13482			; $A3	- Electric Low-Tom
 dacA4:	dcSample	TYPE_PCM, ElectricTom, 11274			; $A4	- Electric Floor-Tom
-dacA5:	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Mid-Pitch Snare
-dacA6:	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Tight Snare
+dacA5:	dcSample	TYPE_PCM, SnareS32, 16766			; $A5	- Tight Snare
+dacA6:	dcSample	TYPE_PCM, SnareS32, 13482			; $A6	- Mid-Pitch Snare
 dacA7:	dcSample	TYPE_PCM, SnareS32, 11755			; $A7	- Loose Snare
 dacA8:	dcSample	TYPE_PCM, SnareS32, 9687			; $A8	- Looser Snare
 dacA9:	dcSample	TYPE_PCM, TimpaniS3, 12852			; $A9	- Hi-Timpani (S3)

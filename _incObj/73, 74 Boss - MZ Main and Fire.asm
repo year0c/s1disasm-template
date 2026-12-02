@@ -128,7 +128,7 @@ BMZ_ShipUpdate:
 		tst.b	obBossFlash(a0)				; is this a non-zero value (collision disabled if so, must mean boss is already flashing)
 		bne.s	.flash					; we are flashing already, skip ahead
 		move.b	#$28,obBossFlash(a0)			; set number of times to flash (for some reason 8 more than most bosses)
-		move.w	#sfx_HitBoss,d0
+		move.w	#sfx_BossHit,d0
 		jsr	(QueueSound2).l				; play boss damage sound
 
 ; loc_18374

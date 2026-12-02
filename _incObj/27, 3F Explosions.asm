@@ -37,7 +37,7 @@ ExItem_Main:	; Routine 2 - set directly for non-Badnik objects (e.g. monitors)
 		move.b	#24/2,obActWid(a0)			; set sprite display width
 		move.b	#8-1,obTimeFrame(a0)			; set frame interval to 8 frames
 		move.b	#0,obFrame(a0)				; start at frame 0
-		move.w	#sfx_BreakItem,d0			; set explosion puff sound
+		move.w	#sfx_Break,d0			; set explosion puff sound
 		jsr	(QueueSound2).l				; play it
 ; ---------------------------------------------------------------------------
 
@@ -80,5 +80,5 @@ Expl_Main:	; Routine 0
 		move.b	#24/2,obActWid(a0)			; set sprite display width
 		move.b	#8-1,obTimeFrame(a0)			; set frame interval to 8 frames
 		move.b	#0,obFrame(a0)				; start at frame 0
-		move.w	#sfx_Bomb,d0				; set explosion sound
+		move.w	#sfx_Explode,d0				; set explosion sound
 		jmp	(QueueSound2).l				; play it

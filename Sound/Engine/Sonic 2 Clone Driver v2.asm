@@ -928,24 +928,38 @@ PlayCD_Index:
 	; flag, loop time
 
 	; Levels
-	dc.l _MCD_PlayTrack<<24|$00000000			; $01 (DEZ)
-
-	; Bosses
-	dc.l _MCD_PlayTrack<<24|$00000000			; $02 (Mid Boss)
-	dc.l _MCD_PlayTrack<<24|$00000000			; $03 (Boss)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $01 (GHZ)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $02 (MZ)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $03 (SYZ)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $04 (LZ)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $05 (SLZ)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $06 (SBZ)
 
 	; Main
-	dc.l _MCD_PlayTrack<<24|$00000000			; $04 (Invincible)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $07 (Invincible)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $08 (Extra Life)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $09 (Special Stage)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $0A (Title)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $0B (Menu)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $0C (Ending)
+
+	; Bosses
+	dc.l _MCD_PlayTrack<<24|$00000000			; $0D (S1 Boss)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $0E (FZ)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $0F (Mid Boss)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $10 (Boss)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $11 (Final Boss)
 
 	; End
-	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $05 (Act Clear)
-	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $06 (Countdown)
-	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $07 (Game Over)
-	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $08 (Extra Life)
-	dc.l _MCD_PlayTrack<<24|$00000000			; $09 (Continue)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $12 (Act Clear)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $13 (Game Over)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $14 (Continue)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $15 (S3 Credits)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $16 (Countdown)
+	dc.l _MCD_PlayTrack_Once<<24|$00000000	; $17 (Emerald)
 
 	; Extra
-	dc.l _MCD_PlayTrack<<24|$00000000			; $0A (Speedup)
+	dc.l _MCD_PlayTrack<<24|$00000000			; $18 (Speedup)
 	even
 	endif
 
@@ -1395,7 +1409,7 @@ Sound_PlaySFX:
 	beq.s	PlaySFX_Ring
     endif
     if SMPS_PushSFXBehaviour
-	cmpi.w	#sfx_Push,d7			; Is "pushing" sound played?
+	cmpi.w	#sfx_PushBlock,d7			; Is "pushing" sound played?
 	beq.s	PlaySFX_Push
     endif
     if SMPS_GloopSFXBehaviour

@@ -80,7 +80,7 @@ AddRings:	; d0 = custom number of rings to add
 		bls.s	.extraLifeFromRings			; if yes, award extra life
 
 .playRingSfx:
-		move.w	#sfx_Ring,d0				; set ring sound
+		move.w	#SndID_Ring,d0				; set ring sound
 		jmp	(QueueSound2).l				; play it
 ; ---------------------------------------------------------------------------
 

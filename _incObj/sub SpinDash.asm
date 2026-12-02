@@ -2,10 +2,6 @@
 ; ---------------------------------------------------------------------------
 ; Subroutine to charge and release a Spin Dash
 ; ---------------------------------------------------------------------------
-; Temporary equates until we add the proper Spin Dash sprites and SFX.
-; This stuff will be removed later in the tutorial.
-sfx_SpinDash:	equ sfx_Roll	; use roll SFX for now	
-; ---------------------------------------------------------------------------
 
 Sonic_SpinDash:
 		btst	#0,spindash_flag(a0)			; is Spin Dash flag already set?
@@ -40,7 +36,7 @@ Sonic_ReleaseSpindash:
 		addq.w	#sonic_height-sonic_roll_height,obY(a0)	; add the difference between Sonic's rolling and standing heights
 		move.b	#id_Roll,obAnim(a0)			; set Sonic's animation to rolling
 		bset	#2,obStatus(a0)				; set Sonic's rolling flag
-		move.w	#sfx_Teleport,d0			; set Spin Dash zoom sound
+		move.w	#sfx_Dash,d0			; set Spin Dash zoom sound
 		jsr	(QueueSound2).l 			; play it
 
 		moveq	#0,d0					; clear d0

@@ -3,6 +3,9 @@
 ; Constants
 ; ---------------------------------------------------------------------------
 
+;Size_of_SegaPCM:	  equ $6978
+;Size_of_DAC_driver_guess: equ $1760
+
 ; Clocks
 Master_Clock:		equ 53693175
 M68000_Clock:		equ Master_Clock/7

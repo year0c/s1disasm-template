@@ -20,7 +20,7 @@ SMPS_LoadDACDriver:
 .SampleTableOk
 
 	; detect PAL region consoles
-	btst	#6,(Graphics_flags).w
+	btst	#6,(v_megadrive).w
 	beq.s	.not_pal								; branch if it's not a PAL system
 	bset	#f_pal,(Clone_Driver_RAM+SMPS_RAM.bitfield1).w
 
@@ -142,7 +142,7 @@ SMPS_PlayDACSample:
 	SMPS_stopZ80_safe
 	move.b  d0,(SMPS_z80_ram+Z_MPCM_CommandInput).l
 
-	; this is a DAC SFX: set to full volume
+	; This is a DAC SFX: set to full volume
 	clr.b	(SMPS_z80_ram+Z_MPCM_VolumeInput).l					; 100% volume
 	SMPS_startZ80_safe
 	rts
@@ -158,18 +158,18 @@ SMPS_PlayDACSample:
 
 SMPS_PlayPWMSample:
 
-	; merge ID with volume/pan to get PWM command
+	; Merge ID with volume/pan to get PWM command
 	lsl.w	#8,d1
 	move.b	d0,d1
 
-	; save a0
+	; Save a0
 	move.l	a0,d0
 
-	; send PWM command
+	; Send PWM command
 	lea	(SMPS_pwm_comm).l,a0
 	move.w	d1,(a0,d2.w)
 
-	; restore a0
+	; Restore a0
 	movea.l	d0,a0
 	rts
     endif
