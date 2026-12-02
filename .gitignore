@@ -11,6 +11,7 @@ Utility Project Files/SonLVL INI Files/SonLVL.log
 Utility Project Files/SonPLN.log
 Utility Project Files/S1SSEdit.undo
 .idea/
+*build/
 
 # Misc. compiler output.
 sonic.lst

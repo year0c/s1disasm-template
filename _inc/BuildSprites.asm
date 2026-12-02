@@ -27,6 +27,15 @@ BuildSprites:
 		lea	(v_spritequeue).w,a4
 		moveq	#spritelayer_num-1,d7
 .priorityLoop:
+		cmpi.w	#spritelayer_num-2,d7			; is sprite priority layer 2 up next for rendering?
+		bne.s	.noRings				; if not, branch
+	    tst.b   (v_draw_rings).w
+        beq.s   .noRings
+        movem.l d1/d7/a0/a4,-(sp)
+        bsr.w   BuildRings
+        movem.l (sp)+,d1/d7/a0/a4
+
+.noRings:
 		tst.w	(a4)					; are there objects left to draw in current priority layer?
 		beq.w	.nextPriority				; if not, go to next priority layer
 
