@@ -11,6 +11,12 @@
 ; ===========================================================================
 ; ASSEMBLY OPTIONS:
 
+MSUMode = 0
+; 	| If 1, enable MSU
+
+OptimiseStopZ80	= 2
+; 	| If 1, remove stopZ80 and startZ80, if 2, use only for controllers (no effect on sound driver)
+
 DebugPathSwappers: = 1
 ;	| If 1, show path swappers in debug mode and play SFX when passing one (ProjectSonic1TwoEight only)
 
@@ -55,10 +61,6 @@ ZoneCount = 6
 	include "MacroSetup.asm"
 
 ; ===========================================================================
-; Equates section - Names for S2CD definitions
-	include "sound/Sonic-2-Clone-Driver-v2/Definitions.asm"
-
-; ===========================================================================
 ; Simplifying macros and functions
 	include	"Macros.asm"
 
@@ -71,18 +73,18 @@ ZoneCount = 6
 	include	"_Variables.asm"
 
 ; ===========================================================================
+; Include sound driver macros and functions
+	include "Sound/Definitions.asm"
+
+; ===========================================================================
+; Include debugger macros and functions
+	include "ErrorHandler/Debugger.asm"
+
+; ===========================================================================
 ; Expressing sprite mappings and DPLCs in a portable and human-readable form
 SonicMappingsVer = 1
 SonicDplcVer = 1
 	include	"_maps/_MapMacros.asm"
-
-; ===========================================================================
-; MD Debugger and Error Handler macros
-	include	"Debugger.asm"
-
-;__DEBUG__: equ "DEB"
-; 	| Comment this in to enable extra debugging tools ("KDebug" and "assert").
-; 	| If commented out, extra tools are disabled to avoid performance penalties.
 
 ; ===========================================================================
 ; start of ROM
@@ -216,13 +218,6 @@ RomEndLoc:	dc.l EndOfRom-1					; End address of ROM
 EndOfHeader:
 
 ; ===========================================================================
-; Crash/Freeze the 68000. Unlike Sonic 2, Sonic 1 uses the 68000 for playing music, so it stops too
-ErrorTrap:
-		nop						; no operation
-		nop						; ''
-		bra.s	ErrorTrap				; loop forever
-; ===========================================================================
-
 ; ---------------------------------------------------------------------------
 ; Entry point for the game on boot or soft-reset
 ; (This section from a standard Mega Drive devkit library)
@@ -430,6 +425,13 @@ GameInit:
 .clearRAM:	move.l	d7,(a6)+				; clear RAM
 		dbf	d6,.clearRAM				; loop until done
 
+	if MSUMode
+		jsr	(Init_MSU_Driver).l
+		seq	(SegaCD_Mode).w
+	else
+		clr.b	(SegaCD_Mode).w
+	endif
+
 		jsr	(InitDMAQueue).l
 		bsr.w	VDPSetupGame				; initialize (proper) VDP registers
 		bsr.w	DACDriverLoad				; initialize Z80 DAC driver
@@ -546,8 +548,9 @@ VBlank:
 		jsr	VBlank_Index(pc,d0.w)			; jump to VBlank routine and then return here
 
 VBlank_Music:
+		SMPS_UpdateSoundDriver				; update SMPS ; warning: a5-a6 will be overwritten
+
 VBlank_Exit:
-		SMPS_UpdateSoundDriver
 		addq.l	#1,(v_vblank_count).w			; increment VBlank counter
 		movem.l	(sp)+,d0-a6				; restore all backed-up registers
 		rte						; return from interrupt and resume normal operation
@@ -681,7 +684,10 @@ VBlank_Paused:
 VBlank_Levels:
 		stopZ80						; request Z80 stop
 		waitZ80						; wait until Z80 has stopped
+		stopZ802					; request Z80 stop (extra)
+		waitZ802					; wait until Z80 has stopped (extra)
 		bsr.w	ReadJoypads				; read joypads and update buffered inputs in RAM
+		startZ802					; restart Z80 (extra)
 
 		tst.b	(f_wtr_state).w				; is the screen completely underwater?
 		bne.s	.waterAbove 				; if not, branch
@@ -712,7 +718,8 @@ VBlank_Levels:
 		cmpi.b	#96,(v_hblank_line).w			; is LZ water surface within 96 pixels of the top of the screen?
 		bhs.s	VBlank_UpdateScreen			; if not, do screen updates now
 		move.b	#1,(f_doupdatesinhblank).w		; otherwise, we don't have enough time to do them now before HBlank hits, defer updates to then
-		rts
+		addq.l	#4,sp					; skip return address (i.e. postpone updating the sound driver as well)
+		bra.w	VBlank_Exit				; go straight back to to the VBlank exit
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -743,7 +750,11 @@ VBlank_UpdateScreen:
 VBlank_SpecialStage:
 		stopZ80						; request Z80 stop
 		waitZ80						; wait until Z80 has stopped
+		stopZ802					; request Z80 stop (extra)
+		waitZ802					; wait until Z80 has stopped (extra)
 		bsr.w	ReadJoypads				; read joypads and update buffered inputs in RAM
+        startZ802					; restart Z80 (extra)
+
 		writeCRAM	v_palette,0			; write regular palette buffer to CRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
 		jsr	ProcessDMAQueue(pc)
@@ -770,7 +781,10 @@ VBlank_TitleCards:
 VBlank_Ending:
 		stopZ80						; request Z80 stop
 		waitZ80						; wait until Z80 has stopped
+		stopZ802					; request Z80 stop (extra)
+		waitZ802					; wait until Z80 has stopped (extra)
 		bsr.w	ReadJoypads				; read joypads and update buffered inputs in RAM
+		startZ802					; restart Z80 (extra)
 
 		tst.b	(f_wtr_state).w				; is the screen completely underwater?
 		bne.s	.waterAbove 				; if not, branch
@@ -831,7 +845,10 @@ VBlank_PaletteFade:
 VBlank_Continue:
 		stopZ80						; request Z80 stop
 		waitZ80						; wait until Z80 has stopped
+		stopZ802					; request Z80 stop (extra)
+		waitZ802					; wait until Z80 has stopped (extra)
 		bsr.w	ReadJoypads				; read joypads and update buffered inputs in RAM
+		startZ802					; restart Z80 (extra)
 
 		writeCRAM	v_palette,0			; write regular palette buffer to CRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
@@ -855,7 +872,10 @@ VBlank_Continue:
 VBlank_StandardTransfers:
 		stopZ80						; request Z80 stop
 		waitZ80						; wait until Z80 has stopped
+		stopZ802					; request Z80 stop (extra)
+		waitZ802					; wait until Z80 has stopped (extra)
 		bsr.w	ReadJoypads				; read joypads and update buffered inputs in RAM
+		startZ802					; restart Z80 (extra)
 
 		tst.b	(f_wtr_state).w				; is the screen completely underwater?
 		bne.s	.waterAbove 				; if not, branch
@@ -910,6 +930,7 @@ HBlank:
 		clr.b	(f_doupdatesinhblank).w			; clear delayed updates flag
 		movem.l	d0-a6,-(sp)				; backup all registers except stack pointer (a7)
 		bsr.w	VBlank_UpdateScreen			; do all the screen updates that were skipped during VBlank now
+		SMPS_UpdateSoundDriver				; update the sound driver
 		movem.l	(sp)+,d0-a6				; restore registers
 		rte						; return from horizontal interrupt and resume normal operation
 ; End of function HBlank
@@ -923,10 +944,13 @@ HBlank:
 JoypadInit:
 		stopZ80						; request Z80 stop on
 		waitZ80						; wait until it has stopped
+		stopZ802					; request Z80 stop on (extra)
+		waitZ802					; wait until it has stopped (extra)
 		moveq	#$40,d0					; prepare initialise value
 		move.b	d0,(port_1_control).l			; init port 1 (joypad 1)
 		move.b	d0,(port_2_control).l			; init port 2 (joypad 2)
 		move.b	d0,(expansion_control).l		; init port 3 (expansion/extra)
+		startZ802					; request Z80 stop off (extra)
 		startZ80					; request Z80 stop off
 		rts						; return
 ; End of function JoypadInit
@@ -1071,17 +1095,10 @@ ClearScreen:
 
 		rts						; return
 ; End of function ClearScreen
-
-
 ; ===========================================================================
-; >>> Subroutines for S2CD
-	include "sound/Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 
-
-; ===========================================================================
-; >>> Subroutine to allow pausing the game
-	include	"_inc/PauseGame.asm"
-
+		include "Sound/Engine/Functions.asm"
+		include	"_inc/PauseGame.asm"
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1693,17 +1710,17 @@ Sega_WaitPal:		; while light scanning effect is active
 ; ---------------------------------------------------------------------------
 
 		; while "SEGA" sound is playing
-		move.b	#sfx_Sega,d0				; set "SEGA" sound
+		move.b	#bgm_Sega,d0				; set "SEGA" sound
 		bsr.w	QueueSound2				; queue it
 		move.b	#id_VBlank_SegaPCM,(v_vblank_routine).w	; set VBlank routine to $14
 		bsr.w	WaitForVBlank				; wait for VBlank to play the sound (CPU is frozen here until sound finished playing)
 ; ---------------------------------------------------------------------------
 
 		; after sound has finished playing
-		move.w	#30,(v_generictimer).w			; wait 30 frames before automatic fade-out
+		move.w	#3*60,(v_generictimer).w		; wait 3 seconds before automatic fade-out
 
 Sega_WaitEnd:
-		move.b	#id_VBlank_Sega,(v_vblank_routine).w	; set VBlank routine to $02
+		move.b	#id_VBlank_SegaPCM,(v_vblank_routine).w	; set VBlank routine to $02
 		bsr.w	WaitForVBlank				; wait for VBlank to finish
 		tst.w	(v_generictimer).w			; has post-chant timer expired?
 		beq.s	Sega_GotoTitle				; if yes, go to title screen
@@ -1712,6 +1729,14 @@ Sega_WaitEnd:
 ; ---------------------------------------------------------------------------
 
 Sega_GotoTitle:		; transition to title screen
+		move.b	#bgm_Stop,d0			; set "stop SEGA" sound
+		bsr.w	QueueSound1			; queue it
+
+		; wait stop SEGA sound
+		move.b	#id_VBlank_Sega,(v_vblank_routine).w ; set VBlank routine to $02
+		bsr.w	WaitForVBlank			; wait for VBlank to finish
+
+		; exit
 		move.b	#id_Title,(v_gamemode).w		; go to title screen
 		rts						; return to MainGameLoop
 ; End of function GM_Sega
@@ -1732,7 +1757,9 @@ GM_Title:		; fading out from previous game mode
 
 		; screen setup and loading "SONIC TEAM PRESENTS" (STP) patterns
 		disable_ints					; disable ints while accessing the VDP
-		bsr.w	DACDriverLoad				; load Z80 driver
+
+;		bsr.w	DACDriverLoad				; load Z80 driver (Blad: this is used to force "SEGA" sample to stop, but we no longer need it)
+
 		lea	(vdp_control_port).l,a6			; load VDP control port
 		move.w	#vreg_mode1|%000100,(a6)		; use 8-colour mode
 		move.w	#vreg_fgvram|(vram_fg>>10),(a6)		; set foreground nametable address
@@ -2042,16 +2069,24 @@ LevSel_SelectionMade:
 		cmpi.w	#levsel_sndtest_row,d0			; have you selected item $14 (sound test)?
 		bne.s	LevSel_Level_SS				; if not, go to Level/SS subroutine
 		move.w	(v_levselsound).w,d0			; get currently selected sound test entry
-		addi.w	#$80,d0					; make it $80-based
+;		addi.w	#$80,d0					; make it $80-based
 
 		; 9E/9F shortcuts with hidden Japanese Credits cheat
 		tst.b	(f_creditscheat).w			; is hidden Japanese Credits cheat on?
 		beq.s	LevSel_NoCheat				; if not, branch
-		cmpi.w	#$1F,d0					; is sound $9F being played?
+		cmpi.w	#$1F,d0					; is sound $1F being played?
 		beq.s	LevSel_Ending				; if yes, go to Ending Sequence
-		cmpi.w	#$1E,d0					; is sound $9E being played?
+		cmpi.w	#$1E,d0					; is sound $1E being played?
 		beq.s	LevSel_Credits				; if yes, go to Credits
 LevSel_NoCheat:
+	if FixBugs=0
+		; This is a workaround for a bug (see PlaySoundID in the sound driver for more info)
+		cmpi.w	#bgm__End+1,d0				; is sound $80-$93 being played?
+		blo.s	LevSel_PlaySnd				; if yes, branch
+		cmpi.w	#sfx__First,d0				; is sound $94-$9F being played?
+		blo.s	LevelSelect				; if yes, branch
+LevSel_PlaySnd:
+	endif
 		bsr.w	QueueSound2				; play selected sound
 		bra.s	LevelSelect				; loop level select
 ; ===========================================================================
@@ -2309,14 +2344,20 @@ LevSel_SndTest:
 		beq.s	LevSel_NoMove				; if not, branch
 
 		move.w	(v_levselsound).w,d0			; get currently selected sound test number
+;		addi.w	#$80,d0					; make sound ID to be drawn $80-based
 		btst	#bitL,d1				; is left pressed?
 		beq.s	LevSel_Right				; if not, branch
 		subq.w	#1,d0					; subtract 1 from sound test
+		bhs.s	LevSel_Right				; is result still positive? if yes, branch
+		moveq	#sfx__End,d0 				; if sound test moves below 0, set to last entry (non-$80 based)
 
 LevSel_Right:
 		btst	#bitR,d1				; is right pressed?
 		beq.s	LevSel_Refresh2				; if not, branch
 		addq.w	#1,d0					; add 1 to sound test
+		cmpi.w	#sfx__End+1,d0				; is result now past the last entry?
+		blo.s	LevSel_Refresh2				; if not, branch
+		moveq	#0,d0					; if sound test moves above last entry, set to 0
 
 LevSel_Refresh2:
 		move.w	d0,(v_levselsound).w			; set sound test number
@@ -5156,25 +5197,43 @@ Rings_Null:	dc.w $FFFF, $0000
 
 ; ---------------------------------------------------------------------------
 
-		include "sound/Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
-		even
-
+; ---------------------------------------------------------------------------
+; Vladikcomper's Mega PCM 2.1 - DAC Sound Driver
 ; ---------------------------------------------------------------------------
 
-; ===========================================================================
+		include "sound/engine/MegaPCM.asm"
+		include "sound/MegaPCM - DAC Table.asm"
+		include "sound/DAC Samples.asm"
+
 ; ---------------------------------------------------------------------------
+; Clone sound driver subroutines
+; ---------------------------------------------------------------------------
+
+		include "sound/engine/Sonic 2 Clone Driver v2.asm"
+
+	if MSUMode
+
+; ---------------------------------------------------------------------------
+; MegaCD Driver
+; ---------------------------------------------------------------------------
+
+		include "sound/MSU/MSU.asm"
+
+	endif
+
+; --------------------------------------------------------------
 ; Debugging modules
-; ---------------------------------------------------------------------------
+; --------------------------------------------------------------
 
-	include	"ErrorHandler.asm"
+		include "ErrorHandler/ErrorHandler.asm"
 
-; ---------------------------------------------------------------------------
+; ---------------------------------------------------------------
 ; WARNING!
 ;	DO NOT put any data from now on! DO NOT use ROM padding!
 ;	Symbol data should be appended here after ROM is compiled
 ;	by ConvSym utility, otherwise debugger modules won't be able
 ;	to resolve symbol names.
-; ---------------------------------------------------------------------------
+; ---------------------------------------------------------------
 
 ; end of 'ROM'
 EndOfRom:
