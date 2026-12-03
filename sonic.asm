@@ -14,7 +14,7 @@
 MSUMode = 0
 ; 	| If 1, enable MSU
 
-OptimiseStopZ80	= 2
+OptimiseStopZ80	= 1
 ; 	| If 1, remove stopZ80 and startZ80, if 2, use only for controllers (no effect on sound driver)
 
 DebugPathSwappers: = 1
