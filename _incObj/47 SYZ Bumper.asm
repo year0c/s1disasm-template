@@ -43,7 +43,6 @@ Bump_Hit:	; Routine 2
 		move.w	d0,obVelY(a1)				; bounce Sonic away vertically
 
 		bset	#status_in_air_bit,obStatus(a1)		; set Sonic to airborne
-		bclr	#status_rolljumping_bit,obStatus(a1)	; clear roll-jump flag
 		bclr	#status_pushing_bit,obStatus(a1)	; clear pushing flag
 		clr.b	jumping(a1)				; clear jumping flag
 

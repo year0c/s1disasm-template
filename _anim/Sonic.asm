@@ -43,10 +43,13 @@ id_Float3:	sonani	SonAni_Float	; $1D
 id_Float4:	sonani	SonAni_Float	; $1E
 id_Balance2:	sonani	SonAni_Balance2	; $1F
 id_SpinDash:	sonani	SonAni_Spindash	; $20
+id_Figure8:	sonani	SonAni_Figure8	; $21
 
 SonAni_Walk:	dc.b $FF, 9, $A, $B, $C, 7, 8,afEnd
 	even
 SonAni_Run:	    dc.b $FF,$1F,$20,$21,$22,afEnd,afEnd,afEnd,afEnd,afEnd
+	even
+SonAni_Figure8:	dc.b $FF,$5F,$60,$61,$62,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
 SonAni_Roll:	dc.b $FE,$2F,$33,$30,$33,$31,$33,$32,$33,afEnd
 	even

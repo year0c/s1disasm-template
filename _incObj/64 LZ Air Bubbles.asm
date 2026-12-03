@@ -106,7 +106,6 @@ Bub_ChkWater:	; Routine 4
 		move.w	#35,locktime(a1)			; disable D-Pad input for 35 frames
 		move.b	#0,jumping(a1)				; clear jumping flag
 		bclr	#status_pushing_bit,obStatus(a1)	; clear pushing flag
-		bclr	#status_rolljumping_bit,obStatus(a1)	; clear roll-jump flag
 
 		btst	#status_rolling_bit,obStatus(a1)	; was Sonic rolling as he touched the bubble?
 		beq.w	.burst					; if not, branch

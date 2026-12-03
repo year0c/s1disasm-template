@@ -408,10 +408,6 @@ LZWindTunnels:
 		move.w	#0,obVelY(a1)				; clear vertical movement
 		move.b	#id_Float2,obAnim(a1)			; use floating animation
 		bset	#status_in_air_bit,obStatus(a1)		; set Sonic's in-air flag
-	if FixBugs
-		; Knuckles in Sonic 2 added this.
-		bclr	#status_rolljumping_bit,obStatus(a1)	; clear roll-jump flag
-	endif
 
 	.chkUp:
 		btst	#bitUp,(v_jpadhold2).w			; is up button being held?

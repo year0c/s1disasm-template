@@ -744,6 +744,9 @@ Sonic_MoveLeft:
 		neg.w	d1					; negate it for left-side check
 		cmp.w	d1,d0					; is new speed above max speed?
 		bgt.s	.nocap					; if not, branch
+		add.w	d5,d0			; +++ remove this frame's acceleration change
+		cmp.w	d1,d0			; +++ compare speed with top speed
+		ble.s	.nocap			; +++ if speed was already greater than the maximum, branch
 		move.w	d1,d0					; cap Sonic's ground speed
 
 ; loc_130A6:
@@ -808,6 +811,9 @@ Sonic_MoveRight:
 		add.w	d5,d0					; add acceleration to current ground speed
 		cmp.w	d6,d0					; is new speed above max speed?
 		blt.s	.nocap					; if not, branch
+		sub.w	d5,d0			; +++ remove this frame's acceleration change
+		cmp.w	d6,d0			; +++ compare speed with top speed
+		bge.s	.nocap			; +++ if speed was already greater than the maximum, branch
 		move.w	d6,d0					; cap Sonic's ground speed
 
 ; loc_1310C:
@@ -1043,9 +1049,6 @@ Sonic_JumpDirection:
 		move.w	(v_sonspeedacc).w,d5			; get Sonic's current acceleration...
 		asl.w	#1,d5					; ...doubled
 
-		btst	#status_rolljumping_bit,obStatus(a0)	; is Roll-Jump flag set?
-		bne.s	Sonic_RollJumpLock			; if yes, prevent midair direction change
-
 		move.w	obVelX(a0),d0				; get Sonic's current X-velocity
 		btst	#bitL,(v_jpadhold2).w			; is left being held?
 		beq.s	.notleft				; if not, branch
@@ -1055,6 +1058,9 @@ Sonic_JumpDirection:
 		neg.w	d1					; negate it for leftward movement check
 		cmp.w	d1,d0					; is new speed exceeding maximum?
 		bgt.s	.notleft				; if not, branch
+		add.w	d5,d0			; +++ remove this frame's acceleration change
+		cmp.w	d1,d0			; +++ compare speed with top speed
+		ble.s	.notleft		; +++ if speed was already greater than the maximum, branch
 		move.w	d1,d0					; cap leftward X-speed to maximum
 
 ; loc_13278:
@@ -1065,58 +1071,14 @@ Sonic_JumpDirection:
 		add.w	d5,d0					; increase rightward movement speed
 		cmp.w	d6,d0					; is new speed exceeding maximum?
 		blt.s	Sonic_JumpMove				; if not, branch
+		sub.w	d5,d0			; +++ remove this frame's acceleration change
+		cmp.w	d6,d0			; +++ compare speed with top speed
+		bge.s	Sonic_JumpMove		; +++ if speed was already greater than the maximum, branch
 		move.w	d6,d0					; cap rightward X-speed to maximum
 
 ; Obj01_JumpMove:
 Sonic_JumpMove:
 		move.w	d0,obVelX(a0)				; update Sonic's horizontal speed
-; ---------------------------------------------------------------------------
-
-; Obj01_ResetScr2:
-Sonic_RollJumpLock:
-		cmpi.w	#$60,(v_lookshift).w			; is screen in its default position?
-		beq.s	Sonic_AirDrag				; if yes, branch
-		bcc.s	.resetdown				; does camera need to go back down? if yes, branch
-		addq.w	#4,(v_lookshift).w			; move camera back up (becomes 2 with the next line)
-
-; loc_132A0:
-.resetdown:
-		subq.w	#2,(v_lookshift).w			; move camera back down
-; ---------------------------------------------------------------------------
-
-; loc_132A4:
-Sonic_AirDrag:
-		cmpi.w	#-$400,obVelY(a0)			; is Sonic moving faster than -$400 upwards?
-		blo.s	.return					; if yes, branch (skip air drag)
-
-		move.w	obVelX(a0),d0				; get current X-velocity
-		move.w	d0,d1					; copy it
-		asr.w	#5,d1					; divide that copy by $20
-		beq.s	.return					; if result is zero, branch
-		bmi.s	.jumpingleftward			; if speed is negative, branch
-		sub.w	d1,d0					; slightly reduce speed (air drag)
-		bcc.s	.stillright				; if result is still rightward, branch
-		move.w	#0,d0					; reset speed on sign change
-
-; loc_132C0:
-.stillright:
-		move.w	d0,obVelX(a0)				; set new X-speed
-		rts						; return
-; ===========================================================================
-
-; loc_132C6:
-.jumpingleftward:
-		sub.w	d1,d0					; slightly reduce speed (air drag)
-		bcs.s	.stillleft				; if result is still leftward, branch
-		move.w	#0,d0					; reset speed on sign change
-
-; loc_132CE:
-.stillleft:
-		move.w	d0,obVelX(a0)				; set new X-speed
-
-; locret_132D2:
-.return:
-		rts						; return
 ; End of function Sonic_JumpDirection
 
 
@@ -1349,7 +1311,7 @@ Sonic_Jump:
 	endif
 
 		btst	#status_rolling_bit,obStatus(a0)	; is Sonic already in a ball state?
-		bne.s	.rolljump				; if so, branch
+		bne.s	.return				; if so, branch
 		move.b	#sonic_roll_height,obHeight(a0)		; set height to rolling size
 		move.b	#sonic_roll_width,obWidth(a0)		; set width to rolling size
 		move.b	#id_Roll,obAnim(a0)			; use "jumping" animation
@@ -1358,12 +1320,6 @@ Sonic_Jump:
 
 ; locret_1348E:
 .return:
-		rts						; return
-; ===========================================================================
-
-; loc_13490:
-.rolljump:
-		bset	#status_rolljumping_bit,obStatus(a0)	; set Roll-Jump flag
 		rts						; return
 ; End of function Sonic_Jump
 
@@ -1916,17 +1872,8 @@ Sonic_FloorRight:
 ; ---------------------------------------------------------------------------
 
 Sonic_ResetOnFloor:
-		btst	#status_rolljumping_bit,obStatus(a0)	; is Sonic roll-jumping?
-		beq.s	.notrolljump				; if not, skip
-		nop						; unknown removed code
-		nop						; (some extra feature of the roll-jump lock?)
-		nop						; (we will never know...)
-
-; loc_137AE:
-.notrolljump:
 		bclr	#status_pushing_bit,obStatus(a0)	; clear push flag
 		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
-		bclr	#status_rolljumping_bit,obStatus(a0)	; clear roll-jump flag
 	if FixBugs
 		; This line was placed too late into the routine,
 		; occasionally causing Sonic "sliding" on the floor
@@ -2320,27 +2267,32 @@ Sonic_Animate:
 
 ; loc_13A9C:
 .nomodspeed:
-        lea     (SonAni_Run).l,a1
-        cmpi.w  #$600,d2
-        bhs.s   .running
-        lea     (SonAni_Walk).l,a1
+		lea	(SonAni_Figure8).l,a1		; use Figure8 at very high speed
+		cmpi.w	#$A00,d2
+		bhs.s	.running
 
-    if WalkAnimSixFrames
-        move.b  d0,d3
-        add.b   d0,d3             ; 3*d0 = 0, 6, 12, 18
-        add.b   d0,d3
-        bra.s   .stride_done
-    else
-        add.b   d0,d0             ; walking: first doubling
-    endif
+		lea	(SonAni_Run).l,a1
+		cmpi.w	#$600,d2
+		bhs.s	.running
+
+		lea	(SonAni_Walk).l,a1
+
+	if WalkAnimSixFrames
+		move.b	d0,d3
+		add.b	d0,d3				; 3*d0 = 0, 6, 12, 18
+		add.b	d0,d3
+		bra.s	.stride_done
+	else
+		add.b	d0,d0				; walking: first doubling
+	endif
 
 .running:
-        add.b   d0,d0             ; running: second doubling
-        move.b  d0,d3
+		add.b	d0,d0				; running: second doubling
+		move.b	d0,d3
 
-    if WalkAnimSixFrames
+	if WalkAnimSixFrames
 .stride_done:
-    endif
+	endif
         neg.w   d2                      ; make speed negative
         addi.w  #$800,d2                ; add a significant amount of speed
         bpl.s   .belowmax               ; if result is positive, use that as frame interval
