@@ -2,6 +2,11 @@
 ; ---------------------------------------------------------------------------
 ; Object 01 - Sonic the Hedgehog
 ; ---------------------------------------------------------------------------
+
+SonicCDBalance = 1 ; 0 = S3K balance behavior, 1 = Sonic CD balance behavior
+WalkAnimSixFrames = 1 ; 0 = 8-frame stride, 1 = 6-frame stride
+
+; ---------------------------------------------------------------------------
 son_maxspeed:		equ	$600				; Sonic's max speed
 son_acceleration:	equ	$C				; Sonic's acceleration
 son_deceleration:	equ	$80				; Sonic's deceleration
@@ -445,59 +450,97 @@ Sonic_Move:
 
 ; Sonic_Balance:
 .chkbalance:
-		jsr	(ObjFloorDist).l			; get distance of Sonic to nearest floor
-		cmpi.w	#12,d1					; is he within 12px to floor?
-		blt.w	Sonic_LookUp				; if yes, don't do balance animation (would look awkward)
-		cmpi.b	#3,angleright(a0)			; is Sonic at the right edge of the floor?
-		bne.s	.chkleftedge				; if not, check for the left edge
+	if SonicCDBalance
+		jsr	(ObjFloorDist).l
+		cmpi.w	#12,d1
+		blt.w	Sonic_LookUp
+
+		cmpi.b	#3,angleright(a0)
+		beq.s	.balance1
+		cmpi.b	#3,angleleft(a0)
+		beq.s	.balance2
+		bra.w	Sonic_LookUp
+	else
+		jsr	(ObjFloorDist).l
+		cmpi.w	#12,d1
+		blt.w	Sonic_LookUp
+		cmpi.b	#3,angleright(a0)
+		bne.s	.chkleftedge
 
 .groundrightbalance:
-        bclr    #status_xflip_bit,obStatus(a0)
-        move.w  obX(a0),-(sp)       ; save Sonic's X
-        subq.w  #6,obX(a0)          ; probe 6 pixels toward right edge
-        jsr     (ObjFloorDist).l
-        move.w  (sp)+,d3
-        move.w  d3,obX(a0)          ; restore Sonic's X
-        cmpi.w  #12,d1
-        bge.s   .balance2
-        bra.s   .balance1
+		bclr	#status_xflip_bit,obStatus(a0)
+		move.w	obX(a0),-(sp)
+		subq.w	#6,obX(a0)
+		jsr	(ObjFloorDist).l
+		move.w	(sp)+,d3
+		move.w	d3,obX(a0)
+		cmpi.w	#12,d1
+		bge.s	.balance2
+		bra.s	.balance1
 
-; loc_12F5A:
-.rightbalance:
-		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (make Sonic face right)
-		addq.w  #8,d2
-        cmp.w   d2,d1
-        bge.s   .balance2
-        bra.s   .balance1
-; ===========================================================================
-
-; loc_12F62:
 .chkleftedge:
-		cmpi.b	#3,angleleft(a0)			; is Sonic at the left edge of the floor?
-		bne.s	Sonic_LookUp				; if not, branch (no balancing)
+		cmpi.b	#3,angleleft(a0)
+		bne.s	Sonic_LookUp
 
 .groundleftbalance:
-        bset    #status_xflip_bit,obStatus(a0)
-        move.w  obX(a0),-(sp)       ; save Sonic's X
-        addq.w  #6,obX(a0)          ; probe 6 pixels toward left edge
-        jsr     (ObjFloorDist).l
-        move.w  (sp)+,d3
-        move.w  d3,obX(a0)          ; restore Sonic's X
-        cmpi.w  #12,d1
-        bge.s   .balance2
+		bset	#status_xflip_bit,obStatus(a0)
+		move.w	obX(a0),-(sp)
+		addq.w	#6,obX(a0)
+		jsr	(ObjFloorDist).l
+		move.w	(sp)+,d3
+		move.w	d3,obX(a0)
+		cmpi.w	#12,d1
+		bge.s	.balance2
 
-; loc_12F6A:
+	endif
+
+.rightbalance:
+	if SonicCDBalance
+		bra.s	.balance1
+	else
+		bclr	#status_xflip_bit,obStatus(a0)
+		addq.w	#8,d2
+		cmp.w	d2,d1
+		bge.s	.balance2
+		bra.s	.balance1
+	endif
+
 .leftbalance:
-		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (make Sonic face left)
-        cmpi.w  #-4,d1
-        blt.s   .balance2
+	if SonicCDBalance
+		bra.s	.balance2
+	else
+		bset	#status_xflip_bit,obStatus(a0)
+		cmpi.w	#-4,d1
+		blt.s	.balance2
+	endif
+
 .balance1:
-        move.b  #id_Balance,obAnim(a0)
-        bra.w   Sonic_ResetScr
+	if SonicCDBalance
+		btst	#status_xflip_bit,obStatus(a0)
+		bne.s	.balance_backward
+		bra.s	.balance_forward
+	else
+		move.b	#id_Balance,obAnim(a0)
+		bra.w	Sonic_ResetScr
+	endif
 
 .balance2:
-        move.b  #id_Balance2,obAnim(a0)
-        bra.w   Sonic_ResetScr
+	if SonicCDBalance
+		btst	#status_xflip_bit,obStatus(a0)
+		bne.s	.balance_forward
+		; Fall through to backward animation
+	else
+		move.b	#id_Balance2,obAnim(a0)
+		bra.w	Sonic_ResetScr
+	endif
+
+.balance_backward:
+        move.b	#id_Balance2,obAnim(a0)	; replace with CD backward-animation ID
+        bra.w	Sonic_ResetScr
+
+.balance_forward:
+        move.b	#id_Balance,obAnim(a0)	; replace with CD forward-animation ID
+        bra.w	Sonic_ResetScr
 ; ===========================================================================
 
 Sonic_LookUp:
@@ -2277,17 +2320,27 @@ Sonic_Animate:
 
 ; loc_13A9C:
 .nomodspeed:
-        lea     (SonAni_Run).l,a1       ; use running animation
-        cmpi.w  #$600,d2                ; is Sonic at running speed?
+        lea     (SonAni_Run).l,a1
+        cmpi.w  #$600,d2
         bhs.s   .running
-        lea     (SonAni_Walk).l,a1      ; otherwise, use walking animation
-        add.b   d0,d0                   ; walking: first doubling
+        lea     (SonAni_Walk).l,a1
 
-; loc_13AB4:
+    if WalkAnimSixFrames
+        move.b  d0,d3
+        add.b   d0,d3             ; 3*d0 = 0, 6, 12, 18
+        add.b   d0,d3
+        bra.s   .stride_done
+    else
+        add.b   d0,d0             ; walking: first doubling
+    endif
+
 .running:
-        add.b   d0,d0                   ; running: 2*d0; walking: 4*d0
+        add.b   d0,d0             ; running: second doubling
         move.b  d0,d3
 
+    if WalkAnimSixFrames
+.stride_done:
+    endif
         neg.w   d2                      ; make speed negative
         addi.w  #$800,d2                ; add a significant amount of speed
         bpl.s   .belowmax               ; if result is positive, use that as frame interval
@@ -2312,7 +2365,7 @@ Sonic_Animate:
 
 ; loc_13ADE:
 .nomodspeed2:
-		lea	(SonAni_Roll2).l,a1			; use fast rolling animation
+		lea	(SonAni_Roll).l,a1			; use fast rolling animation
 		cmpi.w	#$600,d2				; is Sonic moving fast?
 		bhs.s	.rollfast				; if yes, branch
 		lea	(SonAni_Roll).l,a1			; use slower rolling animation instead
