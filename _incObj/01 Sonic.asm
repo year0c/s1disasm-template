@@ -1079,6 +1079,7 @@ Sonic_JumpDirection:
 ; Obj01_JumpMove:
 Sonic_JumpMove:
 		move.w	d0,obVelX(a0)				; update Sonic's horizontal speed
+        rts
 ; End of function Sonic_JumpDirection
 
 
