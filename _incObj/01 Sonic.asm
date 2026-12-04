@@ -1049,8 +1049,8 @@ Sonic_JumpDirection:
         move.w  (v_sonspeedacc).w,d5
         asl.w   #1,d5
 
-    ;   btst    #status_rolljumping_bit,obStatus(a0)
-    ;   bne.s   .reset_screen
+    ;   btst    #status_rolljumping_bit,obStatus(a0)    <--- Uncomment if you want rolljump lock.
+    ;   bne.s   .reset_screen                           <--- Uncomment if you want rolljump lock.
 
         move.w  obVelX(a0),d0
         btst    #bitL,(v_jpadhold2).w
