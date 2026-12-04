@@ -397,7 +397,7 @@
                                 "label": ""
                             },
                             "dplcs": {
-                                "enabled": true,
+                                "enabled": false,
                                 "path": "../_maps/Invincibility Stars - Dynamic Gfx Script.asm",
                                 "label": ""
                             },

@@ -4315,7 +4315,7 @@ Nem_SyzSparkle:	binclude	"artnem/Unused - SYZ Sparkles.nem"
 Art_Shield:	binclude	"artunc/Shield.unc"
 		even
 Art_Stars:	binclude	"artunc/Invincibility Stars.unc"
-		even
+Art_StarsEnd:	even
 
 	if Revision=0
 Nem_LzSonic:	binclude	"artnem/Unused - LZ Sonic.nem" ; Sonic holding his breath

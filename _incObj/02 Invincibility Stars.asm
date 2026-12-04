@@ -1,83 +1,190 @@
-; ===========================================================================
-; Object - invincibility Stars
-; ===========================================================================
+; ---------------------------------------------------------------------------
+; Object 02 - invincibility stars
+; ---------------------------------------------------------------------------
 
 InvStarsItem:
 		moveq	#0,d0
 		move.b	obRoutine(a0),d0
-		move.w	InvStars_Index(pc,d0.w),d1
-		jmp	InvStars_Index(pc,d1.w)
+		move.w	InvStar_Index(pc,d0.w),d1
+		jmp	InvStar_Index(pc,d1.w)
 ; ===========================================================================
-InvStars_Index:
-		dc.w InvStars_Init-InvStars_Index
-		dc.w InvStars_Main-InvStars_Index
+InvStar_Index:
+		dc.w Inv_Init-InvStar_Index				; 0
+		dc.w Inv_Main-InvStar_Index				; 2
+		dc.w Inv_Second-InvStar_Index				; 4
 
-stars_lag:	equ objoff_30
+off_1D992:
+		dc.l byte_1DB8F
+		dc.w $B
+		dc.l byte_1DBA4
+		dc.w $160D
+		dc.l byte_1DBBD
+		dc.w $2C0D
 ; ===========================================================================
 
-InvStars_Init:	; Routine 0
-		addq.b	#2,obRoutine(a0)			; advance to InvStars_Main
-		move.l	#Map_Invincibility,obMap(a0)	; set invincibility-star mappings
-		move.b	#sprite_cam_field,obRender(a0)		; set playfield-positioning mode
-		move.w	#priority1,obPriority(a0)		; set sprite priority (above Sonic)
-		move.b	#32/2,obActWid(a0)			; set sprite display width
-		move.w	#ArtTile_Invincibility,obGfx(a0)	; set stars-specific art tile
+Inv_Init:	; Routine 0
+		move.l	#Art_Stars,d1
+		move.w	#ArtTile_Invincibility*tile_size,d2
+		move.w	#(Art_StarsEnd-Art_Stars)/2,d3
+		jsr	(QueueDMATransfer).l
+		moveq	#0,d2
+		lea	off_1D992-6(pc),a2
+		lea	(a0),a1
+
+		moveq	#3,d1
+	.spawn_stars:
+		_move.b	obID(a0),obID(a1)	; load the star object
+		move.b	#4,obRoutine(a1)
+		move.l	#Map_Invincibility,obMap(a1)
+		move.w	#ArtTile_Invincibility,obGfx(a1)
+		move.b	#4,obRender(a1)
+		bset	#6,obRender(a1)
+		move.b	#$10,mainspr_width(a1)
+		move.b	#2,mainspr_childsprites(a1)
+		move.b	d2,objoff_36(a1)
+		addq.w	#1,d2
+		move.l	(a2)+,objoff_30(a1)
+		move.w	(a2)+,objoff_34(a1)
+		lea	object_size(a1),a1
+		dbf	d1,.spawn_stars
+
+		move.b	#2,obRoutine(a0)
+		move.b	#4,objoff_34(a0)
+; ===========================================================================
+
+Inv_Main:	; Routine 2
+		tst.b	(v_invinc).w
+		beq.w	Inv_Del
+		lea	(v_player).w,a1
+		move.w	obX(a1),d0
+		move.w	d0,obX(a0)
+		move.w	obY(a1),d1
+		move.w	d1,obY(a0)
+		lea	sub2_x_pos(a0),a2
+		lea	byte_1DB82(pc),a3
+		moveq	#0,d5
+
+.loc_1DA34:
+		move.w	objoff_38(a0),d2
+		move.b	(a3,d2.w),d5
+		bpl.s	.loc_1DA44
+		clr.w	objoff_38(a0)
+		bra.s	.loc_1DA34
+; ===========================================================================
+
+.loc_1DA44:
+		addq.w	#1,objoff_38(a0)
+		lea	byte_1DB42(pc),a6
+		move.b	objoff_34(a0),d6
+		jsr	loc_1DB2C(pc)
+		move.w	d2,(a2)+	; sub2_x_pos
+		move.w	d3,(a2)+	; sub2_y_pos
+		move.w	d5,(a2)+	; sub2_mapframe
+		addi.w	#$20,d6
+		jsr	loc_1DB2C(pc)
+		move.w	d2,(a2)+	; sub3_x_pos
+		move.w	d3,(a2)+	; sub3_y_pos
+		move.w	d5,(a2)+	; sub3_mapframe
+		moveq	#$12,d0
+		btst	#0,obStatus(a1)
+		beq.s	.positive
+		neg.w	d0
+
+.positive:
+		add.b	d0,objoff_34(a0)
+		move.w	#$80,d0
+		bra.w	DisplaySprite3
+; ===========================================================================
+
+Inv_Second:
+		tst.b	(v_invinc).w
+		beq.w	Inv_Del
+		lea	(v_player).w,a1
+		lea	(v_trackpos).w,a5
+		lea	(v_tracksonic).w,a6
+
+		move.b	objoff_36(a0),d1
+		lsl.b	#2,d1
+		move.w	d1,d2
+		add.w	d1,d1
+		add.w	d2,d1
+		move.w	(a5),d0
+		sub.b	d1,d0
+		lea	(a6,d0.w),a2
+		move.w	(a2)+,d0
+		move.w	(a2)+,d1
+		move.w	d0,obX(a0)
+		move.w	d1,obY(a0)
+		lea	sub2_x_pos(a0),a2
+		movea.l	objoff_30(a0),a3
+
+.loc_1DAD4:
+		move.w	objoff_38(a0),d2
+		move.b	(a3,d2.w),d5
+		bpl.s	.loc_1DAE4
+		clr.w	objoff_38(a0)
+		bra.s	.loc_1DAD4
+; ===========================================================================
+
+.loc_1DAE4:
+		swap	d5
+		add.b	objoff_35(a0),d2
+		move.b	(a3,d2.w),d5
+		addq.w	#1,objoff_38(a0)
+		lea	byte_1DB42(pc),a6
+		move.b	objoff_34(a0),d6
+		jsr	loc_1DB2C(pc)
+		move.w	d2,(a2)+		; sub2_x_pos
+		move.w	d3,(a2)+		; sub2_y_pos
+		move.w	d5,(a2)+		; sub2_mapframe
+		addi.w	#$20,d6
+		swap	d5
+		jsr	loc_1DB2C(pc)
+		move.w	d2,(a2)+		; sub3_x_pos
+		move.w	d3,(a2)+		; sub3_y_pos
+		move.w	d5,(a2)+		; sub3_mapframe
+		moveq	#2,d0
+		btst	#0,obStatus(a1)
+		beq.s	.loc_1DB20
+		neg.w	d0
+
+.loc_1DB20:
+		add.b	d0,objoff_34(a0)
+		move.w	#$80,d0
+		bra.w	DisplaySprite3
+; ===========================================================================
+
+loc_1DB2C:
+		andi.w	#$3E,d6
+		move.b	(a6,d6.w),d2
+		move.b	1(a6,d6.w),d3
+		ext.w	d2
+		ext.w	d3
+		add.w	d0,d2
+		add.w	d1,d3
 		rts
+
+Inv_Del:
+		bra.w	DeleteObject
+
 ; ===========================================================================
 
-InvStars_Main:	; Routine 2
-		tst.b	(v_invinc).w				; has invincibility run out?
-		beq.w	InvStars_Delete			; if yes, delete stars object
+byte_1DB42:
+		dc.w   $F00,  $F03,  $E06,  $D08,  $B0B,  $80D,  $60E,  $30F
+		dc.w    $10, -$3F1, -$6F2, -$8F3, -$BF5, -$DF8, -$EFA, -$FFD
+		dc.w  $F000, -$F04, -$E07, -$D09, -$B0C, -$80E, -$60F, -$310
+		dc.w   -$10,  $3F0,  $6F1,  $8F2,  $BF4,  $DF7,  $EF9,  $FFC
 
-		move.w	(v_trackpos).w,d0			; get index value for tracking data
-		move.b	obAnim(a0),d1				; get stars animation ID (1-4)
-		subq.b	#1,d1					; make it 0-based
+byte_1DB82:	dc.b	8, 5, 7, 6, 6, 7, 5, 8, 6, 7, 7, 6, $FF
+		even
+byte_1DB8F:	dc.b	8, 7, 6, 5, 4, 3, 4, 5, 6, 7, $FF
+		dc.b	3, 4, 5, 6, 7, 8, 7, 6, 5, 4
+		even
+byte_1DBA4:	dc.b	8, 7, 6, 5, 4, 3, 2, 3, 4, 5, 6, 7, $FF
+		dc.b	2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3
+		even
+byte_1DBBD:	dc.b	7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, $FF
+		dc.b	1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2
+		even
 
-		lsl.b	#3,d1					; multiply animation ID by 8
-		move.b	d1,d2
-		add.b	d1,d1
-		add.b	d2,d1					; multiply by 3
-		addq.b	#4,d1					; advance to next recorded position array index
-		sub.b	d1,d0					; d0 = base index for animation ID
-
-		; This makes stars effectively only update position every 6 frames to create a small jitter effect
-		move.b	stars_lag(a0),d1			; get previous lag value
-		sub.b	d1,d0					; subtract lag value to use earlier tracking data to create trail
-		addq.b	#4,d1					; increment lag value to previous recording array index
-		cmpi.b	#6*4,d1					; has lag value exceeded limit? (=$18)
-		blo.s	.updateLag				; if not, branch
-		moveq	#0,d1					; reset lag value
-
-	.updateLag:
-		move.b	d1,stars_lag(a0)			; update lag value for next run
-
-		lea	(v_tracksonic).w,a1			; load Sonic's recorded position data array (each entry is 4 bytes, a word per X/Y)
-		lea	(a1,d0.w),a1				; go to desired recorded position
-		move.w	(a1)+,obX(a0)				; set new X-position
-		move.w	(a1)+,obY(a0)				; set new Y-position
-		move.b	(v_player+obStatus).w,obStatus(a0)	; keep Sonic's status flags for rendering
-		lea	(Ani_InvincibilityStars).l,a1			; load stars animation script (bundled with shield animations)
-		jsr	(AnimateSprite).l			; keep animating stars
-		cmpi.b	#1,obAnim(a0)				; is this the first invincibility object?
-		bne.s	.notfirst				; if not, don't spam the VDP with extra DMA transfers
-		moveq	#0,d0
-		move.b	obFrame(a0),d0			; zero-extended frame index (0-3)
-		cmp.b	objoff_32(a0),d0
-		beq.s	.display
-		move.b	d0,objoff_32(a0)
-		lea	StarDynPLC(pc),a2
-		move.l	#Art_Stars,d6
-		move.w	#ArtTile_Invincibility*tile_size,d4
-		jsr	(LoadDynPLC).l
-		bra.s	.display				; draw sprite
-    .notfirst:
-		move.b	(v_starsobj1+obFrame).w,obFrame(a0)	; borrow frame from first invincibility object
-    .display:
-		jmp	(DisplaySprite).l			; keep displaying stars
-; ===========================================================================
-
-InvStars_Delete:
-		jmp	(DeleteObject).l			; delete invincibility stars object
-
-
-StarDynPLC:	include "_maps/Invincibility Stars - Dynamic Gfx Script.asm"
+; End of invincibility
