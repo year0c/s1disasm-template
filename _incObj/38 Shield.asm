@@ -33,10 +33,23 @@ Shi_Shield:	; Routine 2
 		move.b	(v_player+obStatus).w,obStatus(a0)	; keep Sonic's status flags for rendering
 		lea	(Ani_Shield).l,a1			; load shield animation script
 		jsr	(AnimateSprite).l			; keep animating shield
-		jmp	(DisplaySprite).l			; display shield sprite
+		moveq	#0,d0
+		move.b	obFrame(a0),d0				; load zero-extended frame index
+		cmp.b	objoff_32(a0),d0				; has the frame changed?
+		beq.s	.display
+		move.b	d0,objoff_32(a0)				; cache the current frame
+		lea	ShieldDynPLC(pc),a2
+		move.l	#Art_Shield,d6
+		move.w	#ArtTile_Shield*tile_size,d4
+		jsr	(LoadDynPLC).l
+    .display:
+		jmp	(DisplaySprite).l
 
 	.hide:
 		rts						; hide shield sprite but don't delete it
 
 	.delete:
 		jmp	(DeleteObject).l			; delete shield object
+
+
+ShieldDynPLC:	include "_maps/Shield - Dynamic Gfx Script.asm"

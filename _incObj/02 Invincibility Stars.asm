@@ -17,7 +17,7 @@ stars_lag:	equ objoff_30
 
 InvStars_Init:	; Routine 0
 		addq.b	#2,obRoutine(a0)			; advance to InvStars_Main
-		move.l	#Map_Invincibility_internal,obMap(a0)	; set invincibility-star mappings
+		move.l	#Map_Invincibility,obMap(a0)	; set invincibility-star mappings
 		move.b	#sprite_cam_field,obRender(a0)		; set playfield-positioning mode
 		move.w	#priority1,obPriority(a0)		; set sprite priority (above Sonic)
 		move.b	#32/2,obActWid(a0)			; set sprite display width
@@ -56,10 +56,28 @@ InvStars_Main:	; Routine 2
 		move.w	(a1)+,obX(a0)				; set new X-position
 		move.w	(a1)+,obY(a0)				; set new Y-position
 		move.b	(v_player+obStatus).w,obStatus(a0)	; keep Sonic's status flags for rendering
-		lea	(Ani_Shield).l,a1			; load stars animation script (bundled with shield animations)
+		lea	(Ani_InvincibilityStars).l,a1			; load stars animation script (bundled with shield animations)
 		jsr	(AnimateSprite).l			; keep animating stars
+		cmpi.b	#1,obAnim(a0)				; is this the first invincibility object?
+		bne.s	.notfirst				; if not, don't spam the VDP with extra DMA transfers
+		moveq	#0,d0
+		move.b	obFrame(a0),d0			; zero-extended frame index (0-3)
+		cmp.b	objoff_32(a0),d0
+		beq.s	.display
+		move.b	d0,objoff_32(a0)
+		lea	StarDynPLC(pc),a2
+		move.l	#Art_Stars,d6
+		move.w	#ArtTile_Invincibility*tile_size,d4
+		jsr	(LoadDynPLC).l
+		bra.s	.display				; draw sprite
+    .notfirst:
+		move.b	(v_starsobj1+obFrame).w,obFrame(a0)	; borrow frame from first invincibility object
+    .display:
 		jmp	(DisplaySprite).l			; keep displaying stars
 ; ===========================================================================
 
 InvStars_Delete:
 		jmp	(DeleteObject).l			; delete invincibility stars object
+
+
+StarDynPLC:	include "_maps/Invincibility Stars - Dynamic Gfx Script.asm"

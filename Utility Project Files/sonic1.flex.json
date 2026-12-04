@@ -368,8 +368,8 @@
                                 "label": ""
                             },
                             "dplcs": {
-                                "enabled": false,
-                                "path": "",
+                                "enabled": true,
+                                "path": "../_maps/Shield - Dynamic Gfx Script.asm",
                                 "label": ""
                             },
                             "config": {
@@ -397,8 +397,8 @@
                                 "label": ""
                             },
                             "dplcs": {
-                                "enabled": false,
-                                "path": "",
+                                "enabled": true,
+                                "path": "../_maps/Invincibility Stars - Dynamic Gfx Script.asm",
                                 "label": ""
                             },
                             "config": {
