@@ -52,7 +52,8 @@ v_16x16:		ds.b	$1800				; 16x16 tile mappings
 
 VDP_Command_Buffer:	ds.w	7*$12				; stores 18 ($12) VDP commands to issue the next time ProcessDMAQueue is called
 VDP_Command_Buffer_Slot:ds.l	1				; stores the address of the next open slot for a queued VDP command
-			ds.b	$200				; unused ($200 were freed up by the new DMA Queue)
+			ds.b	$200-$80				; unused ($200 were freed up by the new DMA Queue)
+v_registeredcollision:	ds.b	$80				; collision response queue for ReactToItem
 v_tracksonic:		ds.b	$100				; position tracking data for Sonic
 v_hscrolltablebuffer:	ds.b	$380				; scrolling table data
 v_hscrolltablebuffer_end:

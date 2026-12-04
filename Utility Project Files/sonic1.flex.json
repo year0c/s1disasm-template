@@ -357,14 +357,14 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Shield.nem",
-                                "compression": "Nemesis",
+                                "path": "../artunc/Shield.unc",
+                                "compression": "Uncompressed",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
                             },
                             "mappings": {
-                                "path": "../_maps/Shield and Invincibility.asm",
+                                "path": "../_maps/Shield.asm",
                                 "label": ""
                             },
                             "dplcs": {
@@ -386,14 +386,14 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Invincibility Stars.nem",
-                                "compression": "Nemesis",
+                                "path": "../artunc/Invincibility Stars.unc",
+                                "compression": "Uncompressed",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
                             },
                             "mappings": {
-                                "path": "../_maps/Shield and Invincibility.asm",
+                                "path": "../_maps/Invincibility Stars.asm",
                                 "label": ""
                             },
                             "dplcs": {
@@ -407,7 +407,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 },
                 {
