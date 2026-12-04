@@ -1045,40 +1045,82 @@ Sonic_RollRight:
 
 ; Sonic_ChgJumpDir:
 Sonic_JumpDirection:
-		move.w	(v_sonspeedmax).w,d6			; get Sonic's current top speed
-		move.w	(v_sonspeedacc).w,d5			; get Sonic's current acceleration...
-		asl.w	#1,d5					; ...doubled
+        move.w  (v_sonspeedmax).w,d6
+        move.w  (v_sonspeedacc).w,d5
+        asl.w   #1,d5
 
-		move.w	obVelX(a0),d0				; get Sonic's current X-velocity
-		btst	#bitL,(v_jpadhold2).w			; is left being held?
-		beq.s	.notleft				; if not, branch
-		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (Sonic is facing left)
-		sub.w	d5,d0					; increase leftward movement speed
-		move.w	d6,d1					; copy top speed
-		neg.w	d1					; negate it for leftward movement check
-		cmp.w	d1,d0					; is new speed exceeding maximum?
-		bgt.s	.notleft				; if not, branch
-		add.w	d5,d0			; +++ remove this frame's acceleration change
-		cmp.w	d1,d0			; +++ compare speed with top speed
-		ble.s	.notleft		; +++ if speed was already greater than the maximum, branch
-		move.w	d1,d0					; cap leftward X-speed to maximum
+    ;   btst    #status_rolljumping_bit,obStatus(a0)
+    ;   bne.s   .reset_screen
 
-; loc_13278:
-.notleft:
-		btst	#bitR,(v_jpadhold2).w			; is right being held?
-		beq.s	Sonic_JumpMove				; if not, branch
-		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (Sonic is facing right)
-		add.w	d5,d0					; increase rightward movement speed
-		cmp.w	d6,d0					; is new speed exceeding maximum?
-		blt.s	Sonic_JumpMove				; if not, branch
-		sub.w	d5,d0			; +++ remove this frame's acceleration change
-		cmp.w	d6,d0			; +++ compare speed with top speed
-		bge.s	Sonic_JumpMove		; +++ if speed was already greater than the maximum, branch
-		move.w	d6,d0					; cap rightward X-speed to maximum
+        move.w  obVelX(a0),d0
+        btst    #bitL,(v_jpadhold2).w
+        beq.s   .check_right
+        bset    #status_xflip_bit,obStatus(a0)
 
-; Obj01_JumpMove:
-Sonic_JumpMove:
-		move.w	d0,obVelX(a0)				; update Sonic's horizontal speed
+        tst.b   objoff_2B(a0)
+        beq.s   .left_accel
+        bclr    #status_xflip_bit,obStatus(a0)
+
+.left_accel:
+        sub.w   d5,d0
+        move.w  d6,d1
+        neg.w   d1
+        cmp.w   d1,d0
+        bgt.s   .check_right
+        add.w   d5,d0
+        cmp.w   d1,d0
+        ble.s   .check_right
+        move.w  d1,d0
+
+.check_right:
+        btst    #bitR,(v_jpadhold2).w
+        beq.s   .store_x
+        bclr    #status_xflip_bit,obStatus(a0)
+        add.w   d5,d0
+        cmp.w   d6,d0
+        blt.s   .store_x
+        sub.w   d5,d0
+        cmp.w   d6,d0
+        bge.s   .store_x
+        move.w  d6,d0
+
+.store_x:
+        move.w  d0,obVelX(a0)
+
+.reset_screen:
+        cmpi.w  #$60,(v_lookshift).w
+        beq.s   .peak_decelerate
+        bcc.s   .reset_screen_down
+        addq.w  #4,(v_lookshift).w
+
+.reset_screen_down:
+        subq.w  #2,(v_lookshift).w
+
+.peak_decelerate:
+        cmpi.w  #-$400,obVelY(a0)
+        blo.s   .return
+        move.w  obVelX(a0),d0
+        move.w  d0,d1
+        asr.w   #5,d1
+        beq.s   .return
+        bmi.s   .decelerate_left
+        sub.w   d1,d0
+        bcc.s   .store_right_drag
+        moveq   #0,d0
+
+.store_right_drag:
+        move.w  d0,obVelX(a0)
+        rts
+
+.decelerate_left:
+        sub.w   d1,d0
+        bcs.s   .store_left_drag
+        moveq   #0,d0
+
+.store_left_drag:
+        move.w  d0,obVelX(a0)
+
+.return:
         rts
 ; End of function Sonic_JumpDirection
 
@@ -1287,16 +1329,15 @@ Sonic_Jump:
 		move.w	#son_jumpspeed-$300,d2			; set underwater jump force
 ; loc_1341C:
 .notunderwater:
-		moveq	#0,d0					; clear d0
-		move.b	obAngle(a0),d0				; get Sonic's current angle
-		subi.b	#$40,d0					; rotate it perpendicularly for jump trajectory
-		jsr	(CalcSine).l				; find the direction Sonic should jump
-		muls.w	d2,d1					; apply jump force to the cosine angle
-		asr.l	#8,d1					; shift it to upper word
-		add.w	d1,obVelX(a0)				; apply to X speed
-		muls.w	d2,d0					; apply jump force to the sine angle
-		asr.l	#8,d0					; shift it to upper word
-		add.w	d0,obVelY(a0)				; apply to Y speed
+        moveq   #-$40,d0
+        add.b   obAngle(a0),d0
+        jsr     (CalcSine).l
+        muls.w  d2,d1
+        asr.l   #8,d1
+        add.w   d1,obVelX(a0)             ; make Sonic jump (in X)
+        muls.w  d2,d0
+        asr.l   #8,d0
+        add.w   d0,obVelY(a0)             ; make Sonic jump (in Y)
 		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag
 		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 		addq.l	#4,sp					; run in-air subroutines when we return
