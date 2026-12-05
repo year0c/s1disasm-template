@@ -67,23 +67,27 @@
                     }
                 },
                 {
-                    "name": "Ring (REV00)",
+                    "name": "Ring (Flex2)",
                     "format": "Sonic 1.js",
                     "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        },
                         {
                             "path": "../palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Rings.nem",
-                        "compression": "Nemesis",
+                        "path": "../artunc/Rings.unc",
+                        "compression": "Uncompressed",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
                     },
                     "mappings": {
-                        "path": "../_maps/Rings (REV00).asm",
+                        "path": "../_maps/Rings (Not Sparkles).asm",
                         "label": ""
                     },
                     "dplcs": {
@@ -97,23 +101,27 @@
                     }
                 },
                 {
-                    "name": "Ring (REV01)",
+                    "name": "Ring Sparkles (Flex2)",
                     "format": "Sonic 1.js",
                     "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        },
                         {
                             "path": "../palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Rings.nem",
+                        "path": "../artnem/Ring Sparkles.nem",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
                     },
                     "mappings": {
-                        "path": "../_maps/Rings (REV01).asm",
+                        "path": "../_maps/Rings (Sparkles).asm",
                         "label": ""
                     },
                     "dplcs": {
@@ -221,8 +229,12 @@
                     }
                 },
                 {
-                    "name": "Giant Ring",
+                    "name": "Giant Ring (Flex2)",
                     "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        },
                         {
                             "path": "../palette/Green Hill Zone.bin",
                             "length": 3
@@ -237,7 +249,41 @@
                         "paletteLine": 0
                     },
                     "mappings": {
-                        "path": "../_maps/Giant Ring.asm",
+                        "path": "../_maps/Giant Ring (Flex2).asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "../",
+                        "label": ""
+                    },
+                    "expanded": true,
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
+                    "name": "Ring Flash (Flex2)",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        },
+                        {
+                            "path": "../palette/Green Hill Zone.bin",
+                            "length": 3
+                        }
+                    ],
+                    "format": "Sonic 1.js",
+                    "art": {
+                        "path": "../artunc/Giant Ring Flash.unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "extra": [],
+                        "paletteLine": 0
+                    },
+                    "mappings": {
+                        "path": "../_maps/Ring Flash (Flex2).asm",
                         "label": ""
                     },
                     "dplcs": {
