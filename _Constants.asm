@@ -595,10 +595,17 @@ ArtTile_Signpost:		equ $680
 ArtTile_Sega_Tiles:		equ $000
 
 ; Title Screen
+Title_Background_Tiles:		equ $105 ; tile count for the background (minimum $105 to not clash with Sonic Team Presents screen)
+Title_Foreground_Tiles:		equ $F0	 ; tile count for foreground emblem
+Title_Sonic_Tiles:		equ $20D ; tile count for the big Sonic object
+Title_PSB_Tiles:		equ $12	 ; tile count for Press Start Button text
+Title_TM_Tiles:			equ $2	 ; tile count for TM text
+
 ArtTile_Title_Japanese_Text:	equ $000
-ArtTile_Title_Foreground:	equ $200
-ArtTile_Title_Sonic:		equ $300
-ArtTile_Title_Trademark:	equ $510
+ArtTile_Title_Foreground:	equ Title_Background_Tiles
+ArtTile_Title_Sonic:		equ ArtTile_Title_Foreground+Title_Foreground_Tiles
+ArtTile_Title_PressStart:	equ ArtTile_Title_Sonic+Title_Sonic_Tiles
+ArtTile_Title_Trademark:	equ ArtTile_Title_PressStart+Title_PSB_Tiles
 ArtTile_Level_Select_Font:	equ $680
 
 ; Continue Screen

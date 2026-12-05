@@ -65,6 +65,10 @@ LevelDataLoad:
 
 LevelLayoutLoad:
 		move.w	(v_zone_act).w,d0			; get current zone and act
+		cmpi.b	#id_Title,(v_gamemode).w 		; is this the title screen?
+		bne.s	.notTitle		 		; if not, branch
+		move.w	#(id_EndZ<<8)+act4,d0	 		; use EndZ/act4 (location of title BG pointer)
+.notTitle:
 		lsl.b	#6,d0					; shift only act byte
 		lsr.w	#5,d0					; d0 = pointer for current level in Level_Index
 		lea	(Level_Index).l,a0			; get layout index

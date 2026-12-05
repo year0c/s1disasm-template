@@ -26,7 +26,7 @@ TSon_Main:	; Routine 0
 		move.w	#$80+$5E,obScreenY(a0)			; set initial Y-position
 		move.l	#Map_TSon,obMap(a0)			; set mappings
 		move.w	#ArtTile_Title_Sonic|Tile_Pal2,obGfx(a0) ; set art tile and palette line
-		move.w	#priority1,obPriority(a0)			; set sprite priority
+		move.w	#priority6,obPriority(a0)			; set sprite priority
 		move.b	#30-1,obDelayAni(a0)			; set time delay before Sonic moves in to 0.5 seconds
 		lea	(Ani_TSon).l,a1				; load animation script
 		bsr.w	AnimateSprite				; advance animation once
@@ -90,10 +90,14 @@ PSB_Main:	; Routine 0
 	endif
 		move.w	#$80+$B0,obScreenY(a0)			; set Y-position
 		move.l	#Map_PSB,obMap(a0)			; set mappings
-		move.w	#ArtTile_Title_Foreground,obGfx(a0)	; set art tile (PSB tiles are inside the foreground emblem's graphics)
+		move.w	#ArtTile_Title_PressStart,obGfx(a0)	; set art tile (separated from foreground emblem)
 
 		cmpi.b	#2,obFrame(a0)				; is object "PRESS START"?
 		blo.s	PSB_PrsStart				; if yes, branch
+		; Set up sprite mask to hide Sonic's torso
+		clr.w	obGfx(a0)				; force art tile ID $0000
+		clr.w	obX(a0)					; force X-position 0 to activate masking
+		move.w	#$80+104,obScreenY(a0)			; set Y-position to cover Sonic's torso to 104px
 
 		; Object is either TM or masking sprites
 		addq.b	#2,obRoutine(a0)			; advance to PSB_Exit (static)
@@ -115,6 +119,7 @@ PSB_Exit:	; Routine 4
 ; ===========================================================================
 
 PSB_PrsStart:	; Routine 2
+		move.w	#$80+$58+$40,obX(a0)			; adjust PSB X-position for new system
 		lea	(Ani_PSBTM).l,a1			; "PRESS START" is animated
 		bra.w	AnimateSprite				; flash PSB object
 

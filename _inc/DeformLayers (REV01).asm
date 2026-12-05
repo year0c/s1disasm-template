@@ -49,6 +49,8 @@ Deform_Index:
 ; ---------------------------------------------------------------------------
 
 Deform_GHZ:
+		cmpi.b	#id_Title,(v_gamemode).w		; is this the title screen?
+		beq.w	Deform_Title				; if yes, use alternate deformation
 ; REV01 - additional scrolling for clouds
 
 		; block 3 - distant mountains
@@ -163,6 +165,127 @@ Deform_GHZ:
 		dbf	d1,.waterLoop
 		rts
 ; End of function Deform_GHZ
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Title background layer deformation code
+; ---------------------------------------------------------------------------
+
+Deform_Title:
+; REV01 - additional scrolling for clouds
+
+		; block 3 - distant mountains
+		move.w	(v_scrshiftx).w,d4			; get camera x pos change since last frame
+		ext.l	d4
+		asl.l	#5,d4
+		move.l	d4,d1
+		asl.l	#1,d4
+		add.l	d1,d4					; multiply by $60
+		moveq	#0,d6
+		bsr.w	BGScroll_Block3				; update bg x pos and set redraw flags
+
+		; block 2 - hills & waterfalls
+		move.w	(v_scrshiftx).w,d4			; get camera x pos change since last frame
+		ext.l	d4
+		asl.l	#7,d4					; multiply by $80
+		moveq	#0,d6
+		bsr.w	BGScroll_Block2				; update bg x pos and set redraw flags
+
+		; calculate Y position
+		lea	(v_hscrolltablebuffer).w,a1
+		move.w	(v_screenposy).w,d0			; get camera pos
+		andi.w	#$7FF,d0				; maximum $7FF
+		lsr.w	#5,d0					; divide by $20
+		neg.w	d0
+		addi.w	#$20,d0
+		bpl.s	.limitY					; branch if v_screenposy is between 0 and $400
+		moveq	#0,d0					; use 0 if greater
+	.limitY:
+		move.w	d0,d4
+		move.w	d0,(v_bgscrposy_vdp).w			; update bg y pos
+
+		; get FG X position (force 0 on title screen)
+		move.w	(v_screenposx).w,d0			; use regular camera X-position as input
+		cmpi.b	#id_Title,(v_gamemode).w		; are we on the title screen?
+		bne.s	.notTitle				; if not, branch
+		moveq	#0,d0					; force FB X-position to 0 at all times (to keep Title Screen emblem in place)
+	.notTitle:
+		neg.w	d0
+		swap	d0
+
+		; auto-scroll clouds
+		lea	(v_bgscroll_buffer).w,a2
+		addi.l	#$10000,(a2)+				; autoscroll upper cloud fastest
+		addi.l	#$C000,(a2)+
+		addi.l	#$8000,(a2)+
+
+		; calculate background scroll
+		move.w	(v_bgscroll_buffer).w,d0		; get autoscroll position of upper cloud
+		add.w	(v_bg3screenposx).w,d0			; add current bg position
+		neg.w	d0					; reverse
+		move.w	#32-1,d1
+		sub.w	d4,d1
+		bcs.s	.gotoCloud2
+	.cloudLoop1:						; upper cloud (32px)
+		move.l	d0,(a1)+				; write to v_hscrolltablebuffer
+		dbf	d1,.cloudLoop1
+
+	.gotoCloud2:
+		move.w	(v_bgscroll_buffer+4).w,d0		; get autoscroll position of middle cloud
+		add.w	(v_bg3screenposx).w,d0			; add current bg position
+		neg.w	d0					; reverse
+		move.w	#16-1,d1
+	.cloudLoop2:						; middle cloud (16px)
+		move.l	d0,(a1)+				; write to v_hscrolltablebuffer
+		dbf	d1,.cloudLoop2
+
+		move.w	(v_bgscroll_buffer+8).w,d0		; get autoscroll position of lower cloud
+		add.w	(v_bg3screenposx).w,d0			; add current bg position
+		neg.w	d0					; reverse
+		move.w	#16-1,d1
+	.cloudLoop3:						; lower cloud (16px)
+		move.l	d0,(a1)+				; write to v_hscrolltablebuffer
+		dbf	d1,.cloudLoop3
+
+		; mountains
+		move.w	#48-1,d1
+		move.w	(v_bg3screenposx).w,d0
+		neg.w	d0
+	.mountainLoop:						; distant mountains (48px)
+		move.l	d0,(a1)+
+		dbf	d1,.mountainLoop
+
+		; hills and waterfalls
+		move.w	#40-1,d1
+		move.w	(v_bg2screenposx).w,d0
+		neg.w	d0
+	.hillLoop:						; hills & waterfalls (40px)
+		move.l	d0,(a1)+
+		dbf	d1,.hillLoop
+
+		; water
+		move.w	(v_bg2screenposx).w,d0
+		move.w	(v_screenposx).w,d2
+		sub.w	d0,d2
+		ext.l	d2
+		asl.l	#8,d2
+		divs.w	#$68,d2
+		ext.l	d2
+		asl.l	#8,d2
+		moveq	#0,d3
+		move.w	d0,d3
+		move.w	#72-1,d1
+		add.w	d4,d1
+	.waterLoop:
+		move.w	d3,d0
+		neg.w	d0
+		move.l	d0,(a1)+
+		swap	d3
+		add.l	d2,d3
+		swap	d3
+		dbf	d1,.waterLoop
+		rts
+; End of function Deform_Title
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

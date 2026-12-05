@@ -53,6 +53,8 @@ Deform_Index:
 ; ---------------------------------------------------------------------------
 
 Deform_GHZ:
+		cmpi.b	#id_Title,(v_gamemode).w		; is this the title screen?
+		beq.w	Deform_Title				; if yes, use alternate deformation
 ; REV00 - clouds and mountains scroll together
 
 		move.w	(v_scrshiftx).w,d4			; get camera x pos change since last frame
@@ -126,6 +128,86 @@ Deform_GHZ:
 		dbf	d1,.waterLoop
 		rts
 ; End of function Deform_GHZ
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Title background layer deformation code
+; ---------------------------------------------------------------------------
+
+Deform_Title:
+; REV00 - clouds and mountains scroll together
+
+		move.w	(v_scrshiftx).w,d4			; get camera x pos change since last frame
+		ext.l	d4
+		asl.l	#5,d4
+		move.l	d4,d1
+		asl.l	#1,d4
+		add.l	d1,d4					; multiply by $60
+		moveq	#0,d5
+		bsr.w	BGScroll_XY				; update bg x pos and set redraw flags
+		bsr.w	BGScroll_Block2_GHZ
+
+		; calculate y position
+		lea	(v_hscrolltablebuffer).w,a1
+		move.w	(v_screenposy).w,d0			; get camera pos
+		andi.w	#$7FF,d0				; maximum $7FF
+		lsr.w	#5,d0					; divide by $20
+		neg.w	d0
+		addi.w	#$26,d0
+		move.w	d0,(v_bg2screenposy).w			; update bg y pos
+		move.w	d0,d4
+		bsr.w	BGScroll_YAbsolute			; update bg y pos and set redraw flags
+		move.w	(v_bgscreenposy).w,(v_bgscrposy_vdp).w
+
+		; clouds and distant mountains
+		move.w	#112-1,d1
+		sub.w	d4,d1
+		move.w	(v_screenposx).w,d0			; use regular camera X-position as input
+		cmpi.b	#id_Title,(v_gamemode).w		; are we on the title screen?
+		bne.s	.not_title				; if not, branch
+		moveq	#0,d0					; force FB X-position to 0 at all times (to keep Title Screen emblem in place)
+	.not_title:
+		neg.w	d0
+		swap	d0
+		move.w	(v_bgscreenposx).w,d0
+		neg.w	d0
+	.loop_clouds:
+		move.l	d0,(a1)+
+		dbf	d1,.loop_clouds
+
+		; hills and waterfalls
+		move.w	#40-1,d1
+		move.w	(v_bg2screenposx).w,d0
+		neg.w	d0
+	.hillLoop:						; hills & waterfalls (40px)
+		move.l	d0,(a1)+
+		dbf	d1,.hillLoop
+
+		; water
+		move.w	(v_bg2screenposx).w,d0
+		addi.w	#0,d0
+		move.w	(v_screenposx).w,d2
+		addi.w	#-$200,d2
+		sub.w	d0,d2
+		ext.l	d2
+		asl.l	#8,d2
+		divs.w	#$68,d2
+		ext.l	d2
+		asl.l	#8,d2
+		moveq	#0,d3
+		move.w	d0,d3
+		move.w	#72-1,d1
+		add.w	d4,d1
+	.waterLoop:
+		move.w	d3,d0
+		neg.w	d0
+		move.l	d0,(a1)+
+		swap	d3
+		add.l	d2,d3
+		swap	d3
+		dbf	d1,.waterLoop
+		rts
+; End of function Deform_Title
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

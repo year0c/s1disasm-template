@@ -1675,9 +1675,8 @@ GM_Sega:
 		disable_display					; disable screen output
 		bsr.w	ClearScreen				; wipe the screen
 
-		locVRAM	ArtTile_Sega_Tiles*tile_size		; set target VRAM location for Sega logo patterns
-		lea	(Nem_SegaLogo).l,a0			; load Sega logo patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_Sega,d0			; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		lea	(v_ram_start).l,a1			; set start of RAM to be used as decompression buffer
 		lea	(Eni_SegaLogo).l,a0			; load Sega logo mappings
@@ -1772,13 +1771,8 @@ GM_Title:		; fading out from previous game mode
 		bsr.w	ClearScreen				; wipe the screen
 		clearRAM v_objspace				; clear object RAM
 
-		locVRAM	ArtTile_Title_Japanese_Text*tile_size	; set target VRAM location for hidden Japanese credits
-		lea	(Nem_JapNames).l,a0			; load hidden Japanese credits
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
-
-		locVRAM	ArtTile_Sonic_Team_Font*tile_size	; set target VRAM location for "SONIC TEAM PRESENTS" font
-		lea	(Nem_CreditText).l,a0			; load STP font (same as the credits font)
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_TitleSonicTeam,d0	; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		lea	(v_ram_start).l,a1			; set start of RAM to be used as decompression buffer
 		lea	(Eni_JapNames).l,a0			; load mappings for hidden Japanese credits
@@ -1804,17 +1798,8 @@ GM_Title:		; fading out from previous game mode
 		; load main title screen patterns while "SONIC TEAM PRESENTS" screen is shown
 		disable_ints					; display is frozen during the STP screen
 
-		locVRAM	ArtTile_Title_Foreground*tile_size	; set target VRAM location title screen foreground emblem
-		lea	(Nem_TitleFg).l,a0			; load title screen foreground emblem patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
-
-		locVRAM	ArtTile_Title_Sonic*tile_size		; set target VRAM location big Sonic object
-		lea	(Nem_TitleSonic).l,a0			; load big Sonic title screen patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
-
-		locVRAM	ArtTile_Title_Trademark*tile_size	; set target VRAM location for "TM" patterns
-		lea	(Nem_TitleTM).l,a0			; load "TM" patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_TitleForeground,d0	; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		lea	(vdp_data_port).l,a6			; load VDP data transfer port
 		locVRAM	ArtTile_Level_Select_Font*tile_size,4(a6) ; set target VRAM location for level select font
@@ -1834,11 +1819,11 @@ Tit_LoadText:
 		bsr.w	DeformLayers				; initialize background deformation before fade-in (redundant here)
 
 		lea	(v_16x16).w,a1				; set target buffer for blocks mappings
-		lea	(Blk16_GHZ).l,a0			; load GHZ 16x16 blocks mappings
+		lea	(Blk16_Title).l,a0			; load GHZ 16x16 blocks mappings
 		move.w	#ArtTile_Level,d0			; set to target VRAM address $0000
 		bsr.w	EniDec					; decompress Enigma-compressed blocks mappings to buffer
 
-		lea	(Blk128_GHZ).l,a0			; load GHZ 128x128 mappings
+		lea	(Blk128_Title).l,a0			; load GHZ 128x128 mappings
 		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
 		bsr.w	KosDec					; decompress Kosinski-compressed chunks mappings to buffer
 
@@ -1857,21 +1842,14 @@ Tit_LoadText:
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)
 		bsr.w	DrawChunks				; draw initial background layer
 
-		lea	(v_ram_start).l,a1			; set start of RAM to be used as decompression buffer (this overwrites unused chunk RAM)
+		lea	(v_ram_start+$6000).l,a1		; set middle of RAM to be used as decompression buffer (this overwrites unused chunk RAM)
 		lea	(Eni_Title).l,a0			; load title screen emblem mappings
-		move.w	#ArtTile_Level,d0			; =$0000 (emblem mappings are themselves set up with a +$2000 offset per tile)
+		move.w	#ArtTile_Title_Foreground,d0		; set foreground emblem art tile (dynamically set)
 		bsr.w	EniDec					; decompress Enigma-compressed emblem mappings to buffer
-	if FixBugs
-		; Fix title screen position
-		; https://info.sonicretro.org/SCHG_How-to:Fix_the_Title_Screen_position_in_Sonic_1
-		copyTilemap v_ram_start,vram_fg+$208,34,22	; transfer decompressed patterns from RAM buffer to VRAM (correctly centered)
-	else
-		copyTilemap v_ram_start,vram_fg+$206,34,22	; transfer decompressed patterns from RAM buffer to VRAM (off-center)
-	endif
+		copyTilemap	v_ram_start+$6000,vram_fg,40,28	; transfer decompressed patterns from RAM buffer to VRAM (full plane)
 
-		locVRAM	ArtTile_Level*tile_size			; set target VRAM location for level patterns
-		lea	(Nem_GHZ_1st).l,a0			; load first half of GHZ patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_TitleBackground,d0	; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		moveq	#palid_Title,d0				; load title screen palette...
 		bsr.w	PalLoad_Fade				; ...to fade-in buffer
@@ -1930,6 +1908,16 @@ Tit_MainLoop:
 		jsr	(ExecuteObjects).l			; execute title screen objects
 		bsr.w	DeformLayers				; run background deformation
 		jsr	(BuildSprites).l			; display sprites
+		lea	(v_spritetablebuffer+4).w,a1	; fetch sprite table buffer, starting from tile IDs
+		moveq	#0,d0				; this will be our X-position
+		moveq	#sprites_max-1,d6		; iterate through the whole sprite table (80-1)
+	.maskLoop:
+		tst.w	(a1)				; does this sprite have tile ID $0000 (indicates either a mask or nothing)?
+		bne.s	.next				; if not, then this is a normal sprite, do not modify its X-position
+		bchg	#2,d0				; alternate between X-position of 0 and 4 (masks need a non X=0 higher priority sprite to mask)
+		move.w	d0,2(a1)			; write to X-position
+	.next:	addq.w	#8,a1				; go to next sprite
+		dbf	d6,.maskLoop			; loop
 		bsr.w	PalCycle_Title				; run title screen palette cycle
 		bsr.w	RunPLC					; run any potential PLC
 
@@ -2576,9 +2564,8 @@ Level_NoMusicFade:
 		bmi.s	Level_ClrRam				; if yes, don't load title screen or main level patterns
 
 		disable_ints					; disable interrupts
-		locVRAM	ArtTile_Title_Card*tile_size		; set VRAM target location for title cards
-		lea	(Nem_TitleCard).l,a0			; load title card patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_TitleCard,d0		; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 		enable_ints					; enable interrupts again
 
 		moveq	#0,d0					; clear d0
@@ -3001,8 +2988,8 @@ ColPointers:	dc.l Col_GHZ_1	; MJ: each zone now has two entries
 		dc.l Col_SBZ_1
 		dc.l Col_SBZ_2
 		zonewarning ColPointers,8
-		;dc.l Col_GHZ_1 ; The ending doesn't get an entry, as it's hardcoded to use Col_GHZ
-		;dc.l Col_GHZ_2
+		dc.l Col_Ending_1
+		dc.l Col_Ending_2
 ; ===========================================================================
 ; >>> Routines to set and update values that change on a fixed timer
 	include	"_inc/Oscillatory Routines.asm"
@@ -3252,9 +3239,8 @@ SS_FinLoop_NoBrighten:
 		move.w	#vreg_planesize|%000001,(a6)		; 64-cell hscroll size
 		bsr.w	ClearScreen				; wipe screen
 
-		locVRAM	ArtTile_Title_Card*tile_size		; set VRAM location for title card font
-		lea	(Nem_TitleCard).l,a0			; load title card patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed graphics directly to VRAM
+		moveq	#plcid_TitleCard,d0		; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		jsr	(Hud_Base).l				; load basic HUD graphics
 		enable_ints					; enable interrupts
@@ -3338,17 +3324,11 @@ GM_Continue:
 
 		clearRAM v_objspace				; clear object RAM
 
-		locVRAM	ArtTile_Title_Card*tile_size		; set VRAM location for title card patterns
-		lea	(Nem_TitleCard).l,a0			; load title card patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_TitleCard,d0		; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
-		locVRAM	ArtTile_Continue_Sonic*tile_size	; set VRAM location for Sonic on the continue screen
-		lea	(Nem_ContSonic).l,a0			; load Sonic patterns
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
-
-		locVRAM	ArtTile_Mini_Sonic*tile_size		; set VRAM location for the mini Sonic icons
-		lea	(Nem_MiniSonic).l,a0			; load mini Sonic icons
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_Continue,d0		; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		moveq	#10,d1					; draw continue screen countdown to start with digits 10
 		jsr	(ContScrCounter).l			; initialize countdown
@@ -3479,16 +3459,13 @@ End_LoadData:
 		bset	#2,(v_fg_scroll_flags).w		; draw an extra column at the left side of the screen during level start
 		bsr.w	LevelDataLoad				; load block mappings and palettes
 		bsr.w	LoadTilesFromStart			; fully draw the foreground and background once before fade-in
-		lea	(Col_GHZ_1).l,a0			; MJ: Set first collision for ending
+		lea	(Col_Ending_1).l,a0			; MJ: Set first collision for ending
 		lea	(v_collision1).w,a1
 		bsr.w	KosDec
-		lea	(Col_GHZ_2).l,a0			; MJ: Set second collision for ending
+		lea	(Col_Ending_2).l,a0			; MJ: Set second collision for ending
 		lea	(v_collision2).w,a1
 		bsr.w	KosDec
 		enable_ints					; enable interrupts
-		lea	(Kos_EndFlowers).l,a0			; load extra flower patterns
-		lea	(v_128x128+$20*chunk_size_128).l,a1	; RAM address to buffer the patterns (overwriting unused chunk RAM)
-		bsr.w	KosDec					; decompress Kosinski-compressed chunks mappings to buffer
 		moveq	#palid_Sonic,d0				; load Sonic's palette...
 		bsr.w	PalLoad_Fade				; ...to fade-in buffer
 		move.w	#bgm_Ending,d0				; play ending sequence music
@@ -3724,15 +3701,14 @@ GM_Credits:
 
 		clearRAM v_objspace				; clear object RAM
 
-		locVRAM	ArtTile_Credits_Font*tile_size		; set target VRAM location for credits font
-		lea	(Nem_CreditText).l,a0			; load credits font
-		bsr.w	NemDec					; decompress Nemesis-compressed patterns directly to VRAM
+		moveq	#plcid_Credits,d0		; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		clearRAM v_palette_fading			; set palette fade-in buffer to all-black
 		moveq	#palid_Sonic,d0				; load Sonic's palette...
 		bsr.w	PalLoad_Fade				; ...into fade-in buffer
 
-		move.b	#id_CreditsText,(v_credits).w		; load credits text object
+		move.b	#id_CreditsText,(v_credits).w	; load credits text object
 		jsr	(ExecuteObjects).l			; execute objects to load credits text object
 		jsr	(BuildSprites).l			; build sprites for the credits text object
 
@@ -4285,6 +4261,8 @@ Nem_TitleFg:	binclude	"artnem/Title Screen Foreground.nem"
 		even
 Nem_TitleSonic:	binclude	"artnem/Title Screen Sonic.nem"
 		even
+Nem_TitlePSB:	binclude    "artnem/Title Screen PSB.nem"
+		even
 Nem_TitleTM:	binclude	"artnem/Title Screen TM.nem"
 		even
 Eni_JapNames:	binclude	"tilemaps/Hidden Japanese Credits.eni" ; Japanese credits (mappings)
@@ -4621,11 +4599,16 @@ Nem_Squirrel:	binclude	"artnem/Animal Squirrel.nem"
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - primary patterns and block mappings
 ; ---------------------------------------------------------------------------
+Blk16_Title:	binclude	"map16/Title.eni"
+		even
+Nem_Title:	binclude	"artnem/8x8 - Title.nem"	; Title screen patterns
+		even
+Blk128_Title:	binclude	"map128/Title.kos"
+		even
+
 Blk16_GHZ:	binclude	"map16/GHZ.eni"
 		even
-Nem_GHZ_1st:	binclude	"artnem/8x8 - GHZ1.nem" ; GHZ primary patterns
-		even
-Nem_GHZ_2nd:	binclude	"artnem/8x8 - GHZ2.nem" ; GHZ secondary patterns
+Nem_GHZ:	binclude	"artnem/8x8 - GHZ (Combined).nem"	; GHZ patterns
 		even
 Blk128_GHZ:	binclude	"map128/GHZ.kos"
 		even
@@ -4677,6 +4660,13 @@ Blk128_SBZ:
 		even
 	endif
 
+Blk16_Ending:	binclude	"map16/Ending.eni"
+		even
+Nem_Ending:	binclude	"artnem/8x8 - Ending.nem" ; Ending sequence patterns
+		even
+Blk128_Ending:	binclude	"map128/Ending.kos"
+		even
+
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - bosses and ending sequence
 ; ---------------------------------------------------------------------------
@@ -4705,7 +4695,7 @@ Nem_EndEggman:
 		binclude	"artnem/Unused - Eggman Ending.nem"
 		even
 	endif
-Kos_EndFlowers:	binclude	"artkos/Flowers at Ending.kos" ; ending sequence animated flowers
+Art_EndFlowers:	binclude	"artunc/Flowers at Ending.unc" ; ending sequence animated flowers
 		even
 Nem_EndFlower:	binclude	"artnem/Ending - Flowers.nem"
 		even
@@ -4768,6 +4758,12 @@ Col_SYZ_2:	binclude	"collide/SYZ2.kos"	; SYZ index 2
 Col_SBZ_1:	binclude	"collide/SBZ1.kos"	; SBZ index 1
 		even
 Col_SBZ_2:	binclude	"collide/SBZ2.kos"	; SBZ index 2
+		even
+
+Col_Ending_1:	binclude	"collide/Ending1.kos"	; Ending index 1
+		even
+
+Col_Ending_2:	binclude	"collide/Ending2.kos"	; Ending index 1
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4853,7 +4849,7 @@ Level_Index:
 		dc.w Level_End-Level_Index
 		dc.w Level_End-Level_Index
 		dc.w Level_Null-Level_Index
-		dc.w Level_Null-Level_Index
+		dc.w Level_Title-Level_Index ; title screen background
 
 Level_Null:
 
@@ -4900,6 +4896,9 @@ Level_SBZ2:	binclude	"levels/sbz2.kos"
 		even
 
 Level_End:	binclude	"levels/ending.kos"
+		even
+
+Level_Title:	binclude	"levels/title.kos"
 		even
 
 ; ---------------------------------------------------------------------------
