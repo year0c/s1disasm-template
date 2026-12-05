@@ -20,7 +20,7 @@
 ; ----------------------------------------------------------------------------
 
 EnableAttractRings:		equ 1	; attract rings if Sonic has a shield (v_shield, since we have no lightning shields)
-SmoothRingsCompatibility:	equ 0	; compatibility with smooth rings (i.e. force to ring frame ID 0)
+SmoothRingsCompatibility:	equ 1	; compatibility with smooth rings (i.e. force to ring frame ID 0)
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
