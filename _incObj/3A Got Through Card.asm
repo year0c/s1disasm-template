@@ -144,7 +144,7 @@ Got_Bonus:	; Routine 6
 		bne.s	.addBonusPoints				; if yes, branch
 
 	.finished:
-		move.w	#sfx_Register,d0				; set "ka-ching" sound
+		move.w	#sfx_Cash,d0				; set "ka-ching" sound
 		jsr	(QueueSound2).l				; play it
 
 		addq.b	#2,obRoutine(a0)			; set to Got_Wait (8, before Got_NextLevel)

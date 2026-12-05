@@ -137,7 +137,7 @@ SSR_RingBonus:	; Routine 6
 
 	; loc_C8C4:
 	.finished:
-		move.w	#sfx_Register,d0				; set "ka-ching" sound
+		move.w	#sfx_Cash,d0				; set "ka-ching" sound
 		jsr	(QueueSound2).l				; play it
 
 		addq.b	#2,obRoutine(a0)			; set to SSR_Wait (8, before SSR_Exit A)

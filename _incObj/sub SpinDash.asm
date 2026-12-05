@@ -13,7 +13,7 @@ Sonic_SpinDash:
 		beq.w	.end					; if not, branch
 
 		move.b	#id_SpinDash,obAnim(a0)			; change Sonic's animation to Spin Dashing
-		move.w	#sfx_SpinDash,d0			; set Spin Dash sound
+		move.w	#sfx_SpinDashRev,d0			; set Spin Dash sound
 		jsr	(QueueSound2).l				; play it
 		addq.l	#4,sp					; skip previous stack entry (i.e. don't do anything else in Sonic_MdNormal)
 		bset	#0,spindash_flag(a0)			; set the Spin Dash flag
@@ -36,7 +36,7 @@ Sonic_ReleaseSpindash:
 		addq.w	#sonic_height-sonic_roll_height,obY(a0)	; add the difference between Sonic's rolling and standing heights
 		move.b	#id_Roll,obAnim(a0)			; set Sonic's animation to rolling
 		bset	#2,obStatus(a0)				; set Sonic's rolling flag
-		move.w	#sfx_Dash,d0			; set Spin Dash zoom sound
+		move.w	#sfx_SpinDashRelease,d0			; set Spin Dash zoom sound
 		jsr	(QueueSound2).l 			; play it
 
 		moveq	#0,d0					; clear d0
@@ -86,7 +86,7 @@ Sonic_ChargingSpindash:
 		and.b	(v_jpadpress2).w,d0			; ...currently pressed? (not held)
 		beq.w	Sonic_Spindash_ResetScr			; if not, branch
 		move.w	#(id_SpinDash<<8),obAnim(a0)		; restart Spin Dash animation
-		move.w	#sfx_SpinDash,d0			; set Spin Dash charge sound
+		move.w	#sfx_SpinDashRev,d0			; set Spin Dash charge sound
 		jsr	(QueueSound2).l				; play it
 		addi.w	#$200,spindash_count(a0)		; increase rev counter by 2
 		cmpi.w	#$800,spindash_count(a0)		; did we exceed the maximum?

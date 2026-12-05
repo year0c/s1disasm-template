@@ -3,36 +3,26 @@
 ; ---------------------------------------------------------------------------
 
 MusicIndex:
-; Levels
-ptr_mus01:		SMPS_MUSIC_METADATA	Music01, s3TempotoS1($FF), 0
-ptr_mus02:		SMPS_MUSIC_METADATA	Music02, s3TempotoS1($FF), 0
-ptr_mus03:		SMPS_MUSIC_METADATA	Music03, s3TempotoS1($FF), 0
-ptr_mus04:		SMPS_MUSIC_METADATA	Music04, s3TempotoS1($FF), 0
-ptr_mus05:		SMPS_MUSIC_METADATA	Music05, s3TempotoS1($FF), 0
-ptr_mus06:		SMPS_MUSIC_METADATA	Music06, s3TempotoS1($FF), 0
 
-; Misc
-ptr_mus07:		SMPS_MUSIC_METADATA	Music07, s3TempotoS1($FF), 0
-ptr_mus08:		SMPS_MUSIC_METADATA	Music08, s3TempotoS1($FF), 0
-ptr_mus09:		SMPS_MUSIC_METADATA	Music09, s3TempotoS1($FF), 0
-ptr_mus0A:		SMPS_MUSIC_METADATA	Music0A, s3TempotoS1($FF), 0
-ptr_mus0B:		SMPS_MUSIC_METADATA	Music0B, s3TempotoS1($FF), 0
-ptr_mus0C:		SMPS_MUSIC_METADATA	Music0C, s3TempotoS1($FF), 0
-
-; Boss
-ptr_mus0D:		SMPS_MUSIC_METADATA	Music0D, s3TempotoS1($FF), 0
-ptr_mus0E:		SMPS_MUSIC_METADATA	Music0E, s3TempotoS1($FF), 0
-ptr_mus0F:		SMPS_MUSIC_METADATA	Music0F, s3TempotoS1($FF), 0
-ptr_mus10:		SMPS_MUSIC_METADATA	Music10, s3TempotoS1($FF), 0
-ptr_mus11:		SMPS_MUSIC_METADATA	Music11, s3TempotoS1($FF), 0
-
-; Other
-ptr_mus12:		SMPS_MUSIC_METADATA	Music12, s3TempotoS1($FF), 0
-ptr_mus13:		SMPS_MUSIC_METADATA	Music13, s3TempotoS1($FF), 0
-ptr_mus14:		SMPS_MUSIC_METADATA	Music14, s3TempotoS1($FF), 0
-ptr_mus15:		SMPS_MUSIC_METADATA	Music15, s3TempotoS1($FF), 0
-ptr_mus16:		SMPS_MUSIC_METADATA	Music16, s3TempotoS1($02), SMPS_MUSIC_METADATA_FORCE_PAL_SPEED
-ptr_mus17:		SMPS_MUSIC_METADATA	Music17, s3TempotoS1($FF), 0
+ptr_mus81:	SMPS_MUSIC_METADATA	Music81, s1TempotoS3($07), 0	; GHZ
+ptr_mus82:	SMPS_MUSIC_METADATA	Music82, s1TempotoS3($72), 0	; LZ
+ptr_mus83:	SMPS_MUSIC_METADATA	Music83, s1TempotoS3($73), 0	; MZ
+ptr_mus84:	SMPS_MUSIC_METADATA	Music84, s1TempotoS3($26), 0	; SLZ
+ptr_mus85:	SMPS_MUSIC_METADATA	Music85, s1TempotoS3($15), 0	; SYZ
+ptr_mus86:	SMPS_MUSIC_METADATA	Music86, s1TempotoS3($08), 0	; SBZ
+ptr_mus87:	SMPS_MUSIC_METADATA	Music87, s1TempotoS3($FF), 0	; Invincible
+ptr_mus88:	SMPS_MUSIC_METADATA	Music88, s1TempotoS3($05), 0	; Extra Life
+ptr_mus89:	SMPS_MUSIC_METADATA	Music89, s1TempotoS3($08), 0	; Special Stage
+ptr_mus8A:	SMPS_MUSIC_METADATA	Music8A, s1TempotoS3($05), 0	; Title Screen
+ptr_mus8B:	SMPS_MUSIC_METADATA	Music8B, s1TempotoS3($05), SMPS_MUSIC_METADATA_FORCE_PAL_SPEED	; Ending
+ptr_mus8C:	SMPS_MUSIC_METADATA	Music8C, s1TempotoS3($04)-$20, 0	; Boss
+ptr_mus8D:	SMPS_MUSIC_METADATA	Music8D, s1TempotoS3($06)-$20, 0	; Final Zone
+ptr_mus8E:	SMPS_MUSIC_METADATA	Music8E, s1TempotoS3($03), 0	; End of Act
+ptr_mus8F:	SMPS_MUSIC_METADATA	Music8F, s1TempotoS3($13), 0	; Game Over
+ptr_mus90:	SMPS_MUSIC_METADATA	Music90, s1TempotoS3($07), SMPS_MUSIC_METADATA_FORCE_PAL_SPEED	; Continue
+ptr_mus91:	SMPS_MUSIC_METADATA	Music91, s1TempotoS3($33), SMPS_MUSIC_METADATA_FORCE_PAL_SPEED	; Credits
+ptr_mus92:	SMPS_MUSIC_METADATA	Music92, s1TempotoS3($02), SMPS_MUSIC_METADATA_FORCE_PAL_SPEED	; Drowning
+ptr_mus93:	SMPS_MUSIC_METADATA	Music93, s1TempotoS3($06), 0	; Emerald
 
 ptr_musend
 
@@ -40,49 +30,41 @@ ptr_musend
 ; Music data ($01-$3F)
 ; ---------------------------------------------------------------------------
 
-Music01:		include "Sound/Music/Mus - GHZ.asm"
-	even
-Music02:		include "Sound/Music/Mus - MZ.asm"
-	even
-Music03:		include "Sound/Music/Mus - SYZ.asm"
-	even
-Music04:		include "Sound/Music/Mus - LZ.asm"
-	even
-Music05:		include "Sound/Music/Mus - SLZ.asm"
-	even
-Music06:		include "Sound/Music/Mus - SBZ.asm"
-	even
-Music07:		include "Sound/Music/Mus - Invincible.asm"
-	even
-Music08:		include "Sound/Music/Mus - Extra Life.asm"
-	even
-Music09:		include "Sound/Music/Mus - Special Stage.asm"
-	even
-Music0A:		include "Sound/Music/Mus - Title Screen.asm"
-	even
-Music0B:		include "Sound/Music/Mus - Menu.asm"
-	even
-Music0C:		include "Sound/Music/Mus - Ending.asm"
-	even
-Music0D:		include "Sound/Music/Mus - Boss Theme.asm"
-	even
-Music0E:		include "Sound/Music/Mus - FZ.asm"
-	even
-Music0F:		include "Sound/Music/Mus - Miniboss.asm"
-	even
-Music10:		include "Sound/Music/Mus - Zone Boss.asm"
-	even
-Music11:		include "Sound/Music/Mus - Final Boss.asm"
-	even
-Music12: 		include "Sound/Music/Mus - Sonic Got Through.asm"
-	even
-Music13:		include "Sound/Music/Mus - Game Over.asm"
-	even
-Music14:		include "Sound/Music/Mus - Continue Screen.asm"
-	even
-Music15:		include "Sound/Music/Mus - S3 Credits.asm"
-	even
-Music16:		include "Sound/Music/Mus - Drowning.asm"
-	even
-Music17:		include "Sound/Music/Mus - Chaos Emerald.asm"
-	even
+Music81:	include "Sound/Music/Mus81 - GHZ.asm"
+		even
+Music82:	include "Sound/Music/Mus82 - LZ.asm"
+		even
+Music83:	include "Sound/Music/Mus83 - MZ.asm"
+		even
+Music84:	include "Sound/Music/Mus84 - SLZ.asm"
+		even
+Music85:	include "Sound/Music/Mus85 - SYZ.asm"
+		even
+Music86:	include "Sound/Music/Mus86 - SBZ.asm"
+		even
+Music87:	include "Sound/Music/Mus87 - Invincibility.asm"
+		even
+Music88:	include "Sound/Music/Mus88 - Extra Life.asm"
+		even
+Music89:	include "Sound/Music/Mus89 - Special Stage.asm"
+		even
+Music8A:	include "Sound/Music/Mus8A - Title Screen.asm"
+		even
+Music8B:	include "Sound/Music/Mus8B - Ending.asm"
+		even
+Music8C:	include "Sound/Music/Mus8C - Boss.asm"
+		even
+Music8D:	include "Sound/Music/Mus8D - FZ.asm"
+		even
+Music8E:	include "Sound/Music/Mus8E - Sonic Got Through.asm"
+		even
+Music8F:	include "Sound/Music/Mus8F - Game Over.asm"
+		even
+Music90:	include "Sound/Music/Mus90 - Continue Screen.asm"
+		even
+Music91:	include "Sound/Music/Mus91 - Credits.asm"
+		even
+Music92:	include "Sound/Music/Mus92 - Drowning.asm"
+		even
+Music93:	include "Sound/Music/Mus93 - Get Emerald.asm"
+		even

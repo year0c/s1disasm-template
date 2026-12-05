@@ -304,7 +304,7 @@ Pow_ChkShield:
 
 		move.b	#1,(v_shield).w				; give Sonic a shield
 		move.b	#id_ShieldItem,(v_shieldobj).w		; load shield object ($38)
-		move.w	#sfx_BlueShield,d0				; set shield sound effect
+		move.w	#sfx_Shield,d0				; set shield sound effect
 		jmp	(QueueSound1).l				; play it
 ; ===========================================================================
 

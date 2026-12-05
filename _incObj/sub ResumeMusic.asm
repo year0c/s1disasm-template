@@ -21,7 +21,7 @@ ResumeMusic:
 	.notInvincible:
 		tst.b	(f_lockscreen).w			; is Sonic at a boss?
 		beq.s	.playselected				; if not, branch
-		move.w	#bgm_S1Boss,d0				; play boss music instead
+		move.w	#bgm_Boss,d0				; play boss music instead
 	.playselected:
 	endif
 

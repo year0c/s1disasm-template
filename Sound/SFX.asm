@@ -13,257 +13,168 @@
 ; ---------------------------------------------------------------------------
 
 SoundIndex:
-ptr_snd01:		SMPS_SFX_METADATA	Sound01, $70, 0
-ptr_snd02:		SMPS_SFX_METADATA	Sound02, $70, 0
-ptr_snd03:		SMPS_SFX_METADATA	Sound03, $70, 0
-ptr_snd04:		SMPS_SFX_METADATA	Sound04, $70, 0
-ptr_snd05:		SMPS_SFX_METADATA	Sound05, $70, 0
-ptr_snd06:		SMPS_SFX_METADATA	Sound06, $70, 0
-ptr_snd07:		SMPS_SFX_METADATA	Sound07, $70, 0
-ptr_snd08:		SMPS_SFX_METADATA	Sound08, $70, 0
-ptr_snd09:		SMPS_SFX_METADATA	Sound09, $70, 0
-ptr_snd0A:		SMPS_SFX_METADATA	Sound0A, $70, 0
-ptr_snd0B:		SMPS_SFX_METADATA	Sound0B, $70, 0
-ptr_snd0C:		SMPS_SFX_METADATA	Sound0C, $70, 0
-ptr_snd0D:		SMPS_SFX_METADATA	Sound0D, $70, 0
-ptr_snd0E:		SMPS_SFX_METADATA	Sound0E, $70, 0
-ptr_snd0F:		SMPS_SFX_METADATA	Sound0F, $70, 0
-ptr_snd10:		SMPS_SFX_METADATA	Sound10, $70, 0
-ptr_snd11:		SMPS_SFX_METADATA	Sound11, $70, 0
-ptr_snd12:		SMPS_SFX_METADATA	Sound12, $70, 0
-ptr_snd13:		SMPS_SFX_METADATA	Sound13, $70, 0
-ptr_snd14:		SMPS_SFX_METADATA	Sound14, $70, 0
-ptr_snd15:		SMPS_SFX_METADATA	Sound15, $70, 0
-ptr_snd16:		SMPS_SFX_METADATA	Sound16, $70, 0
-ptr_snd17:		SMPS_SFX_METADATA	Sound17, $70, 0
-ptr_snd18:		SMPS_SFX_METADATA	Sound18, $70, 0
-ptr_snd19:		SMPS_SFX_METADATA	Sound19, $70, 0
-ptr_snd1A:		SMPS_SFX_METADATA	Sound1A, $70, 0
-ptr_snd1B:		SMPS_SFX_METADATA	Sound1B, $70, 0
-ptr_snd1C:		SMPS_SFX_METADATA	Sound1C, $70, 0
-ptr_snd1D:		SMPS_SFX_METADATA	Sound1D, $70, 0
-ptr_snd1E:		SMPS_SFX_METADATA	Sound1E, $70, 0
-ptr_snd1F:		SMPS_SFX_METADATA	Sound1F, $70, 0
-ptr_snd20:		SMPS_SFX_METADATA	Sound20, $70, 0
-ptr_snd21:		SMPS_SFX_METADATA	Sound21, $70, 0
-ptr_snd22:		SMPS_SFX_METADATA	Sound22, $70, 0
-ptr_snd23:		SMPS_SFX_METADATA	Sound23, $70, 0
-ptr_snd24:		SMPS_SFX_METADATA	Sound24, $70, 0
-ptr_snd25:		SMPS_SFX_METADATA	Sound25, $70, 0
-ptr_snd26:		SMPS_SFX_METADATA	Sound26, $70, 0
-ptr_snd27:		SMPS_SFX_METADATA	Sound27, $70, 0
-ptr_snd28:		SMPS_SFX_METADATA	Sound28, $70, 0
-ptr_snd29:		SMPS_SFX_METADATA	Sound29, $70, 0
-ptr_snd2A:		SMPS_SFX_METADATA	Sound2A, $70, 0
-ptr_snd2B:		SMPS_SFX_METADATA	Sound2B, $70, 0
-ptr_snd2C:		SMPS_SFX_METADATA	Sound2C, $70, 0
-ptr_snd2D:		SMPS_SFX_METADATA	Sound2D, $70, 0
-ptr_snd2E:		SMPS_SFX_METADATA	Sound2E, $70, 0
-ptr_snd2F:		SMPS_SFX_METADATA	Sound2F, $70, 0
-ptr_snd30:		SMPS_SFX_METADATA	Sound30, $70, 0
-ptr_snd31:		SMPS_SFX_METADATA	Sound31, $70, 0
-ptr_snd32:		SMPS_SFX_METADATA	Sound32, $70, 0
-ptr_snd33:		SMPS_SFX_METADATA	Sound33, $70, 0
-ptr_snd34:		SMPS_SFX_METADATA	Sound34, $70, 0
-ptr_snd35:		SMPS_SFX_METADATA	Sound35, $70, 0
-ptr_snd36:		SMPS_SFX_METADATA	Sound36, $70, 0
-ptr_snd37:		SMPS_SFX_METADATA	Sound37, $70, 0
-ptr_snd38:		SMPS_SFX_METADATA	Sound38, $70, 0
-ptr_snd39:		SMPS_SFX_METADATA	Sound39, $70, 0
-ptr_snd3A:		SMPS_SFX_METADATA	Sound3A, $70, 0
-ptr_snd3B:		SMPS_SFX_METADATA	Sound3B, $70, 0
-ptr_snd3C:		SMPS_SFX_METADATA	Sound3C, $70, 0
-ptr_snd3D:		SMPS_SFX_METADATA	Sound3D, $70, 0
-ptr_snd3E:		SMPS_SFX_METADATA	Sound3E, $70, 0
-ptr_snd3F:		SMPS_SFX_METADATA	Sound3F, $70, 0
-ptr_snd40:		SMPS_SFX_METADATA	Sound40, $70, 0
-ptr_snd41:		SMPS_SFX_METADATA	Sound41, $70, 0
-ptr_snd42:		SMPS_SFX_METADATA	Sound42, $70, 0
-ptr_snd43:		SMPS_SFX_METADATA	Sound43, $70, 0
-ptr_snd44:		SMPS_SFX_METADATA	Sound44, $70, 0
-ptr_snd45:		SMPS_SFX_METADATA	Sound45, $70, 0
-ptr_snd46:		SMPS_SFX_METADATA	Sound46, $70, 0
-ptr_snd47:		SMPS_SFX_METADATA	Sound47, $70, 0
-ptr_snd48:		SMPS_SFX_METADATA	Sound48, $70, 0
-ptr_snd49:		SMPS_SFX_METADATA	Sound49, $70, 0
-ptr_snd4A:		SMPS_SFX_METADATA	Sound4A, $70, 0
+
+ptr_sndA0:	SMPS_SFX_METADATA	SoundA0, $80, 0
+ptr_sndA1:	SMPS_SFX_METADATA	SoundA1, $70, 0
+ptr_sndA2:	SMPS_SFX_METADATA	SoundA2, $70, 0
+ptr_sndA3:	SMPS_SFX_METADATA	SoundA3, $70, 0
+ptr_sndA4:	SMPS_SFX_METADATA	SoundA4, $70, 0
+ptr_sndA5:	SMPS_SFX_METADATA	SoundA5, $70, 0
+ptr_sndA6:	SMPS_SFX_METADATA	SoundA6, $70, 0
+ptr_sndA7:	SMPS_SFX_METADATA	SoundA7, $70, 0
+ptr_sndA8:	SMPS_SFX_METADATA	SoundA8, $70, 0
+ptr_sndA9:	SMPS_SFX_METADATA	SoundA9, $70, 0
+ptr_sndAA:	SMPS_SFX_METADATA	SoundAA, $68, 0
+ptr_sndAB:	SMPS_SFX_METADATA	SoundAB, $70, 0
+ptr_sndAC:	SMPS_SFX_METADATA	SoundAC, $70, 0
+ptr_sndAD:	SMPS_SFX_METADATA	SoundAD, $70, 0
+ptr_sndAE:	SMPS_SFX_METADATA	SoundAE, $60, 0
+ptr_sndAF:	SMPS_SFX_METADATA	SoundAF, $70, 0
+ptr_sndB0:	SMPS_SFX_METADATA	SoundB0, $70, 0
+ptr_sndB1:	SMPS_SFX_METADATA	SoundB1, $60, 0
+ptr_sndB2:	SMPS_SFX_METADATA	SoundB2, $70, 0
+ptr_sndB3:	SMPS_SFX_METADATA	SoundB3, $60, 0
+ptr_sndB4:	SMPS_SFX_METADATA	SoundB4, $70, 0
+ptr_sndB5:	SMPS_SFX_METADATA	SoundB5, $70, 0
+ptr_sndB6:	SMPS_SFX_METADATA	SoundB6, $70, 0
+ptr_sndB7:	SMPS_SFX_METADATA	SoundB7, $70, 0
+ptr_sndB8:	SMPS_SFX_METADATA	SoundB8, $70, 0
+ptr_sndB9:	SMPS_SFX_METADATA	SoundB9, $70, 0
+ptr_sndBA:	SMPS_SFX_METADATA	SoundBA, $70, 0
+ptr_sndBB:	SMPS_SFX_METADATA	SoundBB, $70, 0
+ptr_sndBC:	SMPS_SFX_METADATA	SoundBC, $70, 0
+ptr_sndBD:	SMPS_SFX_METADATA	SoundBD, $70, 0
+ptr_sndBE:	SMPS_SFX_METADATA	SoundBE, $70, 0
+ptr_sndBF:	SMPS_SFX_METADATA	SoundBF, $7F, 0
+ptr_sndC0:	SMPS_SFX_METADATA	SoundC0, $60, 0
+ptr_sndC1:	SMPS_SFX_METADATA	SoundC1, $70, 0
+ptr_sndC2:	SMPS_SFX_METADATA	SoundC2, $70, 0
+ptr_sndC3:	SMPS_SFX_METADATA	SoundC3, $70, 0
+ptr_sndC4:	SMPS_SFX_METADATA	SoundC4, $70, 0
+ptr_sndC5:	SMPS_SFX_METADATA	SoundC5, $70, 0
+ptr_sndC6:	SMPS_SFX_METADATA	SoundC6, $70, 0
+ptr_sndC7:	SMPS_SFX_METADATA	SoundC7, $70, 0
+ptr_sndC8:	SMPS_SFX_METADATA	SoundC8, $70, 0
+ptr_sndC9:	SMPS_SFX_METADATA	SoundC9, $70, 0
+ptr_sndCA:	SMPS_SFX_METADATA	SoundCA, $70, 0
+ptr_sndCB:	SMPS_SFX_METADATA	SoundCB, $70, 0
+ptr_sndCC:	SMPS_SFX_METADATA	SoundCC, $70, 0
+ptr_sndCD:	SMPS_SFX_METADATA	SoundCD, $70, 0
+ptr_sndCE:	SMPS_SFX_METADATA	SoundCE, $70, 0
+ptr_sndCF:	SMPS_SFX_METADATA	SoundCF, $70, 0
+ptr_sndD0:	SMPS_SFX_METADATA	SoundD0, $70, 0
+ptr_sndD1:	SMPS_SFX_METADATA	SoundD1, $70, 0
 
 ; Continuous
 ptr_sndC01:		SMPS_SFX_METADATA	SoundC01, $70, 0
-ptr_sndC02:		SMPS_SFX_METADATA	SoundC02, $70, 0
-ptr_sndC03:		SMPS_SFX_METADATA	SoundC03, $70, 0
-ptr_sndC04:		SMPS_SFX_METADATA	SoundC04, $70, 0
-ptr_sndC05:		SMPS_SFX_METADATA	SoundC05, $70, 0
-ptr_sndC06:		SMPS_SFX_METADATA	SoundC06, $70, 0
-ptr_sndC07:		SMPS_SFX_METADATA	SoundC07, $70, 0
 
 ptr_sndend
 
 ; ---------------------------------------------------------------------------
-; SFX data ($40-$EF)
+; SFX data
 ; ---------------------------------------------------------------------------
 
-Sound01:		include "Sound/SFX/Snd - Ring.asm"
+SoundA0:	include "Sound/SFX/SndA0 - Jump.asm"
 	even
-Sound02:		include "Sound/SFX/Snd - Ring Left Speaker.asm"
+SoundA1:	include "Sound/SFX/SndA1 - Lamppost.asm"
 	even
-Sound03:		include "Sound/SFX/Snd - Ring Loss.asm"
+SoundA2:	include "Sound/SFX/SndA2.asm"
 	even
-Sound04:		include "Sound/SFX/Snd - Jump.asm"
+SoundA3:	include "Sound/SFX/SndA3 - Death.asm"
 	even
-Sound05:		include "Sound/SFX/Snd - Roll.asm"
+SoundA4:	include "Sound/SFX/SndA4 - Skid.asm"
 	even
-Sound06:		include "Sound/SFX/Snd - Skid.asm"
+SoundA5:	include "Sound/SFX/SndA5.asm"
 	even
-Sound07:		include "Sound/SFX/Snd - Death.asm"
+SoundA6:	include "Sound/SFX/SndA6 - Hit Spikes.asm"
 	even
-Sound08:		include "Sound/SFX/Snd - Spin Dash.asm"
+SoundA7:	include "Sound/SFX/SndA7 - Push Block.asm"
 	even
-Sound09:		include "Sound/SFX/Snd - Splash.asm"
+SoundA8:	include "Sound/SFX/SndA8 - SS Goal.asm"
 	even
-Sound0A:		include "Sound/SFX/Snd - Blue Shield.asm"
+SoundA9:	include "Sound/SFX/SndA9 - SS Item.asm"
 	even
-Sound0B:		include "Sound/SFX/Snd - Insta Attack.asm"
+SoundAA:	include "Sound/SFX/SndAA - Splash.asm"
 	even
-Sound0C:		include "Sound/SFX/Snd - Fire Shield.asm"
+SoundAB:	include "Sound/SFX/SndAB.asm"
 	even
-Sound0D:		include "Sound/SFX/Snd - Bubble Shield.asm"
+SoundAC:	include "Sound/SFX/SndAC - Hit Boss.asm"
 	even
-Sound0E:		include "Sound/SFX/Snd - Lightning Shield.asm"
+SoundAD:	include "Sound/SFX/SndAD - Get Bubble.asm"
 	even
-Sound0F:		include "Sound/SFX/Snd - Fire Attack.asm"
+SoundAE:	include "Sound/SFX/SndAE - Fireball.asm"
 	even
-Sound10:		include "Sound/SFX/Snd - Bubble Attack.asm"
+SoundAF:	include "Sound/SFX/SndAF - Shield.asm"
 	even
-Sound11:		include "Sound/SFX/Snd - Electric Attack.asm"
+SoundB0:	include "Sound/SFX/SndB0 - Saw.asm"
 	even
-Sound12:		include "Sound/SFX/Snd - Spike Hit.asm"
+SoundB1:	include "Sound/SFX/SndB1 - Electric.asm"
 	even
-Sound13:		include "Sound/SFX/Snd - Spike Move.asm"
+SoundB2:	include "Sound/SFX/SndB2 - Drown Death.asm"
 	even
-Sound14:		include "Sound/SFX/Snd - Drown.asm"
+SoundB3:	include "Sound/SFX/SndB3 - Flamethrower.asm"
 	even
-Sound15:		include "Sound/SFX/Snd - Star Post.asm"
+SoundB4:	include "Sound/SFX/SndB4 - Bumper.asm"
 	even
-Sound16:		include "Sound/SFX/Snd - Spring.asm"
+SoundB5:	include "Sound/SFX/SndB5 - Ring.asm"
 	even
-Sound17:		include "Sound/SFX/Snd - Dash.asm"
+SoundB6:	include "Sound/SFX/SndB6 - Spikes Move.asm"
 	even
-Sound18:		include "Sound/SFX/Snd - Break.asm"
+SoundB7:	include "Sound/SFX/SndB7 - Rumbling.asm"
 	even
-Sound19:		include "Sound/SFX/Snd - Boss Hit.asm"
+SoundB8:	include "Sound/SFX/SndB8.asm"
 	even
-Sound1A:		include "Sound/SFX/Snd - Air Ding.asm"
+SoundB9:	include "Sound/SFX/SndB9 - Collapse.asm"
 	even
-Sound1B:		include "Sound/SFX/Snd - Bubble.asm"
+SoundBA:	include "Sound/SFX/SndBA - SS Glass.asm"
 	even
-Sound1C:		include "Sound/SFX/Snd - Explode.asm"
+SoundBB:	include "Sound/SFX/SndBB - Door.asm"
 	even
-Sound1D:		include "Sound/SFX/Snd - Signpost.asm"
+SoundBC:	include "Sound/SFX/SndBC - Teleport.asm"
 	even
-Sound1E:		include "Sound/SFX/Snd - Switch.asm"
+SoundBD:	include "Sound/SFX/SndBD - ChainStomp.asm"
 	even
-Sound1F:		include "Sound/SFX/Snd - Register.asm"
+SoundBE:	include "Sound/SFX/SndBE - Roll.asm"
 	even
-Sound20:		include "Sound/SFX/Snd - Projectile.asm"
+SoundBF:	include "Sound/SFX/SndBF - Get Continue.asm"
 	even
-Sound21:		include "Sound/SFX/Snd - Collapse.asm"
+SoundC0:	include "Sound/SFX/SndC0 - Basaran Flap.asm"
 	even
-Sound22:		include "Sound/SFX/Snd - Bridge Collapse.asm"
+SoundC1:	include "Sound/SFX/SndC1 - Break Item.asm"
 	even
-Sound23:		include "Sound/SFX/Snd - Bumper.asm"
+SoundC2:	include "Sound/SFX/SndC2 - Drown Warning.asm"
 	even
-Sound24:		include "Sound/SFX/Snd - Fireball.asm"
+SoundC3:	include "Sound/SFX/SndC3 - Giant Ring.asm"
 	even
-Sound25:		include "Sound/SFX/Snd - Basaran Flap.asm"
+SoundC4:	include "Sound/SFX/SndC4 - Bomb.asm"
 	even
-Sound26:		include "Sound/SFX/Snd - Burning.asm"
+SoundC5:	include "Sound/SFX/SndC5 - Cash Register.asm"
 	even
-Sound27:		include "Sound/SFX/Snd - Boss Magma.asm"
+SoundC6:	include "Sound/SFX/SndC6 - Ring Loss.asm"
 	even
-Sound28:		include "Sound/SFX/Snd - Chain Rising.asm"
+SoundC7:	include "Sound/SFX/SndC7 - Chain Rising.asm"
 	even
-Sound29:		include "Sound/SFX/Snd - Chain Stomp.asm"
+SoundC8:	include "Sound/SFX/SndC8 - Burning.asm"
 	even
-Sound2A:		include "Sound/SFX/Snd - Push Block.asm"
+SoundC9:	include "Sound/SFX/SndC9 - Hidden Bonus.asm"
 	even
-Sound2B:		include "Sound/SFX/Snd - Boss Zoom.asm"
+SoundCA:	include "Sound/SFX/SndCA - Enter SS.asm"
 	even
-Sound2C:		include "Sound/SFX/Snd - Grab.asm"
+SoundCB:	include "Sound/SFX/SndCB - Wall Smash.asm"
 	even
-Sound2D:		include "Sound/SFX/Snd - Flying.asm"
+SoundCC:	include "Sound/SFX/SndCC - Spring.asm"
 	even
-Sound2E:		include "Sound/SFX/Snd - Flying (Tired).asm"
+SoundCD:	include "Sound/SFX/SndCD - Switch.asm"
 	even
-Sound2F:		include "Sound/SFX/Snd - Glide Land.asm"
+SoundCE:	include "Sound/SFX/SndCE - Ring Left Speaker.asm"
 	even
-Sound30:		include "Sound/SFX/Snd - Ground Slide.asm"
+SoundCF:	include "Sound/SFX/SndCF - Signpost.asm"
 	even
-Sound31:		include "Sound/SFX/Snd - Laser.asm"
+SoundD0:	include "Sound/SFX/SndD0 - Spin Dash Rev.asm"
 	even
-Sound32:		include "Sound/SFX/Snd - Continue.asm"
-	even
-Sound33:		include "Sound/SFX/Snd - Enter SS.asm"
-	even
-Sound34:		include "Sound/SFX/Snd - SS Glass.asm"
-	even
-Sound35:		include "Sound/SFX/Snd - SS Item.asm"
-	even
-Sound36:		include "Sound/SFX/Snd - SS Goal.asm"
-	even
-Sound37:		include "Sound/SFX/Snd - Perfect.asm"
-	even
-Sound38:		include "Sound/SFX/Snd - Boss Hit Floor.asm"
-	even
-Sound39:		include "Sound/SFX/Snd - Rumbling.asm"
-	even
-Sound3A:		include "Sound/SFX/Snd - Door.asm"
-	even
-Sound3B:		include "Sound/SFX/Snd - Missile Throw.asm"
-	even
-Sound3C:		include "Sound/SFX/Snd - Boss Projectile.asm"
-	even
-Sound3D:		include "Sound/SFX/Snd - Electric.asm"
-	even
-Sound3E:		include "Sound/SFX/Snd - Harpoon.asm"
-	even
-Sound3F:		include "Sound/SFX/Snd - Flamethrower.asm"
-	even
-Sound40:		include "Sound/SFX/Snd - Saw.asm"
-	even
-Sound41:		include "Sound/SFX/Snd - Super Emerald.asm"
-	even
-Sound42:		include "Sound/SFX/Snd - Super Transform.asm"
-	even
-Sound43:		include "Sound/SFX/Snd - Mecha Transform.asm"
-	even
-Sound44:		include "Sound/SFX/Snd - Signpost Rotation.asm"
-	even
-Sound45:		include "Sound/SFX/Snd - Hidden Bonus.asm"
-	even
-Sound46:		include "Sound/SFX/Snd - Big Ring.asm"
-	even
-Sound47:		include "Sound/SFX/Snd - Thump.asm"
-	even
-Sound48:		include "Sound/SFX/Snd - Crash.asm"
-	even
-Sound49:		include "Sound/SFX/Snd - Rumble 2.asm"
-	even
-Sound4A:		include "Sound/SFX/Snd - Chain Tick.asm"
+SoundD1:	include "Sound/SFX/SndD1 - Spin Dash Release.asm"
 	even
 
 ; Continuous
-SoundC01:		include "Sound/SFX/Continuous/Snd - Robotnik Siren.asm"
-	even
-SoundC02:		include "Sound/SFX/Continuous/Snd - Waterfall.asm"
-	even
-SoundC03:		include "Sound/SFX/Continuous/Snd - Lava Fall.asm"
-	even
-SoundC04:		include "Sound/SFX/Continuous/Snd - Rising.asm"
-	even
-SoundC05:		include "Sound/SFX/Continuous/Snd - Wind Quiet.asm"
-	even
-SoundC06:		include "Sound/SFX/Continuous/Snd - Water Skid.asm"
-	even
-SoundC07:		include "Sound/SFX/Continuous/Snd - Rumble.asm"
+SoundC01:		include "Sound/SFX/Continuous/SndD0 - Waterfall.asm"
 	even

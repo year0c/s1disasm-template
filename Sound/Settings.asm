@@ -7,7 +7,7 @@ SMPS_RingSFXBehaviour		= 1
 SMPS_GloopSFXBehaviour		= 0
 ;	| If 1, SndID_Gloop only plays on every other call.
 ;
-SMPS_PushSFXBehaviour		= 0
+SMPS_PushSFXBehaviour		= 1
 ;	| If 1, sfx_PushBlock plays similarly to a continuous SFX.
 ;
 SMPS_EnableSpecSFX		= 0
@@ -19,7 +19,7 @@ SMPS_EnableSpinDashSFX		= 1
 SMPS_EnableContSFX		= 1
 ;	| If 1, include S3K's continuous SFX system
 ;
-SMPS_First_ContSFX		= sfx_RobotnikSiren
+SMPS_First_ContSFX		= sfx_Waterfall
 ;	| Set this to the sound ID of your first continuous SFX. This ID must be a higher number than any of your normal SFXes
 ;	| (Default value is S&K's)
 ;
@@ -48,16 +48,16 @@ SMPS_SoundTest			= 0
 ;	| If 1, some some extra logic for my 'sound test' homebrew is enabled.
 
 SMPS_S1DACSamples		= 0
-SMPS_S2DACSamples		= 0
-SMPS_S3DACSamples		= 1
-SMPS_SKDACSamples		= 1
+SMPS_S2DACSamples		= 1
+SMPS_S3DACSamples		= 0
+SMPS_SKDACSamples		= 0
 SMPS_S3DDACSamples		= 0
 SMPS_SCDACSamples		= 0
 
-SMPS_S1PSGEnvelopes		= 1
-SMPS_S2PSGEnvelopes		= 0
-SMPS_S3PSGEnvelopes		= 1
-SMPS_SKPSGEnvelopes		= 1
+SMPS_S1PSGEnvelopes		= 0
+SMPS_S2PSGEnvelopes		= 1
+SMPS_S3PSGEnvelopes		= 0
+SMPS_SKPSGEnvelopes		= 0
 SMPS_S3DPSGEnvelopes		= 0
 SMPS_KCPSGEnvelopes		= 0
 
@@ -108,12 +108,12 @@ MusID_ExtraLife			= bgm_ExtraLife
 ;
 
 ; ---SFX CONSTANTS---
-SndID_Ring			= sfx_RingRight
+SndID_Ring			= sfx_Ring
 ;	| ID of your ring SFX
 ;
 SndID_RingLeft			= sfx_RingLeft
 ;	| ID of your alternate ring SFX
 ;
-SndID_SpindashRev		= sfx_SpinDash
+SndID_SpindashRev		= sfx_SpinDashRev
 ;	| Set this to the ID of your Spin Dash SFX (if you have one). Use with EnableSpinDashSFX
 ;

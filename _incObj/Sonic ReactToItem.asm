@@ -416,7 +416,7 @@ HurtSonic:
 		move.w	#2*60,flashtime(a0)			; set temporary invulnerability time to 2 seconds
 
 	if FixBugs
-		move.w	#sfx_SpikeHit,d0			; use spike damage sound
+		move.w	sfx_HitSpikes,d0			; use spike damage sound
 		cmpi.b	#id_Spikes,obID(a2)			; was damage caused by spikes?
 		beq.s	.sound					; if yes, branch
 		cmpi.b	#id_Harpoon,obID(a2)			; was damage caused by LZ harpoon?
@@ -429,7 +429,7 @@ HurtSonic:
 		bne.s	.sound					; if not, branch
 		cmpi.b	#id_Harpoon,obID(a2)			; was damage caused by LZ harpoon?
 		bne.s	.sound					; if not, branch
-		move.w	#sfx_SpikeHit,d0			; use spike damage sound
+		move.w	sfx_HitSpikes,d0			; use spike damage sound
 	endif
 
 	.sound:
@@ -480,7 +480,7 @@ KillSonic:
 		clr.b	(f_timecount).w				; stop time counter
 
 		; Fix harpoon object's death sound
-		move.w	#sfx_SpikeHit,d0			; play spikes death sound
+		move.w	sfx_HitSpikes,d0			; play spikes death sound
 		cmpi.b	#id_Spikes,obID(a2)			; check if you were killed by spikes
 		beq.s	.sound					; if yes, branch
 		cmpi.b	#id_Harpoon,obID(a2)			; check if you were killed by a harpoon
@@ -490,7 +490,7 @@ KillSonic:
 		move.w	#sfx_Death,d0				; play normal death sound
 		cmpi.b	#id_Spikes,obID(a2)			; check if you were killed by spikes
 		bne.s	.sound					; if not, branch
-		move.w	#sfx_SpikeHit,d0			; play spikes death sound
+		move.w	sfx_HitSpikes,d0			; play spikes death sound
 	endif
 
 	.sound:

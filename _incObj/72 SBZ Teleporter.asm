@@ -108,7 +108,7 @@ Tele_PreBump:	; Routine 4
 		bne.s	.return					; if not, branch
 		bsr.w	Tele_NextDirection			; begin teleportation
 		addq.b	#2,obRoutine(a0)			; advance to Tele_Teleporting
-		move.w	#sfx_Dash,d0			; play teleport sound
+		move.w	#sfx_Teleport,d0			; play teleport sound
 		jsr	(QueueSound2).l				; (in later games, this is a generic dash sound)
 
 	.return:

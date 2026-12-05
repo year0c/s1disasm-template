@@ -82,7 +82,7 @@ Lamp_Blue:	; Routine 2
 		cmpi.w	#$28+$40,d0				; is Sonic in Y-range?
 		bhs.s	.donothing				; if not, branch
 
-		move.w	#sfx_StarPost,d0			; set lamppost sound
+		move.w	#sfx_Lamppost,d0			; set lamppost sound
 		jsr	(QueueSound2).l				; play its
 		addq.b	#2,obRoutine(a0)			; goto Lamp_Finish next
 

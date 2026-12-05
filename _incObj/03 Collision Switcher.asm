@@ -145,7 +145,7 @@ PSwapper_MainX:	; Routine 2
 	if DebugPathSwappers
 		tst.b	(f_debugcheat).w			; is debug mode enabled?
 		beq.s	.return					; if not, branch
-		move.b	#sfx_StarPost,d0			; play lamppost sound when touching path swapper
+		move.b	#sfx_Lamppost,d0			; play lamppost sound when touching path swapper
 		jmp	(QueueSound2).l				; play it
 	endif
 
@@ -195,7 +195,7 @@ PSwapper_MainX_Alt:
 	if DebugPathSwappers
 		tst.b	(f_debugcheat).w			; is debug mode enabled?
 		beq.s	.return					; if not, branch
-		move.b	#sfx_StarPost,d0			; play lamppost sound when touching path swapper
+		move.b	#sfx_Lamppost,d0			; play lamppost sound when touching path swapper
 		jmp	(QueueSound2).l				; play it
 	endif
 
@@ -254,7 +254,7 @@ PSwapper_MainY:	; Routine 4
 	if DebugPathSwappers
 		tst.b	(f_debugcheat).w			; is debug mode enabled?
 		beq.s	.return					; if not, branch
-		move.b	#sfx_StarPost,d0			; play lamppost sound when touching path swapper
+		move.b	#sfx_Lamppost,d0			; play lamppost sound when touching path swapper
 		jmp	(QueueSound2).l				; play it
 	endif
 
@@ -304,7 +304,7 @@ PSwapper_MainY_Alt:
 	if DebugPathSwappers
 		tst.b	(f_debugcheat).w			; is debug mode enabled?
 		beq.s	.return					; if not, branch
-		move.b	#sfx_StarPost,d0			; play lamppost sound when touching path swapper
+		move.b	#sfx_Lamppost,d0			; play lamppost sound when touching path swapper
 		jmp	(QueueSound2).l				; play it
 	endif
 

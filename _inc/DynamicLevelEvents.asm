@@ -180,7 +180,7 @@ DLE_GHZ3_Boss:
 		move.w	#boss_ghz_y-$80,obY(a1)
 
 	.fail:
-		move.w	#bgm_S1Boss,d0
+		move.w	#bgm_Boss,d0
 		bsr.w	QueueSound1				; play boss music
 		move.b	#1,(f_lockscreen).w			; lock screen
 		addq.b	#2,(v_dle_routine).w			; goto DLE_GHZ3_End next
@@ -250,7 +250,7 @@ DLE_LZ3:
 		_move.b	#id_BossLabyrinth,obID(a1)		; load LZ boss object
 
 	.fail:
-		move.w	#bgm_S1Boss,d0
+		move.w	#bgm_Boss,d0
 		bsr.w	QueueSound1				; play boss music
 		move.b	#1,(f_lockscreen).w			; lock screen
 		addq.b	#2,(v_dle_routine).w			; don't load boss again
@@ -458,7 +458,7 @@ DLE_MZ3_Boss:
 		move.w	#boss_mz_y+$1C,obY(a1)
 
 	.fail:
-		move.w	#bgm_S1Boss,d0
+		move.w	#bgm_Boss,d0
 		bsr.w	QueueSound1				; play boss music
 		move.b	#1,(f_lockscreen).w			; lock screen
 		addq.b	#2,(v_dle_routine).w			; goto DLE_MZ3_End next
@@ -530,7 +530,7 @@ DLE_SLZ3_Boss:
 		move.b	#id_BossStarLight,obID(a1)		; load SLZ boss object
 
 	.fail:
-		move.w	#bgm_S1Boss,d0
+		move.w	#bgm_Boss,d0
 		bsr.w	QueueSound1				; play boss music
 		move.b	#1,(f_lockscreen).w			; lock screen
 		addq.b	#2,(v_dle_routine).w			; goto DLE_SLZ3_End next
@@ -624,7 +624,7 @@ DLE_SYZ3_Boss:
 		addq.b	#2,(v_dle_routine).w			; goto DLE_SYZ3_End next
 
 	.fail:
-		move.w	#bgm_S1Boss,d0
+		move.w	#bgm_Boss,d0
 		bsr.w	QueueSound1				; play boss music
 		move.b	#1,(f_lockscreen).w			; lock screen
 		moveq	#plcid_Boss,d0

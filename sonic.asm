@@ -2099,7 +2099,7 @@ LevSel_Ending:
 
 LevSel_Credits:
 		move.b	#id_Credits,(v_gamemode).w		; set screen mode to $1C (Credits)
-		move.b	#bgm_S3Credits,d0				; set credits music
+		move.b	#bgm_Credits,d0				; set credits music
 		bsr.w	QueueSound2				; play it
 		move.w	#0,(v_creditsnum).w			; start at the first credits page
 		rts
@@ -3149,7 +3149,7 @@ GM_Special:		; white fade-out from previous game mode
 		bsr.w	PalCycle_SS				; initialize palette cycle and background for fade-in
 		clr.w	(v_ssangle).w				; set stage angle to "upright"
 		move.w	#ss_rotatespeed,(v_ssrotate).w		; set initial stage rotation speed ($40, see object 09)
-		move.w	#bgm_SpecialStage,d0				; play special stage BG music
+		move.w	#bgm_SS,d0				; play special stage BG music
 		bsr.w	QueueSound1				; play it
 
 		move.w	#0,(v_btnpushtime1).w			; clear button push counters for demos
@@ -3566,7 +3566,7 @@ End_MainLoop:
 
 End_GoToCredits:
 		move.b	#id_Credits,(v_gamemode).w		; change game mode to credits
-		move.b	#bgm_S3Credits,d0				; play credits music
+		move.b	#bgm_Credits,d0				; play credits music
 		bsr.w	QueueSound2				; play it
 		move.w	#0,(v_creditsnum).w			; set credits page number to 0 ("Sonic Team Staff")
 		rts						; return to MainGameLoop

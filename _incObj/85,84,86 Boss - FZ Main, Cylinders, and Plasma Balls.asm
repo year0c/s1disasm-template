@@ -257,7 +257,7 @@ BossFinal_Eggman_Crush:
 	endif
 		subq.b	#1,obBossHits(a0) 			; decrement hits remaining
 		move.b	#100,BossFinal_HitFlash(a0)		; set a flash timer for 100 frames
-		move.w	#sfx_BossHit,d0
+		move.w	#sfx_HitBoss,d0
 		jsr	(QueueSound2).l				; play boss damage sound
 
 ; loc_19F88:
@@ -515,7 +515,7 @@ BossFinal_Eggman_Escape:
 		tst.b	obColType(a0)				; is Eggman's collision enabled?
 		bne.s	.watchEggman				; yes, branch
 		move.w	#30,BossFinal_EscapeTimer(a0) 		; set a timer for 30 frames
-		move.w	#sfx_BossHit,d0
+		move.w	#sfx_HitBoss,d0
 		jsr	(QueueSound2).l				; play boss damage sound
 
 ; loc_1A1FC:

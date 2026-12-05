@@ -222,7 +222,7 @@ Spikes_WaitAndMove:
 		bne.s	.return					; if time remains, branch
 		tst.b	obRender(a0)				; are spikes off-screen?
 		bpl.s	.return					; if yes, don't play sound
-		move.w	#sfx_SpikeMove,d0			; set "spikes moving" sound
+		move.w	#sfx_SpikesMove,d0			; set "spikes moving" sound
 		jsr	(QueueSound2).l				; play it
 		bra.s	.return					; return (could've been an rts)
 ; ---------------------------------------------------------------------------

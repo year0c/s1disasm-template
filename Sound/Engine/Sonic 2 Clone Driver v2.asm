@@ -1409,7 +1409,7 @@ Sound_PlaySFX:
 	beq.s	PlaySFX_Ring
     endif
     if SMPS_PushSFXBehaviour
-	cmpi.w	#sfx_PushBlock,d7			; Is "pushing" sound played?
+	cmpi.w	#sfx_Push,d7			; Is "pushing" sound played?
 	beq.s	PlaySFX_Push
     endif
     if SMPS_GloopSFXBehaviour
