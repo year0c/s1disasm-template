@@ -291,6 +291,7 @@ PLC_Boss:	plcheader
 		plcm	Nem_Bomb,	ArtTile_Eggman_Spikeball	; bomb enemy (gets overwritten)
 		plcm	Nem_SlzSpike,	ArtTile_Eggman_Spikeball	; spikeball (SLZ boss)
 		plcm	Nem_Exhaust,	ArtTile_Eggman_Exhaust		; exhaust flame
+		plcm	Nem_ExplodeFiery, ArtTile_Explosion_Fiery		; fiery explosions overwriting grayish ones
 PLC_Boss_end:
 
 ; ---------------------------------------------------------------------------

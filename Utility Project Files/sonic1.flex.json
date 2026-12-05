@@ -345,6 +345,79 @@
                     }
                 },
                 {
+                    "format": "Sonic 1.js",
+                    "name": "Explosions",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        },
+                        {
+                            "path": "../palette/Green Hill Zone.bin",
+                            "length": 2
+                        }
+                    ],
+                    "art": {
+                        "path": "../artnem/Explosion.nem",
+                        "compression": "Nemesis",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/Explosions.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
+                    "format": "Sonic 1.js",
+                    "name": "Explosions (Flex2)",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        },
+                        {
+                            "path": "../palette/Green Hill Zone.bin",
+                            "length": 2
+                        }
+                    ],
+                    "art": {
+                        "path": "../artnem/Explosion.nem",
+                        "compression": "Nemesis",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": [
+                            {
+                                "path": "../artnem/Explosion (Fiery).nem",
+                                "compression": "Nemesis",
+                                "address": "62",
+                                "paletteLine": 0
+                            }
+                        ]
+                    },
+                    "mappings": {
+                        "path": "../_maps/Explosions (Flex2).asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
                     "name": "Shield/Invincibility",
                     "children": [
                         {
@@ -407,7 +480,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {

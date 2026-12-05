@@ -3967,7 +3967,6 @@ Map_GBall:	include	"_maps/GHZ Ball.asm"
 		include	"_anim/Ball Hog.asm"
 Map_Hog:	include	"_maps/Ball Hog.asm"
 Map_UnkExplode:	include	"_maps/Unused Explosion.asm"
-		include	"_maps/Explosions.asm"
 		include	"_incObj/28, 29 Animals and Points.asm"
 		include	"_incObj/1F Badnik - Crabmeat.asm"
 		include	"_incObj/22, 23 Badnik - Buzz Bomber and Missile.asm"
@@ -4553,6 +4552,8 @@ Nem_Monitors:	binclude	"artnem/Monitors.nem"
 		even
 Nem_Explode:	binclude	"artnem/Explosion.nem"
 		even
+Nem_ExplodeFiery: binclude	"artnem/Explosion (Fiery).nem"
+		 even
 Art_Points:	binclude	"artunc/Points.unc" ; points from destroyed enemy or object
 		even
 Nem_GameOver:	binclude	"artnem/Game Over.nem" ; game over / time over
