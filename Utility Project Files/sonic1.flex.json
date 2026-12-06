@@ -141,6 +141,10 @@
                         {
                             "path": "../palette/Sonic.bin",
                             "length": 1
+                        },
+                        {
+                            "path": "../palette/Green Hill Zone.bin",
+                            "length": 3
                         }
                     ],
                     "art": {
