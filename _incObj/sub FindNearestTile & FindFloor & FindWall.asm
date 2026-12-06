@@ -75,8 +75,9 @@ FindFloor:
 ; ===========================================================================
 
 .issolid:
-		movea.w	(v_collindex).w,a2	; MJ: load collision index address (word)
-		move.b	(a2,d0.w),d0				; get collision heightmap id
+        movea.w (v_collindex).w,a2
+        movea.l (a2),a2
+        move.b  (a2,d0.w),d0
 		andi.w	#$FF,d0					; heightmap id is 1 byte
 		beq.s	.isblank				; branch if 0
 		lea	(AngleMap).l,a2
@@ -163,8 +164,9 @@ FindFloor2:
 ; ===========================================================================
 
 .issolid:
-		movea.w	(v_collindex).w,a2	; MJ: load collision index address
-		move.b	(a2,d0.w),d0
+        movea.w (v_collindex).w,a2
+        movea.l (a2),a2
+        move.b  (a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	.isblank2
 		lea	(AngleMap).l,a2
@@ -259,8 +261,9 @@ FindWall:
 ; ===========================================================================
 
 .issolid:
-		movea.w	(v_collindex).w,a2	; MJ: word
-		move.b	(a2,d0.w),d0				; get collision heightmap id
+        movea.w (v_collindex).w,a2
+        movea.l (a2),a2
+        move.b  (a2,d0.w),d0
 		andi.w	#$FF,d0					; heightmap id is 1 byte
 		beq.s	.isblank				; branch if 0
 		lea	(AngleMap).l,a2
@@ -347,8 +350,9 @@ FindWall2:
 ; ===========================================================================
 
 .issolid:
-		movea.w	(v_collindex).w,a2
-		move.b	(a2,d0.w),d0
+        movea.w (v_collindex).w,a2
+        movea.l (a2),a2
+        move.b  (a2,d0.w),d0
 		andi.w	#$FF,d0
 		beq.s	.isblank
 		lea	(AngleMap).l,a2

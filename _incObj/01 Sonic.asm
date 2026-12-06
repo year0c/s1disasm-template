@@ -1583,10 +1583,10 @@ Sonic_JumpAngle:
 ; ---------------------------------------------------------------------------
 
 Sonic_Floor:
-		move.w	#v_collision1,(v_collindex).w	; MJ: load first collision data location
+		move.w	#v_rom_col1,(v_collindex).w	; MJ: load first collision data location
 		cmpi.b	#$C,(v_top_solid_bit).w		; MJ: is the second collision set unused?
 		beq.s	.first				; MJ: if so, branch
-		move.w	#v_collision2,(v_collindex).w	; MJ: load second collision data location
+		move.w	#v_rom_col2,(v_collindex).w	; MJ: load second collision data location
 .first:
 		move.b	(v_lrb_solid_bit).w,d5		; MJ: load left/right/bottom solidity bit
 

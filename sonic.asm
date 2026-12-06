@@ -2958,19 +2958,18 @@ Level_FDLoop_NoDim:
 ; ---------------------------------------------------------------------------
 
 ColIndexLoad:
-		moveq	#0,d0					; clear d0
-		move.b	(v_zone).w,d0				; get current zone ID
-		lsl.w	#3,d0					; MJ: multiply by 8 not 4
-		move.w	#v_collision1,(v_collindex).w		; set base location for collision index
-		move.w	d0,-(sp)				; backup Zone ID
-		movea.l	ColPointers(pc,d0.w),a0			; MJ: get first collision set
-		lea	(v_collision1).w,a1			; set target buffer for collision data 1
-		bsr.w	KosDec					; decompress collision data 1
+        moveq   #0,d0
+        move.b  (v_zone).w,d0
+        lsl.w   #3,d0                  ; 8 bytes per zone
 
-		move.w	(sp)+,d0				; restore zone ID
-		movea.l	ColPointers+4(pc,d0.w),a0		; MJ: get second collision set
-		lea	(v_collision2).w,a1			; set target buffer for collision data 2
-		bra.w	KosDec					; decompress collision data 2
+        move.w  #v_rom_col1,(v_collindex).w ; default selection: path A
+
+        movea.l ColPointers(pc,d0.w),a0
+        move.l  a0,(v_rom_col1).w      ; store path A ROM address
+
+        movea.l ColPointers+4(pc,d0.w),a0
+        move.l  a0,(v_rom_col2).w      ; store path B ROM address
+        rts
 ; End of function ColIndexLoad
 
 ; ---------------------------------------------------------------------------
@@ -3532,12 +3531,10 @@ End_LoadData:
 		bset	#2,(v_fg_scroll_flags).w		; draw an extra column at the left side of the screen during level start
 		bsr.w	LevelDataLoad				; load block mappings and palettes
 		bsr.w	LoadTilesFromStart			; fully draw the foreground and background once before fade-in
-		lea	(Col_Ending_1).l,a0			; MJ: Set first collision for ending
-		lea	(v_collision1).w,a1
-		bsr.w	KosDec
-		lea	(Col_Ending_2).l,a0			; MJ: Set second collision for ending
-		lea	(v_collision2).w,a1
-		bsr.w	KosDec
+        lea     (Col_Ending_1).l,a0
+        move.l  a0,(v_rom_col1).w
+        lea     (Col_Ending_2).l,a0
+        move.l  a0,(v_rom_col2).w
 		enable_ints					; enable interrupts
 		moveq	#palid_Sonic,d0				; load Sonic's palette...
 		bsr.w	PalLoad_Fade				; ...to fade-in buffer
@@ -4798,40 +4795,40 @@ CollArray2:	binclude	"collide/Collision Array (Rotated).bin"
 ; ---------------------------------------------------------------------------
 ; MJ: Collision data for path swappers
 ; ---------------------------------------------------------------------------
-Col_GHZ_1:	binclude	"collide/GHZ1.kos"	; GHZ index 1
+Col_GHZ_1:	binclude	"collide/GHZ1.unc"	; GHZ index 1
 		even
-Col_GHZ_2:	binclude	"collide/GHZ2.kos"	; GHZ index 2
-		even
-
-Col_LZ_1:	binclude	"collide/LZ1.kos"	; LZ index 1
-		even
-Col_LZ_2:	binclude	"collide/LZ2.kos"	; LZ index 2
+Col_GHZ_2:	binclude	"collide/GHZ2.unc"	; GHZ index 2
 		even
 
-Col_MZ_1:	binclude	"collide/MZ1.kos"	; MZ index 1
+Col_LZ_1:	binclude	"collide/LZ1.unc"	; LZ index 1
 		even
-Col_MZ_2:	binclude	"collide/MZ2.kos"	; MZ index 2
-		even
-
-Col_SLZ_1:	binclude	"collide/SLZ1.kos"	; SLZ index 1
-		even
-Col_SLZ_2:	binclude	"collide/SLZ2.kos"	; SLZ index 2
+Col_LZ_2:	binclude	"collide/LZ2.unc"	; LZ index 2
 		even
 
-Col_SYZ_1:	binclude	"collide/SYZ1.kos"	; SYZ index 1
+Col_MZ_1:	binclude	"collide/MZ1.unc"	; MZ index 1
 		even
-Col_SYZ_2:	binclude	"collide/SYZ2.kos"	; SYZ index 2
-		even
-
-Col_SBZ_1:	binclude	"collide/SBZ1.kos"	; SBZ index 1
-		even
-Col_SBZ_2:	binclude	"collide/SBZ2.kos"	; SBZ index 2
+Col_MZ_2:	binclude	"collide/MZ2.unc"	; MZ index 2
 		even
 
-Col_Ending_1:	binclude	"collide/Ending1.kos"	; Ending index 1
+Col_SLZ_1:	binclude	"collide/SLZ1.unc"	; SLZ index 1
+		even
+Col_SLZ_2:	binclude	"collide/SLZ2.unc"	; SLZ index 2
 		even
 
-Col_Ending_2:	binclude	"collide/Ending2.kos"	; Ending index 1
+Col_SYZ_1:	binclude	"collide/SYZ1.unc"	; SYZ index 1
+		even
+Col_SYZ_2:	binclude	"collide/SYZ2.unc"	; SYZ index 2
+		even
+
+Col_SBZ_1:	binclude	"collide/SBZ1.unc"	; SBZ index 1
+		even
+Col_SBZ_2:	binclude	"collide/SBZ2.unc"	; SBZ index 2
+		even
+
+Col_Ending_1:	binclude	"collide/Ending1.unc"	; Ending index 1
+		even
+
+Col_Ending_2:	binclude	"collide/Ending2.unc"	; Ending index 1
 		even
 
 ; ---------------------------------------------------------------------------
