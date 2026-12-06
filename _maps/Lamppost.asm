@@ -1,4 +1,4 @@
-Map_d0e2: mappingsTable
+Map_99f5: mappingsTable
 	mappingsTableEntry.w	Map_Lamp_internal_blue
 	mappingsTableEntry.w	Map_Lamp_internal_poleonly
 	mappingsTableEntry.w	Map_Lamp_internal_redballonly
