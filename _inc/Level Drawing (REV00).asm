@@ -572,7 +572,7 @@ DrawBlock_Unused_NextPal:
 
 ; DrawBlocks:
 GetBlockData:
-		lea	(v_16x16).w,a1				; load block RAM
+		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
 		add.w	4(a3),d4				; add Screen Y position
 		add.w	(a3),d5					; add Screen X position
 
