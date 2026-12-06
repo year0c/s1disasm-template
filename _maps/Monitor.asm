@@ -1,4 +1,4 @@
-Map_e70a: mappingsTable
+Map_02ac: mappingsTable
 	mappingsTableEntry.w	Map_Monitor_internal_static0
 	mappingsTableEntry.w	Map_Monitor_internal_static1
 	mappingsTableEntry.w	Map_Monitor_internal_static2

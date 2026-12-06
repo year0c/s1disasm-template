@@ -1,10 +1,6 @@
-; ---------------------------------------------------------------------------
-; Animation script - shield
-; ---------------------------------------------------------------------------
-
-Ani_Shield:	dc.w .shield-Ani_Shield
-
-.shield:	dc.b 1
-		dc.b 1, 0, 2, 0, 3, 0
-		dc.b afEnd
-		even
+; animation script
+; byte_1DBD6
+Ani_obj38:	offsetTable
+		offsetTableEntry.w +	; 0
++		dc.b   0,  5,  0,  5,  1,  5,  2,  5,  3,  5,  4,$FF
+	even
