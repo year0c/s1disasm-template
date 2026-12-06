@@ -3,6 +3,7 @@ Map_20e3: mappingsTable
 	mappingsTableEntry.w	Map_Pri_internal_switch1
 	mappingsTableEntry.w	Map_Pri_internal_broken
 	mappingsTableEntry.w	Map_Pri_internal_switch2
+    mappingsTableEntry.w    Map_Pri_internal_empty
 
 Map_Pri_internal_capsule:	spriteHeader
  spritePiece -$10, -$20, 4, 1, 0, 0, 0, 1, 0
@@ -30,5 +31,8 @@ Map_Pri_internal_broken_End
 Map_Pri_internal_switch2:	spriteHeader
  spritePiece -$C, -8, 3, 2, $4F, 0, 0, 1, 0
 Map_Pri_internal_switch2_End
+
+Map_Pri_internal_empty: spriteHeader
+Map_Pri_internal_empty_End
 
 	even
