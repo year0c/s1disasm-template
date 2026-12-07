@@ -1,7 +1,6 @@
 ; ===========================================================================
 ; >>> Decompression algorithms
 	include	"_inc/Decompression/Enigma Decompression.asm"
-	include	"_inc/Decompression/Kosinski Decompression.asm"
     include	"_inc/Decompression/KosinskiPlus Decompression.asm"
 
 ; ===========================================================================
