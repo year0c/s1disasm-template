@@ -45,7 +45,7 @@ Drown_Main:	; Routine 0
 		; This is a leftover setting the drowning countdown object to mappings that point towards
 		; an unused face of Sonic holding his breath. Since the air-tracking object is invisible
 		; (the drowning countdown numbers are loaded separately), it goes completely unused.
-		; The relevant graphics at "Nem_LzSonic" were also removed entirely in REV01.
+		; The relevant graphics at "KosM_LzSonic" were also removed entirely in REV01.
 		move.l	#Map_UnusedFace,obMap(a0)		; set drown numbers mappings
 		move.w	#ArtTile_LZ_UnusedFace,obGfx(a0)	; set drown numbers art tile
 	endif

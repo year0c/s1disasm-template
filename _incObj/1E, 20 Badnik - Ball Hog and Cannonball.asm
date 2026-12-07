@@ -158,7 +158,7 @@ CBal_ChkExplode:
 		; normal explosions, making this object (and its associated graphics) go unused.
 		; The small explosion is technically also used by the Buzz Bomber's missiles,
 		; but also goes completely unused because the relevant flag is never set
-		; and no graphics are ever loaded into VRAM (would be "Nem_UnkExplode").
+		; and no graphics are ever loaded into VRAM (would be "KosM_UnkExplode").
 		_move.b	#id_UnusedExplosion,obID(a0)		; change cannonball into to small explosion ($24)
 	endif
 		_move.b	#id_Explosion,obID(a0)			; change cannonball into a normal explosion ($3F)

@@ -46,7 +46,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Signpost.nem",
+                        "path": "../artkosm/Signpost.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -114,7 +114,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Ring Sparkles.nem",
+                        "path": "../artkosm/Ring Sparkles.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -148,7 +148,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Monitors.nem",
+                        "path": "../artkosm/Monitors.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -178,7 +178,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Spikes.nem",
+                        "path": "../artkosm/Spikes.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -212,7 +212,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Prison Capsule.nem",
+                        "path": "../artkosm/Prison Capsule.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -310,7 +310,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Monitors.nem",
+                        "path": "../artkosm/Monitors.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -344,7 +344,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Lamppost.nem",
+                        "path": "../artkosm/Lamppost.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -374,7 +374,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Hidden Bonuses.nem",
+                        "path": "../artkosm/Hidden Bonuses.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -408,7 +408,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Explosion.nem",
+                        "path": "../artkosm/Explosion.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "paletteLine": 0,
@@ -441,13 +441,13 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Explosion.nem",
+                        "path": "../artkosm/Explosion.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
-                                "path": "../artnem/Explosion (Fiery).nem",
+                                "path": "../artkosm/Explosion (Fiery).kosm",
                                 "compression": "Nemesis",
                                 "address": "62",
                                 "paletteLine": 0
@@ -550,7 +550,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Spring Horizontal.nem",
+                                "path": "../artkosm/Spring Horizontal.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -584,7 +584,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Spring Vertical.nem",
+                                "path": "../artkosm/Spring Vertical.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -622,7 +622,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Chicken.nem",
+                                "path": "../artkosm/Animal Chicken.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -651,7 +651,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Flicky.nem",
+                                "path": "../artkosm/Animal Flicky.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -681,7 +681,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Penguin.nem",
+                                "path": "../artkosm/Animal Penguin.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -710,7 +710,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Pig.nem",
+                                "path": "../artkosm/Animal Pig.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -739,7 +739,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Rabbit.nem",
+                                "path": "../artkosm/Animal Rabbit.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -768,7 +768,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Squirrel.nem",
+                                "path": "../artkosm/Animal Squirrel.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -797,7 +797,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Animal Seal.nem",
+                                "path": "../artkosm/Animal Seal.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -839,7 +839,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/GHZ Giant Ball.nem",
+                        "path": "../artkosm/GHZ Giant Ball.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -869,7 +869,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/GHZ Bridge.nem",
+                        "path": "../artkosm/GHZ Bridge.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -903,7 +903,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/GHZ Swinging Platform.nem",
+                        "path": "../artkosm/GHZ Swinging Platform.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -932,7 +932,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/GHZ Spiked Log.nem",
+                        "path": "../artkosm/GHZ Spiked Log.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -962,7 +962,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - GHZ1.nem",
+                        "path": "../artkosm/8x8 - GHZ1.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -992,7 +992,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - GHZ1.nem",
+                        "path": "../artkosm/8x8 - GHZ1.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1022,7 +1022,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/GHZ Bridge.nem",
+                        "path": "../artkosm/GHZ Bridge.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1052,7 +1052,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/GHZ Purple Rock.nem",
+                        "path": "../artkosm/GHZ Purple Rock.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1082,7 +1082,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/GHZ Breakable Wall.nem",
+                        "path": "../artkosm/GHZ Breakable Wall.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1112,7 +1112,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/GHZ Edge Wall.nem",
+                        "path": "../artkosm/GHZ Edge Wall.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1145,7 +1145,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Buzz Bomber.nem",
+                        "path": "../artkosm/Enemy Buzz Bomber.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1175,7 +1175,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Chopper.nem",
+                        "path": "../artkosm/Enemy Chopper.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1204,7 +1204,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Crabmeat.nem",
+                        "path": "../artkosm/Enemy Crabmeat.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1234,7 +1234,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Motobug.nem",
+                        "path": "../artkosm/Enemy Motobug.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1268,7 +1268,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Enemy Newtron.nem",
+                        "path": "../artkosm/Enemy Newtron.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1306,7 +1306,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Fireballs.nem",
+                        "path": "../artkosm/Fireballs.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1336,7 +1336,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - MZ.nem",
+                        "path": "../artkosm/8x8 - MZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1369,7 +1369,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/MZ Green Glass Block.nem",
+                        "path": "../artkosm/MZ Green Glass Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1399,7 +1399,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/MZ Switch.nem",
+                        "path": "../artkosm/MZ Switch.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1429,7 +1429,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/MZ Green Pushable Block.nem",
+                        "path": "../artkosm/MZ Green Pushable Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1459,7 +1459,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/MZ Metal Blocks.nem",
+                        "path": "../artkosm/MZ Metal Blocks.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1489,7 +1489,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - MZ.nem",
+                        "path": "../artkosm/8x8 - MZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1519,7 +1519,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/MZ Lava.nem",
+                        "path": "../artkosm/MZ Lava.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1549,7 +1549,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/MZ Green Pushable Block.nem",
+                        "path": "../artkosm/MZ Green Pushable Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1579,7 +1579,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/MZ Green Pushable Block.nem",
+                        "path": "../artkosm/MZ Green Pushable Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1609,7 +1609,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/MZ Green Pushable Block.nem",
+                        "path": "../artkosm/MZ Green Pushable Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1639,7 +1639,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Basaran.nem",
+                        "path": "../artkosm/Enemy Basaran.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1673,7 +1673,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Buzz Bomber.nem",
+                        "path": "../artkosm/Enemy Buzz Bomber.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1703,7 +1703,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Caterkiller.nem",
+                        "path": "../artkosm/Enemy Caterkiller.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1733,7 +1733,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Yadrin.nem",
+                        "path": "../artkosm/Enemy Yadrin.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1771,7 +1771,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/8x8 - SYZ.nem",
+                        "path": "../artkosm/8x8 - SYZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1801,7 +1801,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - SYZ.nem",
+                        "path": "../artkosm/8x8 - SYZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1830,7 +1830,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Switch.nem",
+                        "path": "../artkosm/Switch.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1859,7 +1859,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SYZ Bumper.nem",
+                        "path": "../artkosm/SYZ Bumper.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1888,7 +1888,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - SYZ.nem",
+                        "path": "../artkosm/8x8 - SYZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1917,7 +1917,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SYZ Small Spikeball.nem",
+                        "path": "../artkosm/SYZ Small Spikeball.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1946,7 +1946,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SYZ Large Spikeball.nem",
+                        "path": "../artkosm/SYZ Large Spikeball.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -1980,7 +1980,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Buzz Bomber.nem",
+                        "path": "../artkosm/Enemy Buzz Bomber.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2013,7 +2013,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Crabmeat.nem",
+                        "path": "../artkosm/Enemy Crabmeat.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2046,7 +2046,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Roller.nem",
+                        "path": "../artkosm/Enemy Roller.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2075,7 +2075,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Yadrin.nem",
+                        "path": "../artkosm/Enemy Yadrin.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2112,7 +2112,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Breakable Pole.nem",
+                        "path": "../artkosm/LZ Breakable Pole.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2141,7 +2141,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Flapping Door.nem",
+                        "path": "../artkosm/LZ Flapping Door.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2170,7 +2170,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Harpoon.nem",
+                        "path": "../artkosm/LZ Harpoon.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2200,7 +2200,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Switch.nem",
+                        "path": "../artkosm/Switch.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2229,7 +2229,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ 32x16 Block.nem",
+                        "path": "../artkosm/LZ 32x16 Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2258,7 +2258,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Vertical Door.nem",
+                        "path": "../artkosm/LZ Vertical Door.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2287,7 +2287,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Spiked Ball & Chain.nem",
+                        "path": "../artkosm/LZ Spiked Ball & Chain.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2320,7 +2320,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/LZ Gargoyle & Fireball.nem",
+                        "path": "../artkosm/LZ Gargoyle & Fireball.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2354,7 +2354,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Wheel.nem",
+                        "path": "../artkosm/LZ Wheel.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2388,7 +2388,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Bubbles & Countdown.nem",
+                        "path": "../artkosm/LZ Bubbles & Countdown.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2418,7 +2418,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Horizontal Door.nem",
+                        "path": "../artkosm/LZ Horizontal Door.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2448,7 +2448,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/LZ Water & Splashes.nem",
+                        "path": "../artkosm/LZ Water & Splashes.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2478,7 +2478,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Burrobot.nem",
+                        "path": "../artkosm/Enemy Burrobot.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2508,7 +2508,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Enemy Jaws.nem",
+                        "path": "../artkosm/Enemy Jaws.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2542,7 +2542,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Enemy Orbinaut.nem",
+                        "path": "../artkosm/Enemy Orbinaut.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2580,7 +2580,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Fireballs.nem",
+                        "path": "../artkosm/Fireballs.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2609,7 +2609,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SLZ Swinging Platform.nem",
+                        "path": "../artkosm/SLZ Swinging Platform.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2638,7 +2638,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - SLZ.nem",
+                        "path": "../artkosm/8x8 - SLZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2667,7 +2667,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SLZ Cannon.nem",
+                        "path": "../artkosm/SLZ Cannon.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2697,7 +2697,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SLZ Breakable Wall.nem",
+                        "path": "../artkosm/SLZ Breakable Wall.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2727,7 +2727,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SLZ 32x32 Block.nem",
+                        "path": "../artkosm/SLZ 32x32 Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2757,7 +2757,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - SLZ.nem",
+                        "path": "../artkosm/8x8 - SLZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2787,7 +2787,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - SLZ.nem",
+                        "path": "../artkosm/8x8 - SLZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2817,7 +2817,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/8x8 - SLZ.nem",
+                        "path": "../artkosm/8x8 - SLZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2847,7 +2847,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SLZ Fan.nem",
+                        "path": "../artkosm/SLZ Fan.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2877,7 +2877,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SLZ Seesaw.nem",
+                        "path": "../artkosm/SLZ Seesaw.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2911,7 +2911,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Enemy Orbinaut.nem",
+                        "path": "../artkosm/Enemy Orbinaut.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2941,7 +2941,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Bomb.nem",
+                        "path": "../artkosm/Enemy Bomb.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -2983,7 +2983,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SYZ Large Spikeball.nem",
+                        "path": "../artkosm/SYZ Large Spikeball.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3013,7 +3013,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SBZ Small Vertical Door.nem",
+                        "path": "../artkosm/SBZ Small Vertical Door.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3042,7 +3042,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Switch.nem",
+                        "path": "../artkosm/Switch.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3071,7 +3071,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SBZ Sliding Floor Trap.nem",
+                        "path": "../artkosm/SBZ Sliding Floor Trap.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3100,7 +3100,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SBZ Collapsing Floor.nem",
+                        "path": "../artkosm/SBZ Collapsing Floor.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3129,7 +3129,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SBZ Junction Wheel.nem",
+                        "path": "../artkosm/SBZ Junction Wheel.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3162,7 +3162,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SBZ Spinning Platform.nem",
+                        "path": "../artkosm/SBZ Spinning Platform.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3191,7 +3191,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SBZ Vanishing Block.nem",
+                        "path": "../artkosm/SBZ Vanishing Block.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3225,7 +3225,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/SBZ Flaming Pipe.nem",
+                        "path": "../artkosm/SBZ Flaming Pipe.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3258,7 +3258,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SBZ Electrocuter.nem",
+                        "path": "../artkosm/SBZ Electrocuter.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3287,7 +3287,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/SBZ Crushing Girder.nem",
+                        "path": "../artkosm/SBZ Crushing Girder.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3317,7 +3317,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Enemy Ball Hog.nem",
+                        "path": "../artkosm/Enemy Ball Hog.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3347,7 +3347,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Caterkiller.nem",
+                        "path": "../artkosm/Enemy Caterkiller.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3381,7 +3381,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Enemy Orbinaut.nem",
+                        "path": "../artkosm/Enemy Orbinaut.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3410,7 +3410,7 @@
                     ],
                     "format": "Sonic 1.js",
                     "art": {
-                        "path": "../artnem/Enemy Bomb.nem",
+                        "path": "../artkosm/Enemy Bomb.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3448,7 +3448,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Ending - Sonic.nem",
+                        "path": "../artkosm/Ending - Sonic.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3478,7 +3478,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Ending - StH Logo.nem",
+                        "path": "../artkosm/Ending - StH Logo.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3508,7 +3508,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Ending - Emeralds.nem",
+                        "path": "../artkosm/Ending - Emeralds.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3538,7 +3538,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Ending - Try Again.nem",
+                        "path": "../artkosm/Ending - Try Again.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3576,7 +3576,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Title Screen Sonic.nem",
+                        "path": "../artkosm/Title Screen Sonic.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3606,7 +3606,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Title Screen Foreground.nem",
+                        "path": "../artkosm/Title Screen Foreground.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3636,7 +3636,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Title Screen TM.nem",
+                        "path": "../artkosm/Title Screen TM.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3674,7 +3674,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Continue Screen Sonic.nem",
+                        "path": "../artkosm/Continue Screen Sonic.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3704,7 +3704,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Continue Screen Stuff.nem",
+                        "path": "../artkosm/Continue Screen Stuff.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3746,7 +3746,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/HUD.nem",
+                        "path": "../artkosm/HUD.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3779,7 +3779,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/HUD - Life Counter Icon.nem",
+                                "path": "../artkosm/HUD - Life Counter Icon.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -3916,7 +3916,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Boss - Main.nem",
+                        "path": "../artkosm/Boss - Main.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3950,7 +3950,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Boss - Weapons.nem",
+                        "path": "../artkosm/Boss - Weapons.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -3984,7 +3984,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Boss - Eggman in SBZ2 & FZ.nem",
+                        "path": "../artkosm/Boss - Eggman in SBZ2 & FZ.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -4018,7 +4018,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Boss - Eggman after FZ Fight.nem",
+                        "path": "../artkosm/Boss - Eggman after FZ Fight.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -4052,7 +4052,7 @@
                         }
                     ],
                     "art": {
-                        "path": "../artnem/Boss - Eggman after FZ Fight.nem",
+                        "path": "../artkosm/Boss - Eggman after FZ Fight.kosm",
                         "compression": "Nemesis",
                         "offset": 0,
                         "extra": [],
@@ -4093,7 +4093,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Title Cards.nem",
+                                "path": "../artkosm/Title Cards.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4131,7 +4131,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Boss - Exhaust Flame.nem",
+                                "path": "../artkosm/Boss - Exhaust Flame.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4169,7 +4169,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Walls.nem",
+                                "path": "../artkosm/Special Walls.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4199,7 +4199,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Red-White.nem",
+                                "path": "../artkosm/Special Red-White.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4229,7 +4229,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special R.nem",
+                                "path": "../artkosm/Special R.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4259,7 +4259,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special UP-DOWN.nem",
+                                "path": "../artkosm/Special UP-DOWN.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4289,7 +4289,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Ghost.nem",
+                                "path": "../artkosm/Special Ghost.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4319,7 +4319,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Glass.nem",
+                                "path": "../artkosm/Special Glass.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4349,7 +4349,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special GOAL.nem",
+                                "path": "../artkosm/Special GOAL.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4379,7 +4379,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Emeralds.nem",
+                                "path": "../artkosm/Special Emeralds.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4409,7 +4409,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Result Emeralds.nem",
+                                "path": "../artkosm/Special Result Emeralds.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4439,7 +4439,7 @@
                                 }
                             ],
                             "art": {
-                                "path": "../artnem/Special Emerald Twinkle.nem",
+                                "path": "../artkosm/Special Emerald Twinkle.kosm",
                                 "compression": "Nemesis",
                                 "offset": 0,
                                 "extra": [],
@@ -4472,7 +4472,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special 1UP.nem",
+                                        "path": "../artkosm/Special 1UP.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4502,7 +4502,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special W.nem",
+                                        "path": "../artkosm/Special W.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4531,7 +4531,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special ZONE1.nem",
+                                        "path": "../artkosm/Special ZONE1.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4560,7 +4560,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special ZONE2.nem",
+                                        "path": "../artkosm/Special ZONE2.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4589,7 +4589,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special ZONE3.nem",
+                                        "path": "../artkosm/Special ZONE3.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4618,7 +4618,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special ZONE4.nem",
+                                        "path": "../artkosm/Special ZONE4.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4647,7 +4647,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special ZONE5.nem",
+                                        "path": "../artkosm/Special ZONE5.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
@@ -4676,7 +4676,7 @@
                                         }
                                     ],
                                     "art": {
-                                        "path": "../artnem/Special ZONE6.nem",
+                                        "path": "../artkosm/Special ZONE6.kosm",
                                         "compression": "Nemesis",
                                         "offset": 0,
                                         "extra": [],
