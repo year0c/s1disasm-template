@@ -47,7 +47,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/Signpost.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -115,7 +115,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Ring Sparkles.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -149,7 +149,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Monitors.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -179,7 +179,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Spikes.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -213,7 +213,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Prison Capsule.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -311,7 +311,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Monitors.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -345,7 +345,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Lamppost.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -375,7 +375,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Hidden Bonuses.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -409,7 +409,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Explosion.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -442,13 +442,13 @@
                     ],
                     "art": {
                         "path": "../artkospm/Explosion.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
                                 "path": "../artkospm/Explosion (Fiery).kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "address": "62",
                                 "paletteLine": 0
                             }
@@ -530,7 +530,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 },
                 {
@@ -551,7 +551,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Spring Horizontal.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -585,7 +585,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Spring Vertical.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -606,7 +606,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
@@ -623,7 +623,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Chicken.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -652,7 +652,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Flicky.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -682,7 +682,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Penguin.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -711,7 +711,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Pig.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -740,7 +740,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Rabbit.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -769,7 +769,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Squirrel.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -798,7 +798,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Animal Seal.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
