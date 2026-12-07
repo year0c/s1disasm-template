@@ -49,7 +49,7 @@ SonAni_Walk:	dc.b $FF, 9, $A, $B, $C, 7, 8,afEnd
 	even
 SonAni_Run:	    dc.b $FF,$1F,$20,$21,$22,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
-SonAni_Figure8:	dc.b $FF,$5F,$60,$61,$62,afEnd,afEnd,afEnd,afEnd,afEnd
+SonAni_Figure8:	dc.b $FF,$5E,$5F,$60,$61,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
 SonAni_Roll:	dc.b $FE,$2F,$33,$30,$33,$31,$33,$32,$33,afEnd
 	even
@@ -67,9 +67,9 @@ SonAni_Duck:	dc.b   5,$3E,$3F,  afBack, 1
 	even
 SonAni_Spindash:dc.b   0,$34,$35,$34,$36,$34,$37,$34,$38,$34,$39,afEnd
 	even
-SonAni_Balance2:dc.b  $F,$58,$59,$5A,$5B,afEnd
+SonAni_Balance2:	dc.b  $F,$58,$59,$5A,$5B,afEnd
 	even
-SonAni_Stop:	dc.b   5,$5C,$5D,$5C,$5E,afChange, 0 ; halt/skidding animation
+SonAni_Stop:	dc.b   7,$5C,$5D,afEnd
 	even
 SonAni_Float:	dc.b   7,$46,$47,$48,$49,$4A,$4B,$4C,$4D,afEnd
 	even
