@@ -1560,7 +1560,7 @@ Tit_LoadText:
 
 		lea	(Blk128_Title).l,a0			; load GHZ 128x128 mappings
 		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
-		bsr.w	KosDec					; decompress Kosinski-compressed chunks mappings to buffer
+		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunks mappings to buffer
 
 		bsr.w	LevelLayoutLoad				; load level layout for the background
 		moveq	#60-1,d0				; frames to manually wait on STP screen
@@ -4027,12 +4027,12 @@ Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers o
 ; Compressed graphics and mappings - Sega screen
 ; ---------------------------------------------------------------------------
 	if Revision=0
-KosM_SegaLogo:	binclude	"artkosm/Sega Logo (REV00).kosm" ; large Sega logo
+KosPM_SegaLogo:	binclude	"artkospm/Sega Logo (REV00).kospm" ; large Sega logo
 		even
 Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV00).eni" ; large Sega logo (mappings)
 		even
 	else
-KosM_SegaLogo:	binclude	"artkosm/Sega Logo (REV01).kosm" ; large Sega logo
+KosPM_SegaLogo:	binclude	"artkospm/Sega Logo (REV01).kospm" ; large Sega logo
 		even
 Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV01).eni" ; large Sega logo (mappings)
 		even
@@ -4043,17 +4043,17 @@ Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV01).eni" ; large Sega logo (mappi
 ; ---------------------------------------------------------------------------
 Eni_Title:	binclude	"tilemaps/Title Screen.eni" ; title screen foreground (mappings)
 		even
-KosM_TitleFg:	binclude	"artkosm/Title Screen Foreground.kosm"
+KosPM_TitleFg:	binclude	"artkospm/Title Screen Foreground.kospm"
 		even
-KosM_TitleSonic:	binclude	"artkosm/Title Screen Sonic.kosm"
+KosPM_TitleSonic:	binclude	"artkospm/Title Screen Sonic.kospm"
 		even
-KosM_TitlePSB:	binclude    "artkosm/Title Screen PSB.kosm"
+KosPM_TitlePSB:	binclude    "artkospm/Title Screen PSB.kospm"
 		even
-KosM_TitleTM:	binclude	"artkosm/Title Screen TM.kosm"
+KosPM_TitleTM:	binclude	"artkospm/Title Screen TM.kospm"
 		even
 Eni_JapNames:	binclude	"tilemaps/Hidden Japanese Credits.eni" ; Japanese credits (mappings)
 		even
-KosM_JapNames:	binclude	"artkosm/Hidden Japanese Credits.kosm"
+KosPM_JapNames:	binclude	"artkospm/Hidden Japanese Credits.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4070,9 +4070,9 @@ Art_Sonic:	binclude	"artunc/Sonic.unc"
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
 	if Revision=0
-KosM_Smoke:	binclude	"artkosm/Unused - Smoke.kosm"
+KosPM_Smoke:	binclude	"artkospm/Unused - Smoke.kospm"
 		even
-KosM_SyzSparkle:	binclude	"artkosm/Unused - SYZ Sparkles.kosm"
+KosPM_SyzSparkle:	binclude	"artkospm/Unused - SYZ Sparkles.kospm"
 		even
 	endif
 
@@ -4082,13 +4082,13 @@ Art_Stars:	binclude	"artunc/Invincibility Stars.unc"
 Art_StarsEnd:	even
 
 	if Revision=0
-KosM_LzSonic:	binclude	"artkosm/Unused - LZ Sonic.kosm" ; Sonic holding his breath
+KosPM_LzSonic:	binclude	"artkospm/Unused - LZ Sonic.kospm" ; Sonic holding his breath
 		even
-KosM_UnkFire:	binclude	"artkosm/Unused - Fireball.kosm" ; unused fireball
+KosPM_UnkFire:	binclude	"artkospm/Unused - Fireball.kospm" ; unused fireball
 		even
-KosM_Warp:	binclude	"artkosm/Unused - SStage Flash.kosm" ; entry to special stage flash
+KosPM_Warp:	binclude	"artkospm/Unused - SStage Flash.kospm" ; entry to special stage flash
 		even
-KosM_Goggle:	binclude	"artkosm/Unused - Goggles.kosm" ; unused goggles
+KosPM_Goggle:	binclude	"artkospm/Unused - Goggles.kospm" ; unused goggles
 		even
 	endif
 
@@ -4097,293 +4097,293 @@ KosM_Goggle:	binclude	"artkosm/Unused - Goggles.kosm" ; unused goggles
 ; ---------------------------------------------------------------------------
 Map_SSWalls:	include	"_maps/SS Walls.asm"
 
-KosM_SSWalls:	binclude	"artkosm/Special Walls.kosm" ; special stage walls
+KosPM_SSWalls:	binclude	"artkospm/Special Walls.kospm" ; special stage walls
 		even
 Eni_SSBg1:	binclude	"tilemaps/SS Background 1.eni" ; special stage background (mappings)
 		even
-KosM_SSBgFish:	binclude	"artkosm/Special Birds & Fish.kosm" ; special stage birds and fish background
+KosPM_SSBgFish:	binclude	"artkospm/Special Birds & Fish.kospm" ; special stage birds and fish background
 		even
 Eni_SSBg2:	binclude	"tilemaps/SS Background 2.eni" ; special stage background (mappings)
 		even
-KosM_SSBgCloud:	binclude	"artkosm/Special Clouds.kosm" ; special stage clouds background
+KosPM_SSBgCloud:	binclude	"artkospm/Special Clouds.kospm" ; special stage clouds background
 		even
-KosM_SSGOAL:	binclude	"artkosm/Special GOAL.kosm" ; special stage GOAL block
+KosPM_SSGOAL:	binclude	"artkospm/Special GOAL.kospm" ; special stage GOAL block
 		even
-KosM_SSRBlock:	binclude	"artkosm/Special R.kosm" ; special stage R block
+KosPM_SSRBlock:	binclude	"artkospm/Special R.kospm" ; special stage R block
 		even
-KosM_SS1UpBlock:	binclude	"artkosm/Special 1UP.kosm" ; special stage 1UP block
+KosPM_SS1UpBlock:	binclude	"artkospm/Special 1UP.kospm" ; special stage 1UP block
 		even
-KosM_SSEmStars:	binclude	"artkosm/Special Emerald Twinkle.kosm" ; special stage stars from a collected emerald
+KosPM_SSEmStars:	binclude	"artkospm/Special Emerald Twinkle.kospm" ; special stage stars from a collected emerald
 		even
-KosM_SSRedWhite:	binclude	"artkosm/Special Red-White.kosm" ; special stage red/white block
+KosPM_SSRedWhite:	binclude	"artkospm/Special Red-White.kospm" ; special stage red/white block
 		even
-KosM_SSZone1:	binclude	"artkosm/Special ZONE1.kosm" ; special stage ZONE1 block
+KosPM_SSZone1:	binclude	"artkospm/Special ZONE1.kospm" ; special stage ZONE1 block
 		even
-KosM_SSZone2:	binclude	"artkosm/Special ZONE2.kosm" ; ZONE2 block
+KosPM_SSZone2:	binclude	"artkospm/Special ZONE2.kospm" ; ZONE2 block
 		even
-KosM_SSZone3:	binclude	"artkosm/Special ZONE3.kosm" ; ZONE3 block
+KosPM_SSZone3:	binclude	"artkospm/Special ZONE3.kospm" ; ZONE3 block
 		even
-KosM_SSZone4:	binclude	"artkosm/Special ZONE4.kosm" ; ZONE4 block
+KosPM_SSZone4:	binclude	"artkospm/Special ZONE4.kospm" ; ZONE4 block
 		even
-KosM_SSZone5:	binclude	"artkosm/Special ZONE5.kosm" ; ZONE5 block
+KosPM_SSZone5:	binclude	"artkospm/Special ZONE5.kospm" ; ZONE5 block
 		even
-KosM_SSZone6:	binclude	"artkosm/Special ZONE6.kosm" ; ZONE6 block
+KosPM_SSZone6:	binclude	"artkospm/Special ZONE6.kospm" ; ZONE6 block
 		even
-KosM_SSUpDown:	binclude	"artkosm/Special UP-DOWN.kosm" ; special stage UP/DOWN block
+KosPM_SSUpDown:	binclude	"artkospm/Special UP-DOWN.kospm" ; special stage UP/DOWN block
 		even
-KosM_SSEmerald:	binclude	"artkosm/Special Emeralds.kosm" ; special stage chaos emeralds
+KosPM_SSEmerald:	binclude	"artkospm/Special Emeralds.kospm" ; special stage chaos emeralds
 		even
-KosM_SSGhost:	binclude	"artkosm/Special Ghost.kosm" ; special stage ghost block
+KosPM_SSGhost:	binclude	"artkospm/Special Ghost.kospm" ; special stage ghost block
 		even
-KosM_SSWBlock:	binclude	"artkosm/Special W.kosm" ; special stage W block
+KosPM_SSWBlock:	binclude	"artkospm/Special W.kospm" ; special stage W block
 		even
-KosM_SSGlass:	binclude	"artkosm/Special Glass.kosm" ; special stage destroyable glass block
+KosPM_SSGlass:	binclude	"artkospm/Special Glass.kospm" ; special stage destroyable glass block
 		even
-KosM_ResultEm:	binclude	"artkosm/Special Result Emeralds.kosm" ; chaos emeralds on special stage results screen
+KosPM_ResultEm:	binclude	"artkospm/Special Result Emeralds.kospm" ; chaos emeralds on special stage results screen
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - GHZ stuff
 ; ---------------------------------------------------------------------------
-KosM_Stalk:	binclude	"artkosm/GHZ Flower Stalk.kosm"
+KosPM_Stalk:	binclude	"artkospm/GHZ Flower Stalk.kospm"
 		even
-KosM_Swing:	binclude	"artkosm/GHZ Swinging Platform.kosm"
+KosPM_Swing:	binclude	"artkospm/GHZ Swinging Platform.kospm"
 		even
-KosM_Bridge:	binclude	"artkosm/GHZ Bridge.kosm"
+KosPM_Bridge:	binclude	"artkospm/GHZ Bridge.kospm"
 		even
-KosM_GhzUnkBlock:binclude	"artkosm/Unused - GHZ Block.kosm"
+KosPM_GhzUnkBlock:binclude	"artkospm/Unused - GHZ Block.kospm"
 		even
-KosM_Ball:	binclude	"artkosm/GHZ Giant Ball.kosm"
+KosPM_Ball:	binclude	"artkospm/GHZ Giant Ball.kospm"
 		even
-KosM_Spikes:	binclude	"artkosm/Spikes.kosm"
+KosPM_Spikes:	binclude	"artkospm/Spikes.kospm"
 		even
-KosM_GhzLog:	binclude	"artkosm/Unused - GHZ Log.kosm"
+KosPM_GhzLog:	binclude	"artkospm/Unused - GHZ Log.kospm"
 		even
-KosM_SpikePole:	binclude	"artkosm/GHZ Spiked Log.kosm"
+KosPM_SpikePole:	binclude	"artkospm/GHZ Spiked Log.kospm"
 		even
-KosM_PplRock:	binclude	"artkosm/GHZ Purple Rock.kosm"
+KosPM_PplRock:	binclude	"artkospm/GHZ Purple Rock.kospm"
 		even
-KosM_GhzWall1:	binclude	"artkosm/GHZ Breakable Wall.kosm"
+KosPM_GhzWall1:	binclude	"artkospm/GHZ Breakable Wall.kospm"
 		even
-KosM_GhzWall2:	binclude	"artkosm/GHZ Edge Wall.kosm"
+KosPM_GhzWall2:	binclude	"artkospm/GHZ Edge Wall.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - LZ stuff
 ; ---------------------------------------------------------------------------
-KosM_Water:	binclude	"artkosm/LZ Water Surface.kosm"
+KosPM_Water:	binclude	"artkospm/LZ Water Surface.kospm"
 		even
-KosM_Splash:	binclude	"artkosm/LZ Water & Splashes.kosm"
+KosPM_Splash:	binclude	"artkospm/LZ Water & Splashes.kospm"
 		even
-KosM_LzSpikeBall:binclude	"artkosm/LZ Spiked Ball & Chain.kosm"
+KosPM_LzSpikeBall:binclude	"artkospm/LZ Spiked Ball & Chain.kospm"
 		even
-KosM_FlapDoor:	binclude	"artkosm/LZ Flapping Door.kosm"
+KosPM_FlapDoor:	binclude	"artkospm/LZ Flapping Door.kospm"
 		even
-KosM_Bubbles:	binclude	"artkosm/LZ Bubbles & Countdown.kosm"
+KosPM_Bubbles:	binclude	"artkospm/LZ Bubbles & Countdown.kospm"
 		even
-KosM_LzBlock3:	binclude	"artkosm/LZ 32x16 Block.kosm"
+KosPM_LzBlock3:	binclude	"artkospm/LZ 32x16 Block.kospm"
 		even
-KosM_LzDoor1:	binclude	"artkosm/LZ Vertical Door.kosm"
+KosPM_LzDoor1:	binclude	"artkospm/LZ Vertical Door.kospm"
 		even
-KosM_Harpoon:	binclude	"artkosm/LZ Harpoon.kosm"
+KosPM_Harpoon:	binclude	"artkospm/LZ Harpoon.kospm"
 		even
-KosM_LzPole:	binclude	"artkosm/LZ Breakable Pole.kosm"
+KosPM_LzPole:	binclude	"artkospm/LZ Breakable Pole.kospm"
 		even
-KosM_LzDoor2:	binclude	"artkosm/LZ Horizontal Door.kosm"
+KosPM_LzDoor2:	binclude	"artkospm/LZ Horizontal Door.kospm"
 		even
-KosM_LzWheel:	binclude	"artkosm/LZ Wheel.kosm"
+KosPM_LzWheel:	binclude	"artkospm/LZ Wheel.kospm"
 		even
-KosM_Gargoyle:	binclude	"artkosm/LZ Gargoyle & Fireball.kosm"
+KosPM_Gargoyle:	binclude	"artkospm/LZ Gargoyle & Fireball.kospm"
 		even
-KosM_LzBlock2:	binclude	"artkosm/LZ Blocks.kosm"
+KosPM_LzBlock2:	binclude	"artkospm/LZ Blocks.kospm"
 		even
-KosM_LzPlatfm:	binclude	"artkosm/LZ Rising Platform.kosm"
+KosPM_LzPlatfm:	binclude	"artkospm/LZ Rising Platform.kospm"
 		even
-KosM_Cork:	binclude	"artkosm/LZ Cork.kosm"
+KosPM_Cork:	binclude	"artkospm/LZ Cork.kospm"
 		even
-KosM_LzBlock1:	binclude	"artkosm/LZ 32x32 Block.kosm"
+KosPM_LzBlock1:	binclude	"artkospm/LZ 32x32 Block.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - MZ stuff
 ; ---------------------------------------------------------------------------
-KosM_MzMetal:	binclude	"artkosm/MZ Metal Blocks.kosm"
+KosPM_MzMetal:	binclude	"artkospm/MZ Metal Blocks.kospm"
 		even
-KosM_MzSwitch:	binclude	"artkosm/MZ Switch.kosm"
+KosPM_MzSwitch:	binclude	"artkospm/MZ Switch.kospm"
 		even
-KosM_MzGlass:	binclude	"artkosm/MZ Green Glass Block.kosm"
+KosPM_MzGlass:	binclude	"artkospm/MZ Green Glass Block.kospm"
 		even
-KosM_UnkGrass:	binclude	"artkosm/Unused - Grass.kosm"
+KosPM_UnkGrass:	binclude	"artkospm/Unused - Grass.kospm"
 		even
-KosM_MzFire:	binclude	"artkosm/Fireballs.kosm"
+KosPM_MzFire:	binclude	"artkospm/Fireballs.kospm"
 		even
-KosM_Lava:	binclude	"artkosm/MZ Lava.kosm"
+KosPM_Lava:	binclude	"artkospm/MZ Lava.kospm"
 		even
-KosM_MzBlock:	binclude	"artkosm/MZ Green Pushable Block.kosm"
+KosPM_MzBlock:	binclude	"artkospm/MZ Green Pushable Block.kospm"
 		even
-KosM_MzUnkBlock:	binclude	"artkosm/Unused - MZ Background.kosm"
+KosPM_MzUnkBlock:	binclude	"artkospm/Unused - MZ Background.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SLZ stuff
 ; ---------------------------------------------------------------------------
-KosM_Seesaw:	binclude	"artkosm/SLZ Seesaw.kosm"
+KosPM_Seesaw:	binclude	"artkospm/SLZ Seesaw.kospm"
 		even
-KosM_SlzSpike:	binclude	"artkosm/SLZ Little Spikeball.kosm"
+KosPM_SlzSpike:	binclude	"artkospm/SLZ Little Spikeball.kospm"
 		even
-KosM_Fan:	binclude	"artkosm/SLZ Fan.kosm"
+KosPM_Fan:	binclude	"artkospm/SLZ Fan.kospm"
 		even
-KosM_SlzWall:	binclude	"artkosm/SLZ Breakable Wall.kosm"
+KosPM_SlzWall:	binclude	"artkospm/SLZ Breakable Wall.kospm"
 		even
-KosM_Pylon:	binclude	"artkosm/SLZ Pylon.kosm"
+KosPM_Pylon:	binclude	"artkospm/SLZ Pylon.kospm"
 		even
-KosM_SlzSwing:	binclude	"artkosm/SLZ Swinging Platform.kosm"
+KosPM_SlzSwing:	binclude	"artkospm/SLZ Swinging Platform.kospm"
 		even
-KosM_SlzBlock:	binclude	"artkosm/SLZ 32x32 Block.kosm"
+KosPM_SlzBlock:	binclude	"artkospm/SLZ 32x32 Block.kospm"
 		even
-KosM_SlzCannon:	binclude	"artkosm/SLZ Cannon.kosm"
+KosPM_SlzCannon:	binclude	"artkospm/SLZ Cannon.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SYZ stuff
 ; ---------------------------------------------------------------------------
-KosM_Bumper:	binclude	"artkosm/SYZ Bumper.kosm"
+KosPM_Bumper:	binclude	"artkospm/SYZ Bumper.kospm"
 		even
-KosM_SyzSpike2:	binclude	"artkosm/SYZ Small Spikeball.kosm"
+KosPM_SyzSpike2:	binclude	"artkospm/SYZ Small Spikeball.kospm"
 		even
-KosM_LzSwitch:	binclude	"artkosm/Switch.kosm"
+KosPM_LzSwitch:	binclude	"artkospm/Switch.kospm"
 		even
-KosM_SyzSpike1:	binclude	"artkosm/SYZ Large Spikeball.kosm"
+KosPM_SyzSpike1:	binclude	"artkospm/SYZ Large Spikeball.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SBZ stuff
 ; ---------------------------------------------------------------------------
-KosM_SbzWheel1:	binclude	"artkosm/SBZ Running Disc.kosm"
+KosPM_SbzWheel1:	binclude	"artkospm/SBZ Running Disc.kospm"
 		even
-KosM_SbzWheel2:	binclude	"artkosm/SBZ Junction Wheel.kosm"
+KosPM_SbzWheel2:	binclude	"artkospm/SBZ Junction Wheel.kospm"
 		even
-KosM_Cutter:	binclude	"artkosm/SBZ Pizza Cutter.kosm"
+KosPM_Cutter:	binclude	"artkospm/SBZ Pizza Cutter.kospm"
 		even
-KosM_Stomper:	binclude	"artkosm/SBZ Stomper.kosm"
+KosPM_Stomper:	binclude	"artkospm/SBZ Stomper.kospm"
 		even
-KosM_SpinPform:	binclude	"artkosm/SBZ Spinning Platform.kosm"
+KosPM_SpinPform:	binclude	"artkospm/SBZ Spinning Platform.kospm"
 		even
-KosM_TrapDoor:	binclude	"artkosm/SBZ Trapdoor.kosm"
+KosPM_TrapDoor:	binclude	"artkospm/SBZ Trapdoor.kospm"
 		even
-KosM_SbzFloor:	binclude	"artkosm/SBZ Collapsing Floor.kosm"
+KosPM_SbzFloor:	binclude	"artkospm/SBZ Collapsing Floor.kospm"
 		even
-KosM_Electric:	binclude	"artkosm/SBZ Electrocuter.kosm"
+KosPM_Electric:	binclude	"artkospm/SBZ Electrocuter.kospm"
 		even
-KosM_SbzBlock:	binclude	"artkosm/SBZ Vanishing Block.kosm"
+KosPM_SbzBlock:	binclude	"artkospm/SBZ Vanishing Block.kospm"
 		even
-KosM_FlamePipe:	binclude	"artkosm/SBZ Flaming Pipe.kosm"
+KosPM_FlamePipe:	binclude	"artkospm/SBZ Flaming Pipe.kospm"
 		even
-KosM_SbzDoor1:	binclude	"artkosm/SBZ Small Vertical Door.kosm"
+KosPM_SbzDoor1:	binclude	"artkospm/SBZ Small Vertical Door.kospm"
 		even
-KosM_SlideFloor:	binclude	"artkosm/SBZ Sliding Floor Trap.kosm"
+KosPM_SlideFloor:	binclude	"artkospm/SBZ Sliding Floor Trap.kospm"
 		even
-KosM_SbzDoor2:	binclude	"artkosm/SBZ Large Horizontal Door.kosm"
+KosPM_SbzDoor2:	binclude	"artkospm/SBZ Large Horizontal Door.kospm"
 		even
-KosM_Girder:	binclude	"artkosm/SBZ Crushing Girder.kosm"
+KosPM_Girder:	binclude	"artkospm/SBZ Crushing Girder.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - enemies
 ; ---------------------------------------------------------------------------
-KosM_BallHog:	binclude	"artkosm/Enemy Ball Hog.kosm"
+KosPM_BallHog:	binclude	"artkospm/Enemy Ball Hog.kospm"
 		even
-KosM_Crabmeat:	binclude	"artkosm/Enemy Crabmeat.kosm"
+KosPM_Crabmeat:	binclude	"artkospm/Enemy Crabmeat.kospm"
 		even
-KosM_Buzz:	binclude	"artkosm/Enemy Buzz Bomber.kosm"
+KosPM_Buzz:	binclude	"artkospm/Enemy Buzz Bomber.kospm"
 		even
-KosM_UnkExplode:	binclude	"artkosm/Unused - Explosion.kosm"
+KosPM_UnkExplode:	binclude	"artkospm/Unused - Explosion.kospm"
 		even
-KosM_Burrobot:	binclude	"artkosm/Enemy Burrobot.kosm"
+KosPM_Burrobot:	binclude	"artkospm/Enemy Burrobot.kospm"
 		even
-KosM_Chopper:	binclude	"artkosm/Enemy Chopper.kosm"
+KosPM_Chopper:	binclude	"artkospm/Enemy Chopper.kospm"
 		even
-KosM_Jaws:	binclude	"artkosm/Enemy Jaws.kosm"
+KosPM_Jaws:	binclude	"artkospm/Enemy Jaws.kospm"
 		even
-KosM_Roller:	binclude	"artkosm/Enemy Roller.kosm"
+KosPM_Roller:	binclude	"artkospm/Enemy Roller.kospm"
 		even
-KosM_Motobug:	binclude	"artkosm/Enemy Motobug.kosm"
+KosPM_Motobug:	binclude	"artkospm/Enemy Motobug.kospm"
 		even
-KosM_Newtron:	binclude	"artkosm/Enemy Newtron.kosm"
+KosPM_Newtron:	binclude	"artkospm/Enemy Newtron.kospm"
 		even
-KosM_Yadrin:	binclude	"artkosm/Enemy Yadrin.kosm"
+KosPM_Yadrin:	binclude	"artkospm/Enemy Yadrin.kospm"
 		even
-KosM_Basaran:	binclude	"artkosm/Enemy Basaran.kosm"
+KosPM_Basaran:	binclude	"artkospm/Enemy Basaran.kospm"
 		even
-KosM_Splats:	binclude	"artkosm/Enemy Splats.kosm"
+KosPM_Splats:	binclude	"artkospm/Enemy Splats.kospm"
 		even
-KosM_Bomb:	binclude	"artkosm/Enemy Bomb.kosm"
+KosPM_Bomb:	binclude	"artkospm/Enemy Bomb.kospm"
 		even
-KosM_Orbinaut:	binclude	"artkosm/Enemy Orbinaut.kosm"
+KosPM_Orbinaut:	binclude	"artkospm/Enemy Orbinaut.kospm"
 		even
-KosM_Cater:	binclude	"artkosm/Enemy Caterkiller.kosm"
+KosPM_Cater:	binclude	"artkospm/Enemy Caterkiller.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
-KosM_TitleCard:	binclude	"artkosm/Title Cards.kosm"
+KosPM_TitleCard:	binclude	"artkospm/Title Cards.kospm"
 		even
-KosM_Hud:	binclude	"artkosm/HUD.kosm" ; HUD (rings, time, score)
+KosPM_Hud:	binclude	"artkospm/HUD.kospm" ; HUD (rings, time, score)
 		even
-KosM_Lives:	binclude	"artkosm/HUD - Life Counter Icon.kosm"
+KosPM_Lives:	binclude	"artkospm/HUD - Life Counter Icon.kospm"
 		even
 Art_Ring:	binclude	"artunc/Rings.unc"
 		even
-KosM_Sparkles:	binclude	"artkosm/Ring Sparkles.kosm"
+KosPM_Sparkles:	binclude	"artkospm/Ring Sparkles.kospm"
 		even
-KosM_Monitors:	binclude	"artkosm/Monitors.kosm"
+KosPM_Monitors:	binclude	"artkospm/Monitors.kospm"
 		even
-KosM_Explode:	binclude	"artkosm/Explosion.kosm"
+KosPM_Explode:	binclude	"artkospm/Explosion.kospm"
 		even
-KosM_ExplodeFiery: binclude	"artkosm/Explosion (Fiery).kosm"
+KosPM_ExplodeFiery: binclude	"artkospm/Explosion (Fiery).kospm"
 		 even
 Art_Points:	binclude	"artunc/Points.unc" ; points from destroyed enemy or object
 		even
-KosM_GameOver:	binclude	"artkosm/Game Over.kosm" ; game over / time over
+KosPM_GameOver:	binclude	"artkospm/Game Over.kospm" ; game over / time over
 		even
-KosM_HSpring:	binclude	"artkosm/Spring Horizontal.kosm"
+KosPM_HSpring:	binclude	"artkospm/Spring Horizontal.kospm"
 		even
-KosM_VSpring:	binclude	"artkosm/Spring Vertical.kosm"
+KosPM_VSpring:	binclude	"artkospm/Spring Vertical.kospm"
 		even
-KosM_SignPost:	binclude	"artkosm/Signpost.kosm" ; end of level signpost
+KosPM_SignPost:	binclude	"artkospm/Signpost.kospm" ; end of level signpost
 		even
-KosM_Lamp:	binclude	"artkosm/Lamppost.kosm"
+KosPM_Lamp:	binclude	"artkospm/Lamppost.kospm"
 		even
 Art_BigFlash:	binclude	"artunc/Giant Ring Flash.unc"
 		even
-KosM_Bonus:	binclude	"artkosm/Hidden Bonuses.kosm" ; hidden bonuses at end of a level
+KosPM_Bonus:	binclude	"artkospm/Hidden Bonuses.kospm" ; hidden bonuses at end of a level
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - continue screen
 ; ---------------------------------------------------------------------------
-KosM_ContSonic:	binclude	"artkosm/Continue Screen Sonic.kosm"
+KosPM_ContSonic:	binclude	"artkospm/Continue Screen Sonic.kospm"
 		even
-KosM_MiniSonic:	binclude	"artkosm/Continue Screen Stuff.kosm"
+KosPM_MiniSonic:	binclude	"artkospm/Continue Screen Stuff.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - animals
 ; ---------------------------------------------------------------------------
-KosM_Rabbit:	binclude	"artkosm/Animal Rabbit.kosm"
+KosPM_Rabbit:	binclude	"artkospm/Animal Rabbit.kospm"
 		even
-KosM_Chicken:	binclude	"artkosm/Animal Chicken.kosm"
+KosPM_Chicken:	binclude	"artkospm/Animal Chicken.kospm"
 		even
-KosM_Penguin:	binclude	"artkosm/Animal Penguin.kosm"
+KosPM_Penguin:	binclude	"artkospm/Animal Penguin.kospm"
 		even
-KosM_Seal:	binclude	"artkosm/Animal Seal.kosm"
+KosPM_Seal:	binclude	"artkospm/Animal Seal.kospm"
 		even
-KosM_Pig:	binclude	"artkosm/Animal Pig.kosm"
+KosPM_Pig:	binclude	"artkospm/Animal Pig.kospm"
 		even
-KosM_Flicky:	binclude	"artkosm/Animal Flicky.kosm"
+KosPM_Flicky:	binclude	"artkospm/Animal Flicky.kospm"
 		even
-KosM_Squirrel:	binclude	"artkosm/Animal Squirrel.kosm"
+KosPM_Squirrel:	binclude	"artkospm/Animal Squirrel.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4391,107 +4391,107 @@ KosM_Squirrel:	binclude	"artkosm/Animal Squirrel.kosm"
 ; ---------------------------------------------------------------------------
 Blk16_Title:	binclude	"map16/Title.unc"
 		even
-KosM_Title:	binclude	"artkosm/8x8 - Title.kosm"	; Title screen patterns
+KosPM_Title:	binclude	"artkospm/8x8 - Title.kospm"	; Title screen patterns
 		even
-Blk128_Title:	binclude	"map128/Title.kos"
+Blk128_Title:	binclude	"map128/Title.kosp"
 		even
 
 Blk16_GHZ:	binclude	"map16/GHZ.unc"
 		even
-KosM_GHZ:	binclude	"artkosm/8x8 - GHZ (Combined).kosm"	; GHZ patterns
+KosPM_GHZ:	binclude	"artkospm/8x8 - GHZ (Combined).kospm"	; GHZ patterns
 		even
-Blk128_GHZ:	binclude	"map128/GHZ.kos"
+Blk128_GHZ:	binclude	"map128/GHZ.kosp"
 		even
 
 Blk16_LZ:	binclude	"map16/LZ.unc"
 		even
-KosM_LZ:		binclude	"artkosm/8x8 - LZ.kosm" ; LZ primary patterns
+KosPM_LZ:		binclude	"artkospm/8x8 - LZ.kospm" ; LZ primary patterns
 		even
-Blk128_LZ:	binclude	"map128/LZ.kos"
+Blk128_LZ:	binclude	"map128/LZ.kosp"
 		even
 
 Blk16_MZ:	binclude	"map16/MZ.unc"
 		even
-KosM_MZ:		binclude	"artkosm/8x8 - MZ.kosm" ; MZ primary patterns
+KosPM_MZ:		binclude	"artkospm/8x8 - MZ.kospm" ; MZ primary patterns
 		even
 Blk128_MZ:
 	if Revision=0
-		binclude	"map128/MZ (REV00).kos"
+		binclude	"map128/MZ (REV00).kosp"
 		even
 	else
-		binclude	"map128/MZ (REV01).kos"
+		binclude	"map128/MZ (REV01).kosp"
 		even
 	endif
 
 Blk16_SLZ:	binclude	"map16/SLZ.unc"
 		even
-KosM_SLZ:	binclude	"artkosm/8x8 - SLZ.kosm" ; SLZ primary patterns
+KosPM_SLZ:	binclude	"artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
 		even
-Blk128_SLZ:	binclude	"map128/SLZ.kos"
+Blk128_SLZ:	binclude	"map128/SLZ.kosp"
 		even
 
 Blk16_SYZ:	binclude	"map16/SYZ.unc"
 		even
-KosM_SYZ:	binclude	"artkosm/8x8 - SYZ.kosm" ; SYZ primary patterns
+KosPM_SYZ:	binclude	"artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
 		even
-Blk128_SYZ:	binclude	"map128/SYZ.kos"
+Blk128_SYZ:	binclude	"map128/SYZ.kosp"
 		even
 
 Blk16_SBZ:	binclude	"map16/SBZ.unc"
 		even
-KosM_SBZ:	binclude	"artkosm/8x8 - SBZ.kosm" ; SBZ primary patterns
+KosPM_SBZ:	binclude	"artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
 		even
 Blk128_SBZ:
 	if Revision=0
-		binclude	"map128/SBZ (REV00).kos"
+		binclude	"map128/SBZ (REV00).kosp"
 		even
 	else
-		binclude	"map128/SBZ (REV01).kos"
+		binclude	"map128/SBZ (REV01).kosp"
 		even
 	endif
 
 Blk16_Ending:	binclude	"map16/Ending.unc"
 		even
-KosM_Ending:	binclude	"artkosm/8x8 - Ending.kosm" ; Ending sequence patterns
+KosPM_Ending:	binclude	"artkospm/8x8 - Ending.kospm" ; Ending sequence patterns
 		even
-Blk128_Ending:	binclude	"map128/Ending.kos"
+Blk128_Ending:	binclude	"map128/Ending.kosp"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - bosses and ending sequence
 ; ---------------------------------------------------------------------------
-KosM_Eggman:	binclude	"artkosm/Boss - Main.kosm"
+KosPM_Eggman:	binclude	"artkospm/Boss - Main.kospm"
 		even
-KosM_Weapons:	binclude	"artkosm/Boss - Weapons.kosm"
+KosPM_Weapons:	binclude	"artkospm/Boss - Weapons.kospm"
 		even
-KosM_Prison:	binclude	"artkosm/Prison Capsule.kosm"
+KosPM_Prison:	binclude	"artkospm/Prison Capsule.kospm"
 		even
-KosM_Sbz2Eggman:	binclude	"artkosm/Boss - Eggman in SBZ2 & FZ.kosm"
+KosPM_Sbz2Eggman:	binclude	"artkospm/Boss - Eggman in SBZ2 & FZ.kospm"
 		even
-KosM_FzBoss:	binclude	"artkosm/Boss - Final Zone.kosm"
+KosPM_FzBoss:	binclude	"artkospm/Boss - Final Zone.kospm"
 		even
-KosM_FzEggman:	binclude	"artkosm/Boss - Eggman after FZ Fight.kosm"
+KosPM_FzEggman:	binclude	"artkospm/Boss - Eggman after FZ Fight.kospm"
 		even
-KosM_Exhaust:	binclude	"artkosm/Boss - Exhaust Flame.kosm"
+KosPM_Exhaust:	binclude	"artkospm/Boss - Exhaust Flame.kospm"
 		even
-KosM_EndEm:	binclude	"artkosm/Ending - Emeralds.kosm"
+KosPM_EndEm:	binclude	"artkospm/Ending - Emeralds.kospm"
 		even
-KosM_EndSonic:	binclude	"artkosm/Ending - Sonic.kosm"
+KosPM_EndSonic:	binclude	"artkospm/Ending - Sonic.kospm"
 		even
-KosM_TryAgain:	binclude	"artkosm/Ending - Try Again.kosm"
+KosPM_TryAgain:	binclude	"artkospm/Ending - Try Again.kospm"
 		even
 	if Revision=0
-KosM_EndEggman:
-		binclude	"artkosm/Unused - Eggman Ending.kosm"
+KosPM_EndEggman:
+		binclude	"artkospm/Unused - Eggman Ending.kospm"
 		even
 	endif
 Art_EndFlowers:	binclude	"artunc/Flowers at Ending.unc" ; ending sequence animated flowers
 		even
-KosM_EndFlower:	binclude	"artkosm/Ending - Flowers.kosm"
+KosPM_EndFlower:	binclude	"artkospm/Ending - Flowers.kospm"
 		even
-KosM_CreditText:	binclude	"artkosm/Ending - Credits.kosm"
+KosPM_CreditText:	binclude	"artkospm/Ending - Credits.kospm"
 		even
-KosM_EndStH:	binclude	"artkosm/Ending - StH Logo.kosm"
+KosPM_EndStH:	binclude	"artkospm/Ending - StH Logo.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4643,52 +4643,52 @@ Level_Index:
 
 Level_Null:
 
-Level_GHZ1:	binclude	"levels/ghz1.kos"
+Level_GHZ1:	binclude	"levels/ghz1.kosp"
 		even
-Level_GHZ2:	binclude	"levels/ghz2.kos"
+Level_GHZ2:	binclude	"levels/ghz2.kosp"
 		even
-Level_GHZ3:	binclude	"levels/ghz3.kos"
-		even
-
-Level_LZ1:	binclude	"levels/lz1.kos"
-		even
-Level_LZ2:	binclude	"levels/lz2.kos"
-		even
-Level_LZ3:	binclude	"levels/lz3.kos"
-		even
-Level_SBZ3:	binclude	"levels/sbz3.kos"
+Level_GHZ3:	binclude	"levels/ghz3.kosp"
 		even
 
-Level_MZ1:	binclude	"levels/mz1.kos"
+Level_LZ1:	binclude	"levels/lz1.kosp"
 		even
-Level_MZ2:	binclude	"levels/mz2.kos"
+Level_LZ2:	binclude	"levels/lz2.kosp"
 		even
-Level_MZ3:	binclude	"levels/mz3.kos"
+Level_LZ3:	binclude	"levels/lz3.kosp"
 		even
-
-Level_SLZ1:	binclude	"levels/slz1.kos"
-		even
-Level_SLZ2:	binclude	"levels/slz2.kos"
-		even
-Level_SLZ3:	binclude	"levels/slz3.kos"
+Level_SBZ3:	binclude	"levels/sbz3.kosp"
 		even
 
-Level_SYZ1:	binclude	"levels/syz1.kos"
+Level_MZ1:	binclude	"levels/mz1.kosp"
 		even
-Level_SYZ2:	binclude	"levels/syz2.kos"
+Level_MZ2:	binclude	"levels/mz2.kosp"
 		even
-Level_SYZ3:	binclude	"levels/syz3.kos"
-		even
-
-Level_SBZ1:	binclude	"levels/sbz1.kos"
-		even
-Level_SBZ2:	binclude	"levels/sbz2.kos"
+Level_MZ3:	binclude	"levels/mz3.kosp"
 		even
 
-Level_End:	binclude	"levels/ending.kos"
+Level_SLZ1:	binclude	"levels/slz1.kosp"
+		even
+Level_SLZ2:	binclude	"levels/slz2.kosp"
+		even
+Level_SLZ3:	binclude	"levels/slz3.kosp"
 		even
 
-Level_Title:	binclude	"levels/title.kos"
+Level_SYZ1:	binclude	"levels/syz1.kosp"
+		even
+Level_SYZ2:	binclude	"levels/syz2.kosp"
+		even
+Level_SYZ3:	binclude	"levels/syz3.kosp"
+		even
+
+Level_SBZ1:	binclude	"levels/sbz1.kosp"
+		even
+Level_SBZ2:	binclude	"levels/sbz2.kosp"
+		even
+
+Level_End:	binclude	"levels/ending.kosp"
+		even
+
+Level_Title:	binclude	"levels/title.kosp"
 		even
 
 ; ---------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 ; >>> Decompression algorithms
 	include	"_inc/Decompression/Enigma Decompression.asm"
 	include	"_inc/Decompression/Kosinski Decompression.asm"
+    include	"_inc/Decompression/KosinskiPlus Decompression.asm"
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -13,7 +14,7 @@
 
 ; Update this equate if you change the UNDERLYING compression format
 ; to something other than Kosinski (e.g. KosPlusDec for Kosinski+ Moduled).
-PLC_Decompressor:	equ KosDec
+PLC_Decompressor:	equ KosPlusDec
 
 ; ---------------------------------------------------------------------------
 

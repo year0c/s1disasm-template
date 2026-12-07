@@ -15,12 +15,12 @@ lhead:	macro plc1,lvlgfx,plc2,sixteen,twofivesix,music,pal
 ; ---------------------------------------------------------------------------
 
 LevelHeaders:	;	1st PLC		level gfx*	2nd PLC		16x16 data	128x128 data	music*		palette
-		lhead	plcid_GHZ,	KosM_GHZ,	plcid_GHZ2,	Blk16_GHZ,	Blk128_GHZ,	bgm_GHZ,	palid_GHZ	; Green Hill
-		lhead	plcid_LZ,	KosM_LZ,		plcid_LZ2,	Blk16_LZ,	Blk128_LZ,	bgm_LZ,		palid_LZ	; Labyrinth
-		lhead	plcid_MZ,	KosM_MZ,		plcid_MZ2,	Blk16_MZ,	Blk128_MZ,	bgm_MZ,		palid_MZ	; Marble
-		lhead	plcid_SLZ,	KosM_SLZ,	plcid_SLZ2,	Blk16_SLZ,	Blk128_SLZ,	bgm_SLZ,	palid_SLZ	; Star Light
-		lhead	plcid_SYZ,	KosM_SYZ,	plcid_SYZ2,	Blk16_SYZ,	Blk128_SYZ,	bgm_SYZ,	palid_SYZ	; Spring Yard
-		lhead	plcid_SBZ,	KosM_SBZ,	plcid_SBZ2,	Blk16_SBZ,	Blk128_SBZ,	bgm_SBZ,	palid_SBZ1	; Scrap Brain
+		lhead	plcid_GHZ,	KosPM_GHZ,	plcid_GHZ2,	Blk16_GHZ,	Blk128_GHZ,	bgm_GHZ,	palid_GHZ	; Green Hill
+		lhead	plcid_LZ,	KosPM_LZ,		plcid_LZ2,	Blk16_LZ,	Blk128_LZ,	bgm_LZ,		palid_LZ	; Labyrinth
+		lhead	plcid_MZ,	KosPM_MZ,		plcid_MZ2,	Blk16_MZ,	Blk128_MZ,	bgm_MZ,		palid_MZ	; Marble
+		lhead	plcid_SLZ,	KosPM_SLZ,	plcid_SLZ2,	Blk16_SLZ,	Blk128_SLZ,	bgm_SLZ,	palid_SLZ	; Star Light
+		lhead	plcid_SYZ,	KosPM_SYZ,	plcid_SYZ2,	Blk16_SYZ,	Blk128_SYZ,	bgm_SYZ,	palid_SYZ	; Spring Yard
+		lhead	plcid_SBZ,	KosPM_SBZ,	plcid_SBZ2,	Blk16_SBZ,	Blk128_SBZ,	bgm_SBZ,	palid_SBZ1	; Scrap Brain
 		zonewarning LevelHeaders,$10
-		lhead	0,		KosM_Ending,	0,		Blk16_GHZ,	Blk128_GHZ,	bgm_SBZ,	palid_Ending	; Ending
+		lhead	0,		KosPM_Ending,	0,		Blk16_GHZ,	Blk128_GHZ,	bgm_SBZ,	palid_Ending	; Ending
 		even

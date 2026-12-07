@@ -19,7 +19,7 @@ LevelDataLoad:
 	; --- 128x128 Chunk Mappings ---
 		movea.l	(a2)+,a0				; get 128x128 chunk data pointer from level header
 		lea	(v_128x128).l,a1			; set target RAM buffer for 128x128 mappings
-		bsr.w	KosDec					; decompress Kosinski-compressed chunk data to buffer
+		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunk data to buffer
 
 	; --- Level Layout (FG/BG) ---
 		bsr.w	LevelLayoutLoad				; load FG and BG layout
@@ -72,5 +72,5 @@ LevelLayoutLoad:
 		move.w	(a0,d0.w),d0				; advance to desired layout pointer in index
 		lea	(a0,d0.w),a0				; load layout pointer from index
 		lea	(v_lvllayout).w,a1			; MJ: FG and BG rows are interlaced $80 bytes each
-		bra.w	KosDec					; MJ: decompress layout
+		bra.w	PLC_Decompressor					; MJ: decompress layout
 ; End of function LevelLayoutLoad
