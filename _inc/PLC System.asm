@@ -157,15 +157,6 @@ ExecutePLC:
 
 		bsr.w	PLC_Decompressor			; decompress module to buffer using the specified decompressor
 
-	if PLC_Decompressor=KosDec ; <== DO NOT CHANGE! This special case is ONLY relevant for regular KosDec, it must NOT be used with KosPlusDec or any other format!
-		; Regular Kosinski-Moduled compression has a unique quirk not found in any other moduled compression:
-		; "[...] all modules but the last are padded out to a size which is a multiple of $10 bytes."
-		; Because of this, we need to manually adjust the compressed art pointer to account for it.
-		move.l	(v_plc_ArtPtr).w,d0			; get base compressed art offset before decompression began
-		sub.l	a0,d0					; subtract by actual end of pointer after compression
-		andi.l	#$F,d0					; default limit is a maximum of 16 KosM padding bytes
-		adda.l	d0,a0					; adjust final art pointer to account for KosM padding
-	endif
 		move.l	a0,(v_plc_ArtPtr).w			; remember compressed art pointer
 
 		movea.w	(v_plc_BufferPtr).w,a0			; a0 = source
