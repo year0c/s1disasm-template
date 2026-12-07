@@ -1,4 +1,4 @@
-Map_1d4c: mappingsTable
+Map_4c25: mappingsTable
 	mappingsTableEntry.w	Map_Bonus_internal_blank
 	mappingsTableEntry.w	Map_Bonus_internal__10000
 	mappingsTableEntry.w	Map_Bonus_internal__1000

@@ -1,33 +1,47 @@
-DPLC_3956: mappingsTable
-	mappingsTableEntry.w	DPLC_3956_0
-	mappingsTableEntry.w	DPLC_3956_1
-	mappingsTableEntry.w	DPLC_3956_2
-	mappingsTableEntry.w	DPLC_3956_3
-	mappingsTableEntry.w	DPLC_3956_4
-	mappingsTableEntry.w	DPLC_3956_5
+DPLC_ce2f: mappingsTable
+	mappingsTableEntry.w	DPLC_ce2f_0
+	mappingsTableEntry.w	DPLC_ce2f_1
+	mappingsTableEntry.w	DPLC_ce2f_2
+	mappingsTableEntry.w	DPLC_ce2f_3
+	mappingsTableEntry.w	DPLC_ce2f_4
+	mappingsTableEntry.w	DPLC_ce2f_5
+	mappingsTableEntry.w	DPLC_ce2f_6
+	mappingsTableEntry.w	DPLC_ce2f_7
 
-DPLC_3956_0:	dplcHeader
- dplcEntry 4, 0
-DPLC_3956_0_End
+DPLC_ce2f_0:	dplcHeader
+DPLC_ce2f_0_End
 
-DPLC_3956_1:	dplcHeader
- dplcEntry 4, 4
-DPLC_3956_1_End
+DPLC_ce2f_1:	dplcHeader
+ dplcEntry $10, 0
+ dplcEntry 2, $10
+DPLC_ce2f_1_End
 
-DPLC_3956_2:	dplcHeader
- dplcEntry 4, 8
-DPLC_3956_2_End
+DPLC_ce2f_2:	dplcHeader
+ dplcEntry $10, $12
+ dplcEntry 2, $22
+DPLC_ce2f_2_End
 
-DPLC_3956_3:	dplcHeader
- dplcEntry 4, $C
-DPLC_3956_3_End
+DPLC_ce2f_3:	dplcHeader
+ dplcEntry $10, $24
+ dplcEntry 2, $34
+DPLC_ce2f_3_End
 
-DPLC_3956_4:	dplcHeader
- dplcEntry 4, $10
-DPLC_3956_4_End
+DPLC_ce2f_4:	dplcHeader
+DPLC_ce2f_4_End
 
-DPLC_3956_5:	dplcHeader
- dplcEntry $C, $14
-DPLC_3956_5_End
+DPLC_ce2f_5:	dplcHeader
+ dplcEntry $10, $12
+ dplcEntry 2, $22
+DPLC_ce2f_5_End
+
+DPLC_ce2f_6:	dplcHeader
+ dplcEntry $10, 0
+ dplcEntry 2, $10
+DPLC_ce2f_6_End
+
+DPLC_ce2f_7:	dplcHeader
+ dplcEntry $10, $36
+ dplcEntry 2, $46
+DPLC_ce2f_7_End
 
 	even

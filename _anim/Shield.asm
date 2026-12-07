@@ -2,5 +2,5 @@
 ; byte_1DBD6
 Ani_obj38:	offsetTable
 		offsetTableEntry.w +	; 0
-+		dc.b   0,  5,  0,  5,  1,  5,  2,  5,  3,  5,  4,$FF
++		dc.b    0,   1,   2,   3,   4,   5,   6,   7,$FF
 	even
