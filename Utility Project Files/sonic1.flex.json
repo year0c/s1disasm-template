@@ -534,7 +534,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
@@ -827,7 +827,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
@@ -844,7 +844,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/GHZ Giant Ball.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -874,7 +874,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/GHZ Bridge.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -908,7 +908,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/GHZ Swinging Platform.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -937,7 +937,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/GHZ Spiked Log.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -967,7 +967,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/8x8 - GHZ1.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -997,7 +997,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/8x8 - GHZ1.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1027,7 +1027,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/GHZ Bridge.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1057,7 +1057,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/GHZ Purple Rock.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1087,7 +1087,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/GHZ Breakable Wall.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1117,7 +1117,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/GHZ Edge Wall.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1150,7 +1150,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/Enemy Buzz Bomber.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1180,7 +1180,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/Enemy Chopper.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1209,7 +1209,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/Enemy Crabmeat.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1239,7 +1239,7 @@
                     "format": "Sonic 1.js",
                     "art": {
                         "path": "../artkospm/Enemy Motobug.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1273,7 +1273,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Enemy Newtron.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -1294,7 +1294,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -3900,7 +3900,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
@@ -4078,7 +4078,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
