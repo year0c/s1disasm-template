@@ -827,7 +827,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -1294,7 +1294,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
@@ -3921,7 +3921,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Boss - Main.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -3955,7 +3955,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Boss - Weapons.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -3989,7 +3989,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Boss - Eggman in SBZ2 & FZ.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -4023,7 +4023,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Boss - Eggman after FZ Fight.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -4057,7 +4057,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/Boss - Eggman after FZ Fight.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -4098,7 +4098,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Title Cards.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4119,7 +4119,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 },
                 {
@@ -4136,7 +4136,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Boss - Exhaust Flame.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4157,7 +4157,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 },
                 {
@@ -4174,7 +4174,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Walls.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4204,7 +4204,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Red-White.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4234,7 +4234,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special R.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4264,7 +4264,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special UP-DOWN.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4294,7 +4294,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Ghost.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4324,7 +4324,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Glass.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4354,7 +4354,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special GOAL.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4384,7 +4384,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Emeralds.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4414,7 +4414,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Result Emeralds.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4444,7 +4444,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/Special Emerald Twinkle.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -4477,7 +4477,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special 1UP.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4507,7 +4507,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special W.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4536,7 +4536,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special ZONE1.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4565,7 +4565,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special ZONE2.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4594,7 +4594,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special ZONE3.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4623,7 +4623,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special ZONE4.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4652,7 +4652,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special ZONE5.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0
@@ -4681,7 +4681,7 @@
                                     ],
                                     "art": {
                                         "path": "../artkospm/Special ZONE6.kospm",
-                                        "compression": "Nemesis",
+                                        "compression": "KosinskiPlus-M",
                                         "offset": 0,
                                         "extra": [],
                                         "paletteLine": 0

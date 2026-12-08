@@ -1,4 +1,4 @@
-Map_d901: mappingsTable
+Map_328e: mappingsTable
 	mappingsTableEntry.w	Map_Chop_internal_mouthshut
 	mappingsTableEntry.w	Map_Chop_internal_mouthopen
 
