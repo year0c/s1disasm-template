@@ -37,6 +37,37 @@
                     }
                 },
                 {
+                    "name": "Sonic (Flex2)",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic (Flex2).bin",
+                            "length": 1
+                        }
+                    ],
+                    "format": "Sonic 1.js",
+                    "art": {
+                        "path": "../artunc/Sonic (Flex2).unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "extra": [],
+                        "paletteLine": 0
+                    },
+                    "mappings": {
+                        "path": "../_maps/Sonic (Flex2).asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "../_maps/Sonic (Flex2) - Dynamic Gfx Script.asm",
+                        "label": ""
+                    },
+                    "expanded": true,
+                    "config": {
+                        "mapMacros": true,
+                        "format": "sonic"
+                    }
+                },
+                {
                     "name": "Signpost",
                     "palettes": [
                         {
