@@ -1,4 +1,4 @@
-Map_31cc: mappingsTable
+Map_3241: mappingsTable
 	mappingsTableEntry.w	Map_Pri_internal_capsule
 	mappingsTableEntry.w	Map_Pri_internal_switch1
 	mappingsTableEntry.w	Map_Pri_internal_broken
@@ -16,7 +16,7 @@ Map_Pri_internal_capsule:	spriteHeader
 Map_Pri_internal_capsule_End
 
 Map_Pri_internal_switch1:	spriteHeader
- spritePiece -$C, -8, 3, 2, $3C, 0, 0, 1, 0
+ spritePiece -$C, -8, 3, 2, $3C, 0, 0, 0, 0
 Map_Pri_internal_switch1_End
 
 Map_Pri_internal_broken:	spriteHeader
@@ -29,7 +29,7 @@ Map_Pri_internal_broken:	spriteHeader
 Map_Pri_internal_broken_End
 
 Map_Pri_internal_switch2:	spriteHeader
- spritePiece -$C, -8, 3, 2, $4F, 0, 0, 1, 0
+ spritePiece -$C, -8, 3, 2, $4F, 0, 0, 0, 0
 Map_Pri_internal_switch2_End
 
 Map_Pri_internal_empty:	spriteHeader

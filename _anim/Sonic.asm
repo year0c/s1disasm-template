@@ -45,49 +45,47 @@ id_Balance2:	sonani	SonAni_Balance2	; $1F
 id_SpinDash:	sonani	SonAni_Spindash	; $20
 id_Figure8:	sonani	SonAni_Figure8	; $21
 
-SonAni_Walk:	dc.b $FF, 9, $A, $B, $C, 7, 8,afEnd
+SonAni_Walk:	dc.b $FF, $A, $B, $C, $D, $E, $F, 8, 9,afEnd
 	even
-SonAni_Run:	    dc.b $FF,$1F,$20,$21,$22,afEnd,afEnd,afEnd,afEnd,afEnd
+SonAni_Run:	    dc.b $FF,$28,$29,$2A,$2B,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
-SonAni_Figure8:	dc.b $FF,$5E,$5F,$60,$61,afEnd,afEnd,afEnd,afEnd,afEnd
+SonAni_Figure8:	dc.b $FF,$63,$64,$65,$66,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
-SonAni_Roll:	dc.b $FE,$2F,$33,$30,$33,$31,$33,$32,$33,afEnd
+SonAni_Roll:	dc.b $FE,$38,$3C,$39,$3C,$3A,$3C,$3B,$3C,afEnd
 	even
-SonAni_Push:	dc.b $FD,$3A,$3B,$3C,$3D,afEnd,afEnd,afEnd,afEnd,afEnd
+SonAni_Push:	dc.b $FD,$43,$44,$45,$46,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
 SonAni_Wait:    
     dc.b $23,  1,  1,  1,  1,  1,  1,  1,  1,  1
-    dc.b   1,  1,  1,  3,  2,  2,  2,  3,  4,  afBack, 2
+    dc.b   1,  1,  1,  2,  3,  4,  5,  4,  5,  4,  5,  afBack, 2
 	even
-SonAni_Balance:	dc.b  $F,$54,$55,$56,$57,afEnd
+SonAni_Balance:	dc.b  $F,$59,$5A,$5B,$5C,afEnd
 	even
-SonAni_LookUp:	dc.b   5,  5,  6,  afBack, 1
+SonAni_LookUp:	dc.b   5,  6,  7,  afBack, 1
 	even
-SonAni_Duck:	dc.b   5,$3E,$3F,  afBack, 1
+SonAni_Duck:	dc.b   5,$47,$48,  afBack, 1
 	even
-SonAni_Spindash:dc.b   0,$34,$35,$34,$36,$34,$37,$34,$38,$34,$39,afEnd
+SonAni_Spindash:dc.b   0,$3D,$3E,$3D,$3F,$3D,$40,$3D,$41,$3D,$42,afEnd
 	even
-SonAni_Balance2:	dc.b  $F,$58,$59,$5A,$5B,afEnd
+SonAni_Balance2:	dc.b  $F,$5D,$5E,$5F,$60,afEnd
 	even
-SonAni_Stop:	dc.b   7,$5C,$5D,afEnd
+SonAni_Stop:	dc.b   7,$61,$62,afEnd
 	even
-SonAni_Float:	dc.b   7,$46,$47,$48,$49,$4A,$4B,$4C,$4D,afEnd
+SonAni_Float:	dc.b   7,$4D,$4E,$4F,$50,$51,$52,$53,$54,afEnd
 	even
-SonAni_Spring:	dc.b $2F,$4F,afChange, 0
+SonAni_Spring:	dc.b $2F,$56,afChange, 0
 	even
-SonAni_Hang:	dc.b   1,$42,$43,afEnd
+SonAni_Hang:	dc.b   1,$4B,$4C,afEnd
 	even
-SonAni_Hang2:	dc.b $13,$44,$45,afEnd
+SonAni_Bubble:	dc.b  $B,$55,$55, $C, $D,afChange, 0 ; breathe
 	even
-SonAni_Bubble:	dc.b  $B,$4E,$4E, $B, $C,afChange, 0 ; breathe
+SonAni_Drown:	dc.b $20,$58,afEnd
 	even
-SonAni_Drown:	dc.b $20,$51,afEnd
+SonAni_Death:	dc.b $20,$57,afEnd
 	even
-SonAni_Death:	dc.b $20,$50,afEnd
+SonAni_Hurt:	dc.b $40,$49,afEnd
 	even
-SonAni_Hurt:	dc.b $40,$40,afEnd
-	even
-SonAni_Slide:	dc.b   9,$40,$41,afEnd
+SonAni_Slide:	dc.b   9,$49,$4A,afEnd
 	even
 SonAni_Blank:	dc.b $77,  0,afChange, 0
 	even

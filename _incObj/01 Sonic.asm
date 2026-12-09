@@ -4,7 +4,7 @@
 ; ---------------------------------------------------------------------------
 
 SonicCDBalance = 1 ; 0 = S3K balance behavior, 1 = Sonic CD balance behavior
-WalkAnimSixFrames = 1 ; 0 = 8-frame stride, 1 = 6-frame stride
+WalkAnimSixFrames = 0 ; 0 = 8-frame stride, 1 = 6-frame stride
 
 ; ---------------------------------------------------------------------------
 son_maxspeed:		equ	$600				; Sonic's max speed
