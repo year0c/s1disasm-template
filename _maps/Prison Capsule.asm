@@ -1,4 +1,4 @@
-Map_3241: mappingsTable
+Map_1f48: mappingsTable
 	mappingsTableEntry.w	Map_Pri_internal_capsule
 	mappingsTableEntry.w	Map_Pri_internal_switch1
 	mappingsTableEntry.w	Map_Pri_internal_broken

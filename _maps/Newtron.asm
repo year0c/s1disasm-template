@@ -1,4 +1,4 @@
-Map_81d2: mappingsTable
+Map_a4ad: mappingsTable
 	mappingsTableEntry.w	Map_Newt_internal_newt_Trans
 	mappingsTableEntry.w	Map_Newt_internal_newt_Norm
 	mappingsTableEntry.w	Map_Newt_internal_newt_Fires
@@ -50,25 +50,25 @@ Map_Newt_internal_newt_Drop3_End
 Map_Newt_internal_newt_Fly1a:	spriteHeader
  spritePiece -$14, -8, 4, 2, $48, 0, 0, 0, 0
  spritePiece $C, -8, 1, 2, $50, 0, 0, 0, 0
- spritePiece $14, -2, 1, 1, $52, 0, 0, 1, 0
+ spritePiece $14, -2, 1, 1, $52, 0, 0, 0, 0
 Map_Newt_internal_newt_Fly1a_End
 
 Map_Newt_internal_newt_Fly1b:	spriteHeader
  spritePiece -$14, -8, 4, 2, $48, 0, 0, 0, 0
  spritePiece $C, -8, 1, 2, $50, 0, 0, 0, 0
- spritePiece $14, -2, 2, 1, $53, 0, 0, 1, 0
+ spritePiece $14, -2, 2, 1, $53, 0, 0, 0, 0
 Map_Newt_internal_newt_Fly1b_End
 
 Map_Newt_internal_newt_Fly2a:	spriteHeader
  spritePiece -$14, -8, 4, 2, $48, 0, 0, 0, 0
  spritePiece $C, -8, 1, 2, $50, 0, 0, 0, 0
- spritePiece $14, -2, 1, 1, $52, 0, 0, 2, 1
+ spritePiece $14, -2, 1, 1, $52, 0, 0, 1, 1
 Map_Newt_internal_newt_Fly2a_End
 
 Map_Newt_internal_newt_Fly2b:	spriteHeader
  spritePiece -$14, -8, 4, 2, $48, 0, 0, 0, 0
  spritePiece $C, -8, 1, 2, $50, 0, 0, 0, 0
- spritePiece $14, -2, 2, 1, $53, 0, 0, 2, 1
+ spritePiece $14, -2, 2, 1, $53, 0, 0, 1, 1
 Map_Newt_internal_newt_Fly2b_End
 
 Map_Newt_internal_newt_Blank:	spriteHeader

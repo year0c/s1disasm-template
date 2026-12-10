@@ -1,4 +1,4 @@
-Map_4a1b: mappingsTable
+Map_7ce9: mappingsTable
 	mappingsTableEntry.w	Map_Chop_internal_mouthshut
 	mappingsTableEntry.w	Map_Chop_internal_mouthopen
 

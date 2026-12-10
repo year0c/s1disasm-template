@@ -1,4 +1,4 @@
-Map_0a19: mappingsTable
+Map_8967: mappingsTable
 	mappingsTableEntry.w	Map_Monitor_internal_static0
 	mappingsTableEntry.w	Map_Monitor_internal_static1
 	mappingsTableEntry.w	Map_Monitor_internal_eggman
@@ -16,7 +16,7 @@ Map_Monitor_internal_static0:	spriteHeader
 Map_Monitor_internal_static0_End
 
 Map_Monitor_internal_static1:	spriteHeader
- spritePiece -8, -$B, 2, 2, $10, 0, 0, 0, 0
+ spritePiece -8, -$B, 2, 2, $10, 1, 0, 0, 0
  spritePiece -$10, -$11, 4, 4, 0, 0, 0, 0, 0
 Map_Monitor_internal_static1_End
 

@@ -1,4 +1,4 @@
-Map_51fa: mappingsTable
+Map_ecb7: mappingsTable
 	mappingsTableEntry.w	Map_Moto_internal_moto1
 	mappingsTableEntry.w	Map_Moto_internal_moto2
 	mappingsTableEntry.w	Map_Moto_internal_moto3

@@ -1,4 +1,4 @@
-Map_5c31: mappingsTable
+Map_82b9: mappingsTable
 	mappingsTableEntry.w	Map_Spike_internal_upright_3
 	mappingsTableEntry.w	Map_Spike_internal_sideways_3
 	mappingsTableEntry.w	Map_Spike_internal_upright_1
