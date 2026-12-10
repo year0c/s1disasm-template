@@ -499,6 +499,30 @@
                     }
                 },
                 {
+                    "format": "Sonic 1.js",
+                    "name": "Points",
+                    "palettes": [],
+                    "art": {
+                        "path": "../artunc/Points.unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/Points.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "../_maps/Points - DPLC.asm",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
                     "name": "Shield/Invincibility",
                     "children": [
                         {
@@ -565,7 +589,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
@@ -641,7 +665,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
@@ -853,7 +877,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 }
             ],
@@ -1354,7 +1378,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": true,
+            "expanded": false,
             "config": {}
         },
         {
@@ -3811,7 +3835,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/HUD.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -3844,7 +3868,7 @@
                             ],
                             "art": {
                                 "path": "../artkospm/HUD - Life Counter Icon.kospm",
-                                "compression": "Nemesis",
+                                "compression": "KosinskiPlus-M",
                                 "offset": 0,
                                 "extra": [],
                                 "paletteLine": 0
@@ -3955,12 +3979,12 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -4179,7 +4203,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
@@ -4217,7 +4241,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
