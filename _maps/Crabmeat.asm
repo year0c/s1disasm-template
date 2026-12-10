@@ -1,4 +1,4 @@
-Map_de6c: mappingsTable
+Map_7b51: mappingsTable
 	mappingsTableEntry.w	Map_Crab_internal_stand
 	mappingsTableEntry.w	Map_Crab_internal_walk
 	mappingsTableEntry.w	Map_Crab_internal_slope1

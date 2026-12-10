@@ -56,8 +56,11 @@ SonAni_Roll:	dc.b $FE,$38,$3C,$39,$3C,$3A,$3C,$3B,$3C,afEnd
 SonAni_Push:	dc.b $FD,$43,$44,$45,$46,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
 SonAni_Wait:    
-    dc.b $23,  1,  1,  1,  1,  1,  1,  1,  1,  1
-    dc.b   1,  1,  1,  2,  3,  4,  5,  4,  5,  4,  5,  afBack, 2
+    dc.b   5,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1
+	dc.b   1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  2
+	dc.b   3,  3,  3,  3,  3,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5
+	dc.b   5,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5,  5
+    dc.b   afBack, 6
 	even
 SonAni_Balance:	dc.b  $F,$59,$5A,$5B,$5C,afEnd
 	even
