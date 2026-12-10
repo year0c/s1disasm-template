@@ -175,8 +175,8 @@ Orb_CircleSpikeball: ; Routine 6
 ; ---------------------------------------------------------------------------
 
 .circleBalls:
-		move.b	obAngle(a0),d0				; get current spikeball angle as input for CalcSine
-		jsr	(CalcSine).l				; get sine and cosine from angle
+		move.b	obAngle(a0),d0				; get current spikeball angle as input for CalcSineCosine
+		jsr	(CalcSineCosine).l				; get sine and cosine from angle
 		asr.w	#4,d1					; adjust radius for cosine part
 		add.w	obX(a1),d1				; add parent's X-position
 		move.w	d1,obX(a0)				; set result as new X-position for spikeball

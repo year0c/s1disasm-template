@@ -195,7 +195,7 @@ LGrass_Burnable:
 
 	.updateY:
 		move.b	d0,lgrass_nudge(a0)			; update current nudge value
-		jsr	(CalcSine).l				; convert it into a sine for smooth movement
+		jsr	(CalcSineCosine).l				; convert it into a sine for smooth movement
 		lsr.w	#4,d0					; divide sine result by $10
 		move.w	d0,d1					; copy result for later
 		add.w	lgrass_origY(a0),d0			; get initial platform Y-position

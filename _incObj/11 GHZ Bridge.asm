@@ -223,7 +223,7 @@ Bri_MoveSonic:
 
 Bri_Bend:
 		move.b	bridge_nudge(a0),d0			; get current bridge nudge value (0-$40)
-		bsr.w	CalcSine				; convert it into a sine for smooth movement
+		bsr.w	CalcSineCosine				; convert it into a sine for smooth movement
 		move.w	d0,d4					; backup sine result for later
 
 		lea	(Bri_Data_Align).l,a4			; load values used to align logs to the left/right of the one being stood on

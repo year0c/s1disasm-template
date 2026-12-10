@@ -179,7 +179,7 @@ SonicSS_AngleSpeed:
 		addi.b	#$20,d0					; rotate angle by 45 degrees clockwise
 		andi.b	#$C0,d0					; snap angle to nearest multiple of 90 degrees
 		neg.b	d0					; negate for sine calculation
-		jsr	(CalcSine).l				; get sine and cosine values based on angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values based on angle
 		muls.w	obInertia(a0),d1			; multiply cosine value by current ground speed
 		add.l	d1,obX(a0)				; add delta to X-velocity
 		muls.w	obInertia(a0),d0			; multiply sine value by current ground speed
@@ -300,7 +300,7 @@ SonicSS_Jump:
 		andi.b	#$FC,d0					; snap to nearest multiple of 4 to match stage rotation
 		neg.b	d0					; negate for sine calculation
 		subi.b	#$40,d0					; rotate it perpendicularly for jump trajectory
-		jsr	(CalcSine).l				; get sine and cosine values based on angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values based on angle
 		muls.w	#sonss_jumpspeed,d1			; apply jump force to the cosine angle
 		asr.l	#8,d1					; shift result to lower word
 		move.w	d1,obVelX(a0)				; set result as new X speed
@@ -444,7 +444,7 @@ SonicSS_Fall:
 		move.l	obX(a0),d3				; get Sonic's current X position
 		move.b	(v_ssangle).w,d0			; get current angle of the special stage rotation
 		andi.b	#$FC,d0					; snap to nearest multiple of 4 to match stage rotation
-		jsr	(CalcSine).l				; get sine and cosine values based on angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values based on angle
 
 		move.w	obVelX(a0),d4				; get Sonic's current X velocity
 		ext.l	d4					; extend X velocity to longword
@@ -796,8 +796,8 @@ SonicSS_ChkBumper:
 
 		sub.w	obX(a0),d1				; subtract Sonic's X-pos from bumper X coordinate
 		sub.w	obY(a0),d2				; subtract Sonic's Y-pos from bumper Y coordinate
-		jsr	(CalcAngle).l				; calculate the angle of Sonic to target - atan2 of (dx,dy)
-		jsr	(CalcSine).l				; calculate the sine (d0=Y-part) and cosine (d1=X-part) of the input angle in d0
+		jsr	(CalcArcTan).l				; calculate the angle of Sonic to target - atan2 of (dx,dy)
+		jsr	(CalcSineCosine).l				; calculate the sine (d0=Y-part) and cosine (d1=X-part) of the input angle in d0
 		muls.w	#-$700,d1				; multiply X-speed by bumper force
 		asr.l	#8,d1					; move result to lower word
 		move.w	d1,obVelX(a0)				; set final result to Sonic's X-speed

@@ -99,7 +99,7 @@ BossMarble_ShipIndex:
 BMZ_ShipStart:
 		move.b	BossMarble_SineCounter(a0),d0
 		addq.b	#2,BossMarble_SineCounter(a0)		; increment sine counter by 2 (to iterate through the sine table)
-		jsr	(CalcSine).l				; unlike GHZ, this starts at 2 instead of 0
+		jsr	(CalcSineCosine).l				; unlike GHZ, this starts at 2 instead of 0
 		asr.w	#2,d0					; shift right by 2 bits (divide by 4), keeping signed number status
 		move.w	d0,obVelY(a0)				; offset Y position with sine value
 		move.w	#-$100,obVelX(a0)			; set initial X speed (moving to the left)

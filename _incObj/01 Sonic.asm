@@ -619,7 +619,7 @@ Sonic_CheckDpadLetGo:
 ; loc_12FEE:
 Sonic_AngleSpeed:
 		move.b	obAngle(a0),d0				; get Sonic's current angle in relation to the floor
-		jsr	(CalcSine).l				; get sine and cosine values based on angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values based on angle
 		muls.w	obInertia(a0),d1			; multiply cosine value by current ground speed
 		asr.l	#8,d1					; shift result up a byte
 		move.w	d1,obVelX(a0)				; set new X-velocity
@@ -949,7 +949,7 @@ Sonic_AngledRollSpeed:
 .regularpos:
 	endif
 		move.b	obAngle(a0),d0				; get Sonic's current angle in relation to the floor
-		jsr	(CalcSine).l				; get sine and cosine values for the angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values for the angle
 		muls.w	obInertia(a0),d0			; multiply angle sine by ground speed
 		asr.l	#8,d0					; shift result one byte down
 
@@ -1331,7 +1331,7 @@ Sonic_Jump:
 .notunderwater:
         moveq   #-$40,d0
         add.b   obAngle(a0),d0
-        jsr     (CalcSine).l
+        jsr     (CalcSineCosine).l
         muls.w  d2,d1
         asr.l   #8,d1
         add.w   d1,obVelX(a0)             ; make Sonic jump (in X)
@@ -1428,7 +1428,7 @@ Sonic_SlopeResistWalk:
 		bhs.s	.return					; if no, don't do slope resist
 
 		move.b	obAngle(a0),d0				; get Sonic's current angle
-		jsr	(CalcSine).l				; get sine and cosine values for angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values for angle
 		muls.w	#$20,d0					; multiply by resist force while walking
 		asr.l	#8,d0					; shift down a byte
 
@@ -1466,7 +1466,7 @@ Sonic_SlopeResistRoll:
 		bhs.s	.return					; if no, don't do slope resist
 
 		move.b	obAngle(a0),d0				; get Sonic's current angled
-		jsr	(CalcSine).l				; get sine and cosine values for angle
+		jsr	(CalcSineCosine).l				; get sine and cosine values for angle
 		muls.w	#$50,d0					; multiply by resist force while rolling (2.5x larger than walking)
 		asr.l	#8,d0					; shift down a byte
 

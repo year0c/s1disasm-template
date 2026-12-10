@@ -104,7 +104,7 @@ BBall_Type2_Circling:
 		add.w	d0,obAngle(a0)				; add speed to current angle
 
 		move.b	obAngle(a0),d0				; get current angle
-		jsr	(CalcSine).l				; calculate sine and cosine for current angle
+		jsr	(CalcSineCosine).l				; calculate sine and cosine for current angle
 		move.w	bball_origY(a0),d2			; get initial X-position
 		move.w	bball_origX(a0),d3			; get initial Y-position
 

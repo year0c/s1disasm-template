@@ -195,7 +195,7 @@ ECha_Move:	; Routine 2
 		move.w	echa_angle(a0),d0			; get current emerald angle increment value
 		add.w	d0,obAngle(a0)				; add to current angle to make emeralds spin even faster
 		move.b	obAngle(a0),d0				; get new angle
-		jsr	(CalcSine).l				; calculate sine and cosine values for this angle
+		jsr	(CalcSineCosine).l				; calculate sine and cosine values for this angle
 		moveq	#0,d4					; clear d4
 		move.b	echa_radius(a0),d4			; get current radius value
 		muls.w	d4,d1					; multiply cosine part by radius to widen it

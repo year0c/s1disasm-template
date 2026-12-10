@@ -98,7 +98,7 @@ Tele_PreBump:	; Routine 4
 		lea	(v_player).w,a1				; load Sonic player object
 		move.b	tele_prebump(a0),d0			; get current bump value
 		addq.b	#2,tele_prebump(a0)			; increment bump value
-		jsr	(CalcSine).l				; get sine for current bump value
+		jsr	(CalcSineCosine).l				; get sine for current bump value
 		asr.w	#5,d0					; divide sine result by $20
 		move.w	obY(a0),d2				; get teleporter entrance Y-position
 		sub.w	d0,d2					; subtract adjusted sine result

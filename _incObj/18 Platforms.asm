@@ -113,7 +113,7 @@ Plat_StoodOn:	; Routine 4
 
 Plat_Nudge:
 		move.b	plat_nudge(a0),d0			; get current platform nudge value (0-$40)
-		bsr.w	CalcSine				; convert it into a sine for smooth movement
+		bsr.w	CalcSineCosine				; convert it into a sine for smooth movement
 		move.w	#$400,d1				; depress by at most 4px
 		muls.w	d1,d0					; multiply sine value by amplitude
 		swap	d0					; use upper word of multiplication result

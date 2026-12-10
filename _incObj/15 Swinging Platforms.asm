@@ -238,7 +238,7 @@ GBall_Move:
 
 ; Swing_Move2:
 Swing_UpdateSwingPosition:
-		bsr.w	CalcSine				; calculate sine and cosine values for current swing angle in d0
+		bsr.w	CalcSineCosine				; calculate sine and cosine values for current swing angle in d0
 		move.w	swing_origY(a0),d2			; get initial platform Y-position
 		move.w	swing_origX(a0),d3			; get initial platform X-position
 

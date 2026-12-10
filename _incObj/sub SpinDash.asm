@@ -59,7 +59,7 @@ Sonic_ReleaseSpindash:
 
 		; Set new velocties immediately
 		move.b	obAngle(a0),d0				; get Sonic's current floor angle
-		jsr	(CalcSine).l				; calculate the sine and cosine
+		jsr	(CalcSineCosine).l				; calculate the sine and cosine
 		muls.w	obInertia(a0),d1			; multiply sine by release speed
 		asr.l	#8,d1					; divide by $100
 		move.w	d1,obVelX(a0)				; set new X velocity

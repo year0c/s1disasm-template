@@ -141,7 +141,7 @@ BSLZ_ShipUpdate:
 		bsr.w	BossMove
 		move.b	BossStarLight_SineCounter(a0),d0
 		addq.b	#2,BossStarLight_SineCounter(a0) 	; increment sine counter by 2 (to iterate through the sine table)
-		jsr	(CalcSine).l 				; unlike GHZ, this starts at 2 instead of 0
+		jsr	(CalcSineCosine).l 				; unlike GHZ, this starts at 2 instead of 0
 		asr.w	#6,d0 					; shift right 6 bits (divide by 64), keeping signed number status
 		add.w	obBossY(a0),d0 				; offset Y position with sine value
 		move.w	d0,obY(a0) 				; set the Y to the "bob" that was calculated

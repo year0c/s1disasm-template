@@ -33,8 +33,8 @@ Bump_Hit:	; Routine 2
 		move.w	obY(a0),d2				; get Sonic's Y-position
 		sub.w	obX(a1),d1				; find difference to bumper's X-position
 		sub.w	obY(a1),d2				; find difference to bumper'S Y-position
-		jsr	(CalcAngle).l				; calculate angle Sonic hit the bumper at
-		jsr	(CalcSine).l				; convert angle to sine and cosine
+		jsr	(CalcArcTan).l				; calculate angle Sonic hit the bumper at
+		jsr	(CalcSineCosine).l				; convert angle to sine and cosine
 		muls.w	#-$700,d1				; multiply by bounce force
 		asr.l	#8,d1					; shift result down a byte
 		move.w	d1,obVelX(a1)				; bounce Sonic away horizontally

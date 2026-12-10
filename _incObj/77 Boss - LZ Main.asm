@@ -230,7 +230,7 @@ BLZ_ShipMove3:
 		bset	#status_xflip_bit,obStatus(a0)		; make Eggman face to the right
 		addq.b	#2,BossLabyrinth_SineCounter(a0)	; increment sine counter
 		move.b	BossLabyrinth_SineCounter(a0),d0	; copy and go to calculate vertical bob
-		jsr	(CalcSine).l
+		jsr	(CalcSineCosine).l
 		tst.w	d1					; check cosine sign
 		bpl.s	.trackDistance				; if positive, we are moving to the right
 		bclr	#status_xflip_bit,obStatus(a0)		; if negative, we are moving to the left, so make Eggman face left
@@ -438,7 +438,7 @@ BossLabyrinth_FlameMain:; Routine 6
 	; The normal flame animation never gets played here since they forgot to add a label for the horizontal movement check.
 	; So the boss branches and skips the last check, causing an invisible flame.
 	; This very simple bugfix restores the flame's visibility when starting the fight and ending the fight.
-	; The flame WILL NOT show up during the climb as Eggman writes to obX using the CalcSine subroutine to move (sine to move, cosine to check direction), rather than adjusting obVelX to move.
+	; The flame WILL NOT show up during the climb as Eggman writes to obX using the CalcSineCosine subroutine to move (sine to move, cosine to check direction), rather than adjusting obVelX to move.
 	; It is ambiguous whether the flame was intended to show up or not during that part and it would require a large rewrite.
 	; This however definitely was a basic mistake as without the bugfix and additional label, that code never gets executed at all.
 		bne.s	.checkMove				; if not, branch

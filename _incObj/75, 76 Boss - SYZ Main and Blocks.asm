@@ -102,13 +102,13 @@ BossSpringYard_ShipIndex:
 BSYZ_ShipStart:
 		move.w	#-$100,obVelX(a0)			; start moving to the left
 		cmpi.w	#boss_syz_x+$138,obBossX(a0)		; have we reached our left bound?
-		bhs.s	BSYZ_CalcSine				; no, keep moving
+		bhs.s	BSYZ_CalcSineCosine				; no, keep moving
 		addq.b	#2,ob2ndRout(a0)			; advance object routine index, so now we go to ShipMove
 ; loc_191DE:
-BSYZ_CalcSine:
+BSYZ_CalcSineCosine:
 		move.b	BossSpringYard_SineCounter(a0),d0
 		addq.b	#2,BossSpringYard_SineCounter(a0)	; increment sine counter by 2 (to iterate through the sine table)
-		jsr	(CalcSine).l				; unlike GHZ, this starts at 2 instead of 0
+		jsr	(CalcSineCosine).l				; unlike GHZ, this starts at 2 instead of 0
 		asr.w	#2,d0					; shift right 2 bits (divide by 4), keeping signed number status
 		move.w	d0,obVelY(a0)				; set the Y to the "bob" that was calculated
 ; ============================================================================
@@ -223,7 +223,7 @@ BSYZ_ShipMove:
 
 ; loc_192E8:
 .exit:
-		bra.w	BSYZ_CalcSine
+		bra.w	BSYZ_CalcSineCosine
 ; ===========================================================================
 
 ; loc_192EC:
@@ -524,7 +524,7 @@ BSYZ_Escape:
 ; loc_19512
 .flee:
 		bsr.w	BossMove
-		bra.w	BSYZ_CalcSine
+		bra.w	BSYZ_CalcSineCosine
 ; ===========================================================================
 
 BossSpringYard_ShipDelete:

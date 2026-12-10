@@ -217,7 +217,7 @@ LBlk_Nudge:
 
 	.updateYPosition:
 		move.b	lblk_nudge(a0),d0			; get current nudge Y-offset
-		jsr	(CalcSine).l				; calculate sine for nudge offset
+		jsr	(CalcSineCosine).l				; calculate sine for nudge offset
 		move.w	#$400,d1				; set nudge force
 		muls.w	d1,d0					; multiply sine result by nudge force
 		swap	d0					; divide by $10000

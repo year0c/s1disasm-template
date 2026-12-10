@@ -168,7 +168,7 @@ TCha_JuggleEmeralds: ; Routine 2
 		move.b	obDelayAni(a0),obTimeFrame(a0)		; reset delay for emerald to rest in Eggman's hand
 
 .juggleRadius:
-		jsr	(CalcSine).l				; current angle around the circle; d0 = sin(angle), d1 = cos(angle)
+		jsr	(CalcSineCosine).l				; current angle around the circle; d0 = sin(angle), d1 = cos(angle)
 		moveq	#0,d4					; clear d4 for juggle radius
 		move.b	tcha_radius(a0),d4			; get current circle radius (fixed to $1C in this case)
 		muls.w	d4,d1					; X-offset = cos(angle) * radius

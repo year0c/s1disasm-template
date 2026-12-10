@@ -273,7 +273,7 @@ SS_BGAnimate:
 
 SS_BGWobbleLoop:
 		move.w	2(a3),d0				; get next value from buffer
-		bsr.w	CalcSine				; convert to sine
+		bsr.w	CalcSineCosine				; convert to sine
 		moveq	#0,d2
 		move.b	(a1)+,d2				; read 1st byte
 		muls.w	d2,d0					; multiply by sine

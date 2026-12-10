@@ -127,7 +127,7 @@ Lamp_Twirl:	; Routine 6
 		move.b	obAngle(a0),d0				; load current twirl angle
 		subi.b	#$10,obAngle(a0)			; increase angle to make object twirl
 		subi.b	#$40,d0					; rotate angle by 90 degrees counterclockwise
-		jsr	(CalcSine).l				; get sine and cosine for angle
+		jsr	(CalcSineCosine).l				; get sine and cosine for angle
 		muls.w	#$C00,d1				; multiply cosine to increase radius
 		swap	d1					; use upper word from multiplication result
 		add.w	lamp_origX(a0),d1			; add lamppost base's X-position

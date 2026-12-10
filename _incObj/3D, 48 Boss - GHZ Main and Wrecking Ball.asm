@@ -98,7 +98,7 @@ BGHZ_ShipStart:
 ; loc_177E6:
 BGHZ_ShipUpdate:
 		move.b	BGHZ_SineCounter(a0),d0 		; set up some scratch RAM for a sine counter
-		jsr	(CalcSine).l 				; result gets put into d0
+		jsr	(CalcSineCosine).l 				; result gets put into d0
 		asr.w	#6,d0 					; shift right 6 bits (divide by 64), keeping signed number status
 		add.w	obBossY(a0),d0 				; offset Y position with sine value
 		move.w	d0,obY(a0) 				; set the Y to the "bob" that was calculated

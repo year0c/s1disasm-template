@@ -131,7 +131,7 @@ Sball_Twirl:
 		add.w	d0,obAngle(a0)				; add it to current twirling angle
 
 		move.b	obAngle(a0),d0				; get new angle
-		jsr	(CalcSine).l				; calculate sine and cosine for current angle
+		jsr	(CalcSineCosine).l				; calculate sine and cosine for current angle
 		move.w	sball_origY(a0),d2			; get initial Y-position
 		move.w	sball_origX(a0),d3			; get initial X-position
 		lea	sball_children(a0),a2			; load child RAM index array
