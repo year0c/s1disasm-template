@@ -1,4 +1,4 @@
-Map_105a: mappingsTable
+Map_0a19: mappingsTable
 	mappingsTableEntry.w	Map_Monitor_internal_static0
 	mappingsTableEntry.w	Map_Monitor_internal_static1
 	mappingsTableEntry.w	Map_Monitor_internal_eggman

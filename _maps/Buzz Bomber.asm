@@ -1,4 +1,4 @@
-Map_49c5: mappingsTable
+Map_95b1: mappingsTable
 	mappingsTableEntry.w	Map_Buzz_internal_Fly1
 	mappingsTableEntry.w	Map_Buzz_internal_Fly2
 	mappingsTableEntry.w	Map_Buzz_internal_Fly3

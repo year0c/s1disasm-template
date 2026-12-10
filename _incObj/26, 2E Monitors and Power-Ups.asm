@@ -18,18 +18,12 @@ Mon_Index:	dc.w Mon_Main-Mon_Index				; 0 - init
 
 Mon_Main:	; Routine 0
 	if FixBugs
-		; Convert monitors with invalid subtypes (above 8) into solid barriers,
-		; preserving the subtype as width and height setting for the barrier.
-		; SBZ2 has a handful of these broken monitors hidden in walls, all
-		; of which match to properly sized invisible solid barriers, likely
-		; originating from improper data conversion late into development.
-
-		; If you have replaced the SBZ2 object data with its fixed version,
-		; this fix is not necessary.
-		cmpi.b	#8,obSubtype(a0)			; is monitor subtype valid? i.e. no higher than goggles monitor (ID 8)
-		bls.s	.valid					; if yes, branch
-		move.b	#id_Invisibarrier,obID(a0)		; otherwise, convert this monitor to an invisible solid barrier
-		jmp	(Invisibarrier).l			; execute barrier logic
+		; Convert invalid monitor subtypes (above 7) into solid barriers.
+		cmpi.b	#8-1,obSubtype(a0)
+		bls.s	.valid
+.invalid:
+		move.b	#id_Invisibarrier,obID(a0)
+		jmp	(Invisibarrier).l
 .valid:
 	endif
 
@@ -47,7 +41,7 @@ Mon_Main:	; Routine 0
 		beq.s	.notbroken				; if not, branch
 
 		move.b	#8,obRoutine(a0)			; run "Mon_Display" routine
-		move.b	#$B,obFrame(a0)				; use broken monitor frame
+		move.b	#$A,obFrame(a0)				; use broken monitor frame
 		rts						; only start displaying next frame
 ; ===========================================================================
 
@@ -191,7 +185,7 @@ Mon_RememberBroken:
 		bset	#0,(a2)
 .broken:
 
-		move.b	#9,obAnim(a0)				; set monitor animation to broken
+		move.b	#8,obAnim(a0)				; set monitor animation to broken
 		bra.w	DisplaySprite				; keep displaying broken monitor
 
 
@@ -222,9 +216,9 @@ Pow_Main:	; Routine 0
 
 		; Raw Mappings: Set mappings pointer to point directly to the icon sprite piece
 		moveq	#0,d0					; clear d0
-		move.b	obAnim(a0),d0				; get monitor subtype
-		addq.b	#2,d0					; skip over the two extra static frames
-		move.b	d0,obFrame(a0)				; set frame (redundant for raw mappings)
+		move.b	obAnim(a0),d0
+		addq.b	#2,d0					; subtype 0 -> mapping frame 2
+		move.b	d0,obFrame(a0)
 		movea.l	#Map_Monitor,a1				; load monitor mappings
 		add.b	d0,d0					; double frame ID for word-based indexing
 		adda.w	(a1,d0.w),a1				; go to relevant mapping for monitor type
@@ -245,7 +239,7 @@ Pow_Checks:
 		move.b	obAnim(a0),d0				; get animation ID to use as check for the monitor type
 
 Pow_ChkEggman:
-		cmpi.b	#1,d0					; does monitor contain Eggman?
+		cmpi.b	#1-1,d0					; does monitor contain Eggman?
 		bne.s	Pow_ChkSonic				; if not, branch
 	if FixBugs
 		; Fix the Eggman monitor
@@ -258,7 +252,7 @@ Pow_ChkEggman:
 ; ===========================================================================
 
 Pow_ChkSonic:
-		cmpi.b	#2,d0					; does monitor contain Sonic?
+		cmpi.b	#2-1,d0					; does monitor contain Sonic?
 		bne.s	Pow_ChkShoes				; if not, branch
 
 ExtraLife:
@@ -269,7 +263,7 @@ ExtraLife:
 ; ===========================================================================
 
 Pow_ChkShoes:
-		cmpi.b	#3,d0					; does monitor contain speed shoes?
+		cmpi.b	#3-1,d0					; does monitor contain speed shoes?
 		bne.s	Pow_ChkShield				; if not, branch
 
 		move.b	#1,(v_shoes).w				; set speed shoes flag (used for reverting when time ran out)
@@ -299,7 +293,7 @@ Pow_ChkShoes:
 ; ===========================================================================
 
 Pow_ChkShield:
-		cmpi.b	#4,d0					; does monitor contain a shield?
+		cmpi.b	#4-1,d0					; does monitor contain a shield?
 		bne.s	Pow_ChkInvinc				; if not, branch
 
 		move.b	#1,(v_shield).w				; give Sonic a shield
@@ -309,7 +303,7 @@ Pow_ChkShield:
 ; ===========================================================================
 
 Pow_ChkInvinc:
-		cmpi.b	#5,d0					; does monitor contain invincibility?
+		cmpi.b	#5-1,d0					; does monitor contain invincibility?
 		bne.s	Pow_ChkRings				; if not, branch
 
 		move.b	#1,(v_invinc).w				; make Sonic invincible
@@ -331,7 +325,7 @@ Pow_NoMusic:
 ; ===========================================================================
 
 Pow_ChkRings:
-		cmpi.b	#6,d0					; does monitor contain 10 rings?
+		cmpi.b	#6-1,d0					; does monitor contain 10 rings?
 		bne.s	Pow_ChkS				; if not, branch
 
 		addi.w	#10,(v_rings).w				; add 10 rings to the number of rings you have
@@ -362,7 +356,7 @@ Pow_RingSound:
 ; ===========================================================================
 
 Pow_ChkS:
-		cmpi.b	#7,d0					; does monitor contain 'S'?
+		cmpi.b	#7-1,d0					; does monitor contain 'S'?
 		bne.s	Pow_ChkGoggles				; if not, branch
 		nop						; 'S' does nothing by default
 ; ===========================================================================
@@ -383,7 +377,7 @@ Pow_Delete:	; Routine 4
 	if FixBugs
 		; Avoid returning to PowerUp to prevent display-and-delete
 		; and double-delete bugs.
-		bmi.s	.return					; if time remains, branch
+		bpl.s	.return					; if time remains, branch
 		addq.l	#4,sp					; tamper return value to not return to PowerUp
 		bra.w	DeleteObject				; delete icon object
 	else

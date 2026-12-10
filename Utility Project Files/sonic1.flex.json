@@ -565,7 +565,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {
@@ -641,7 +641,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": false,
+                    "expanded": true,
                     "config": {}
                 },
                 {
@@ -1167,6 +1167,35 @@
                     }
                 },
                 {
+                    "format": "Sonic 1.js",
+                    "name": "Sunflower (Flex2)",
+                    "palettes": [
+                        {
+                            "path": "../palette/Green Hill Zone.bin",
+                            "length": 3
+                        }
+                    ],
+                    "art": {
+                        "path": "../artunc/GHZ Flower Large.unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "paletteLine": 0,
+                        "extra": []
+                    },
+                    "mappings": {
+                        "path": "../_maps/Sunflower.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true
+                    }
+                },
+                {
                     "name": "Buzz Bomber (Badnik)",
                     "palettes": [
                         {
@@ -1325,7 +1354,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -3595,7 +3624,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -4742,7 +4771,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         }
     ]
