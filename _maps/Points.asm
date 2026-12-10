@@ -1,4 +1,4 @@
-Map_bd31: mappingsTable
+Map_9438: mappingsTable
 	mappingsTableEntry.w	Map_Poi_internal_points_100
 	mappingsTableEntry.w	Map_Poi_internal_points_200
 	mappingsTableEntry.w	Map_Poi_internal_points_500

@@ -1,4 +1,4 @@
-DPLC_3171: mappingsTable
+DPLC_3803: mappingsTable
 	mappingsTableEntry.w	PointsDynPLC_internal_points_10
 	mappingsTableEntry.w	PointsDynPLC_internal_points_20
 	mappingsTableEntry.w	PointsDynPLC_internal_points_50
@@ -8,17 +8,17 @@ DPLC_3171: mappingsTable
 	mappingsTableEntry.w	PointsDynPLC_internal_points_10
 
 PointsDynPLC_internal_points_10:	dplcHeader
- dplcEntry 2, 2
+ dplcEntry 2, 0
 PointsDynPLC_internal_points_10_End
 
 PointsDynPLC_internal_points_20:	dplcHeader
+ dplcEntry 1, 2
  dplcEntry 1, 1
- dplcEntry 1, 3
 PointsDynPLC_internal_points_20_End
 
 PointsDynPLC_internal_points_50:	dplcHeader
- dplcEntry 1, 0
  dplcEntry 1, 3
+ dplcEntry 1, 1
 PointsDynPLC_internal_points_50_End
 
 	even
