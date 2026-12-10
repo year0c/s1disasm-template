@@ -1,4 +1,4 @@
-Map_1c53: mappingsTable
+Map_7f57: mappingsTable
 	mappingsTableEntry.w	Map_Ring_internal_sparkle1
 	mappingsTableEntry.w	Map_Ring_internal_sparkle2
 	mappingsTableEntry.w	Map_Ring_internal_sparkle3

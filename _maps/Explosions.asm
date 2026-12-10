@@ -1,13 +1,13 @@
-Map_4065: mappingsTable
-	mappingsTableEntry.w	Map_4065_0
+Map_6602: mappingsTable
+	mappingsTableEntry.w	Map_6602_0
 	mappingsTableEntry.w	Map_ExplodeItem_explode1
 	mappingsTableEntry.w	Map_ExplodeItem_explode2
 	mappingsTableEntry.w	Map_ExplodeItem_explode3
 	mappingsTableEntry.w	Map_ExplodeItem_explode4
 
-Map_4065_0:	spriteHeader
+Map_6602_0:	spriteHeader
  spritePiece -8, -8, 2, 2, 0, 0, 0, 1, 0
-Map_4065_0_End
+Map_6602_0_End
 
 Map_ExplodeItem_explode1:	spriteHeader
  spritePiece -$10, -$10, 4, 4, 4, 0, 0, 1, 0
