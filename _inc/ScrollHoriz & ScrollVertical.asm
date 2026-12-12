@@ -80,13 +80,17 @@ SH_MoveCameraRight:
 		blo.s	.moveRight				; if yes, branch
 		move.w	#16,d0					; set to 16 if greater
 
-	; SH_Ahead16:
-	.moveRight:
-		add.w	(v_screenposx).w,d0			; add current camera position to Sonic's X-offset
+    .moveRight:
+        ext.l   d0
+        moveq   #0,d2
+        move.w  (v_screenposx).w,d2
+        add.l   d2,d0
 
-		cmp.w	(v_limitright2).w,d0			; is camera past the right level boundary?
-		blt.s	SH_SetScreen				; if not, branch
-		move.w	(v_limitright2).w,d0			; limit camera X-position to right boundary
+        moveq   #0,d1
+        move.w  (v_limitright2).w,d1
+        cmp.l   d1,d0
+        blt.s   SH_SetScreen
+        move.l  d1,d0
 
 ; loc_65E4:
 SH_SetScreen:
@@ -108,14 +112,18 @@ SH_MoveCameraLeft:
 		move.w	#-16,d0					; set to -16 if lower
 	endif
 
-	; SH_Behind16:
 	.moveLeft:
-		add.w	(v_screenposx).w,d0			; add current camera position to Sonic's X-offset
+        ext.l   d0
+        moveq   #0,d2
+        move.w  (v_screenposx).w,d2
+        add.l   d2,d0
 
-		cmp.w	(v_limitleft2).w,d0			; is camera before the left level boundary?
-		bgt.s	SH_SetScreen				; if not, branch
-		move.w	(v_limitleft2).w,d0			; limit camera X-position to left boundary
-		bra.s	SH_SetScreen				; set new position and calculate scroll difference
+        moveq   #0,d1
+        move.w  (v_limitleft2).w,d1
+        cmp.l   d1,d0
+        bgt.s   SH_SetScreen
+        move.l  d1,d0
+        bra.s   SH_SetScreen
 ; End of function ScrollHoriz
 ; ===========================================================================
 

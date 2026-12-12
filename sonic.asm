@@ -3741,6 +3741,7 @@ Demo_EndGHZ2:	include	"demodata/Ending - GHZ2.asm"
 
 ; ===========================================================================
 ; >>> Various level objects
+        include	"_incObj/04 Speed Booster.asm"
 		include	"_incObj/11 GHZ Bridge.asm"
 		include	"_incObj/15 Swinging Platforms.asm" ; includes "MvSonicOnPtfm" subroutine
 		include	"_incObj/17 GHZ Spiked Pole Helix.asm"

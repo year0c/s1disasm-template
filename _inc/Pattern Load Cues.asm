@@ -120,6 +120,7 @@ PLC_GHZ:	plcheader
 		plcm	KosPM_Spikes,	ArtTile_Spikes			; spikes
 		plcm	KosPM_HSpring,	ArtTile_Spring_Horizontal	; horizontal spring
 		plcm	KosPM_VSpring,	ArtTile_Spring_Vertical		; vertical spring
+        plcm    KosPM_SpeedBooster, ArtTile_SpeedBooster    ; speed booster
 PLC_GHZ_end:
 
 PLC_GHZ2:	plcheader
