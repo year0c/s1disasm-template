@@ -741,17 +741,21 @@ GetBlockData_2:
 		add.w	4(a3),d4				; add Screen Y position
 		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
 
-		; S3K layout lookup: row pointer table starts at $08
-		move.w	d4,d3
-		lsr.w	#5,d3
-		andi.w	#v_lvllayout_row_index_mask,d3	; byte offset in row-pointer table
-		move.w	8(a4,d3.w),d0			; row pointer
+		; Turn Y coordinate into index into level layout
+		move.w	d4,d3					; copy X position to d3
+		andi.w	#$780,d3				; MJ: get within 780 (Not 380) (E00 pixels (not 700)) in multiples of 80
 
-		move.w	d5,d3
-		lsr.w	#7,d3				; column
-		add.w	d3,d0
-		moveq	#$FFFFFFFF,d3
-		move.b	(a4,d0.w),d3			; chunk ID
+		; Turn X coordinate into index into level layout
+		lsr.w	#3,d5					; divide X by 8
+		move.w	d5,d0					; copy to d0
+		lsr.w	#4,d0					; MJ: divide by 10 (Not 20)
+		andi.w	#$7F,d0					; keep in range of layout's X size ($80 per row, $40 per plane)
+
+		; Get chunk from level layout
+		lsl.w	#1,d3					; MJ: multiply by 2 (So it skips the BG)
+		add.w	d3,d0					; fuse Y and X together (d0 = layout position of chunk)
+		moveq	#$FFFFFFFF,d3				; prepare RAM address ($FFFF???? for layout)
+		move.b	(a4,d0.w),d3				; load correct chunk ID from layout
 
 		; Turn chunk ID into index into chunk table
 		andi.w	#$FF,d3					; MJ: keep within FF
@@ -767,9 +771,8 @@ GetBlockData_2:
 		; Get block metadata from chunk
 		add.w	d4,d3					; add block's Y position to the chunk address in d3
 		add.w	d5,d3					; add block's X position to the chunk address in d3
-		lea	(v_128x128).l,a0
-		adda.w	d3,a0
-		move.w	(a0),d3
+		movea.l	d3,a0					; copy chunk/block address to a0
+		move.w	(a0),d3					; load block ID from chunk
 
 		; Turn block ID into address
 		andi.w	#$3FF,d3				; get only block ID
