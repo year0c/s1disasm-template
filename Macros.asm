@@ -89,13 +89,6 @@ clearRAM:	macro startAddress,endAddress
 		endm
 
 ; ---------------------------------------------------------------------------
-; calculates initial loop counter value for a dbf loop
-; that writes n bytes total at x bytes per iteration
-; ---------------------------------------------------------------------------
-
-bytesToXcnt function n,x,n/x-1
-
-; ---------------------------------------------------------------------------
 ; function to make a little-endian 16-bit pointer for the Z80 sound driver
 ; ---------------------------------------------------------------------------
 
@@ -517,3 +510,15 @@ __LABEL__ label *
 offsetTableEntry macro ptr
 	dc.ATTRIBUTE ptr-current_offset_table
     endm
+
+; calculates initial loop counter value for a dbf loop
+; that writes n bytes total at x bytes per iteration
+bytesToXcnt function n,x,n/x-1
+
+; calculates initial loop counter value for a dbf loop
+; that writes n bytes total at 4 bytes per iteration
+bytesToLcnt function n,bytesToXcnt(n,4)
+
+; calculates initial loop counter value for a dbf loop
+; that writes n bytes total at 2 bytes per iteration
+bytesToWcnt function n,bytesToXcnt(n,2)

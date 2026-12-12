@@ -771,8 +771,9 @@ GetBlockData_2:
 		; Get block metadata from chunk
 		add.w	d4,d3					; add block's Y position to the chunk address in d3
 		add.w	d5,d3					; add block's X position to the chunk address in d3
-		movea.l	d3,a0					; copy chunk/block address to a0
-		move.w	(a0),d3					; load block ID from chunk
+		lea	(v_128x128).l,a0
+		adda.w	d3,a0
+		move.w	(a0),d3
 
 		; Turn block ID into address
 		andi.w	#$3FF,d3				; get only block ID

@@ -20,11 +20,12 @@ v_lvllayout:		ds.b	layout_row*$10			; level layouts (FG/BG rows interlaced, 8 ro
 v_lvllayout_fg:		equ	v_lvllayout			; start address of foreground's first row
 v_lvllayout_bg:		equ	v_lvllayout+layout_row_interlaced ; start address of background's first row
 v_lvllayout_end:
+v_lvllayout_row_index_mask:		ds.w 1			    ; either $3C or $7C
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
 
-            ds.b	$600-8				;   unused
+            ds.b	$600-$A				;   unused
 
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)
