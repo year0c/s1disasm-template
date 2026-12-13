@@ -30,7 +30,7 @@ FixBugs = 1
 ;	| If 1, enables various bugfixes across the game and sound driver
 ;	|       (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
 
-CheatsEnabled = 0
+CheatsEnabled = 1
 ;	| If 1, all in-game cheats (Level Select, Debug Mode, Slow-Motion, Japanese Credits)
 ;	|       will be enabled by default, without requiring any title screen button inputs
 
@@ -1578,7 +1578,7 @@ Tit_LoadText:
 		lea	(vdp_control_port).l,a5			; set VDP control port
 		lea	(vdp_data_port).l,a6			; set VDP data port
 		lea	(v_bgscreenposx).w,a3			; get current background X position
-		lea	(v_lvllayout_bg).w,a4			; get location in level layout RAM where background is stored
+        lea (v_lvllayoutbg).w,a4            ; get location in level layout RAM where background is stored
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)
 		bsr.w	DrawChunks				; draw initial background layer
 
@@ -3390,13 +3390,13 @@ End_SlowFade:
 
 		; screen is fully white and emeralds are gone, update level layout with extra flowers and fade back in
 		clr.w	(f_restart).w				; clear level restart flag
-		move.l	#$AAABAE9A,(v_lvllayout_fg+layout_row*2).w ; MJ: modify level layout
-		move.l	#$ACADAFB0,(v_lvllayout_fg+layout_row*3).w
+        move.l  #$AAABAE9A,(v_lvllayout+layout_row*2).w ; MJ: modify level layout
+		move.l  #$ACADAFB0,(v_lvllayout+layout_row*3).w
 
 		lea	(vdp_control_port).l,a5			; set VDP control port
 		lea	(vdp_data_port).l,a6			; set VDP data port
 		lea	(v_screenposx).w,a3			; get current foreground X position
-		lea	(v_lvllayout_fg).w,a4			; get location in level layout RAM where foreground is stored
+		lea (v_lvllayout).w,a4              ; get location in level layout RAM where foreground is stored
 		move.w	#$4000,d2				; set VRAM write command to vram_fg nametable start address
 		bsr.w	DrawChunks				; update drawn chunks to show the new flowers
 
@@ -4602,94 +4602,109 @@ Art_SbzSmoke:	binclude	"artunc/SBZ Background Smoke.unc"
 
 ; ---------------------------------------------------------------------------
 ; Level layout index
-; MJ: unused data and BG data have been stripped out
 ; ---------------------------------------------------------------------------
 Level_Index:
 		; GHZ
-		dc.w Level_GHZ1-Level_Index
-		dc.w Level_GHZ2-Level_Index
-		dc.w Level_GHZ3-Level_Index
-		dc.w Level_Null-Level_Index
+		dc.w Level_GHZ1-Level_Index,Level_GHZBG-Level_Index
+		dc.w Level_GHZ2-Level_Index,Level_GHZBG-Level_Index
+		dc.w Level_GHZ3-Level_Index,Level_GHZBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
 		; LZ
-		dc.w Level_LZ1-Level_Index
-		dc.w Level_LZ2-Level_Index
-		dc.w Level_LZ3-Level_Index
-		dc.w Level_SBZ3-Level_Index
+		dc.w Level_LZ1-Level_Index,Level_LZBG-Level_Index
+		dc.w Level_LZ2-Level_Index,Level_LZBG-Level_Index
+		dc.w Level_LZ3-Level_Index,Level_LZBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
 		; MZ
-		dc.w Level_MZ1-Level_Index
-		dc.w Level_MZ2-Level_Index
-		dc.w Level_MZ3-Level_Index
-		dc.w Level_Null-Level_Index
+		dc.w Level_MZ1-Level_Index,Level_MZBG-Level_Index
+		dc.w Level_MZ2-Level_Index,Level_MZBG-Level_Index
+		dc.w Level_MZ3-Level_Index,Level_MZBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
 		; SLZ
-		dc.w Level_SLZ1-Level_Index
-		dc.w Level_SLZ2-Level_Index
-		dc.w Level_SLZ3-Level_Index
-		dc.w Level_Null-Level_Index
+		dc.w Level_SLZ1-Level_Index,Level_SLZBG-Level_Index
+		dc.w Level_SLZ2-Level_Index,Level_SLZBG-Level_Index
+		dc.w Level_SLZ3-Level_Index,Level_SLZBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
 		; SYZ
-		dc.w Level_SYZ1-Level_Index
-		dc.w Level_SYZ2-Level_Index
-		dc.w Level_SYZ3-Level_Index
-		dc.w Level_Null-Level_Index
+		dc.w Level_SYZ1-Level_Index,Level_SYZBG-Level_Index
+		dc.w Level_SYZ2-Level_Index,Level_SYZBG-Level_Index
+		dc.w Level_SYZ3-Level_Index,Level_SYZBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
 		; SBZ
-		dc.w Level_SBZ1-Level_Index
-		dc.w Level_SBZ2-Level_Index
-		dc.w Level_SBZ2-Level_Index
-		dc.w Level_Null-Level_Index
-		zonewarning Level_Index,8
+		dc.w Level_SBZ1-Level_Index,Level_SBZBG-Level_Index
+		dc.w Level_SBZ2-Level_Index,Level_SBZBG-Level_Index
+		dc.w Level_SBZ2-Level_Index,Level_SBZBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
+		zonewarning Level_Index,16
 		; Ending
-		dc.w Level_End-Level_Index
-		dc.w Level_End-Level_Index
-		dc.w Level_Null-Level_Index
-		dc.w Level_Title-Level_Index ; title screen background
+		dc.w Level_End-Level_Index,Level_EndBG-Level_Index
+		dc.w Level_End-Level_Index,Level_EndBG-Level_Index
+		dc.w Level_Null-Level_Index,Level_Null-Level_Index
+		dc.w Level_Title-Level_Index,Level_TitleBG-Level_Index ; title screen background
 
 Level_Null:
 
-Level_GHZ1:	binclude	"levels/ghz1.kosp"
+Level_GHZ1:	binclude	"levels/ghz1.unc"
 		even
-Level_GHZ2:	binclude	"levels/ghz2.kosp"
+Level_GHZ2:	binclude	"levels/ghz2.unc"
 		even
-Level_GHZ3:	binclude	"levels/ghz3.kosp"
+Level_GHZ3:	binclude	"levels/ghz3.unc"
 		even
-
-Level_LZ1:	binclude	"levels/lz1.kosp"
-		even
-Level_LZ2:	binclude	"levels/lz2.kosp"
-		even
-Level_LZ3:	binclude	"levels/lz3.kosp"
-		even
-Level_SBZ3:	binclude	"levels/sbz3.kosp"
+Level_GHZBG:	binclude	"levels/ghzbg.unc"
 		even
 
-Level_MZ1:	binclude	"levels/mz1.kosp"
+Level_LZ1:	binclude	"levels/lz1.unc"
 		even
-Level_MZ2:	binclude	"levels/mz2.kosp"
+Level_LZ2:	binclude	"levels/lz2.unc"
 		even
-Level_MZ3:	binclude	"levels/mz3.kosp"
+Level_LZ3:	binclude	"levels/lz3.unc"
 		even
-
-Level_SLZ1:	binclude	"levels/slz1.kosp"
+Level_SBZ3:	binclude	"levels/sbz3.unc"
 		even
-Level_SLZ2:	binclude	"levels/slz2.kosp"
-		even
-Level_SLZ3:	binclude	"levels/slz3.kosp"
+Level_LZBG:	binclude	"levels/lzbg.unc"
 		even
 
-Level_SYZ1:	binclude	"levels/syz1.kosp"
+Level_MZ1:	binclude	"levels/mz1.unc"
 		even
-Level_SYZ2:	binclude	"levels/syz2.kosp"
+Level_MZ2:	binclude	"levels/mz2.unc"
 		even
-Level_SYZ3:	binclude	"levels/syz3.kosp"
+Level_MZ3:	binclude	"levels/mz3.unc"
 		even
-
-Level_SBZ1:	binclude	"levels/sbz1.kosp"
-		even
-Level_SBZ2:	binclude	"levels/sbz2.kosp"
+Level_MZBG:	binclude	"levels/mzbg.unc"
 		even
 
-Level_End:	binclude	"levels/ending.kosp"
+Level_SLZ1:	binclude	"levels/slz1.unc"
+		even
+Level_SLZ2:	binclude	"levels/slz2.unc"
+		even
+Level_SLZ3:	binclude	"levels/slz3.unc"
+		even
+Level_SLZBG:	binclude	"levels/slzbg.unc"
 		even
 
-Level_Title:	binclude	"levels/title.kosp"
+Level_SYZ1:	binclude	"levels/syz1.unc"
+		even
+Level_SYZ2:	binclude	"levels/syz2.unc"
+		even
+Level_SYZ3:	binclude	"levels/syz3.unc"
+		even
+Level_SYZBG:	binclude	"levels/syzbg.unc"
+		even
+
+Level_SBZ1:	binclude	"levels/sbz1.unc"
+		even
+Level_SBZ2:	binclude	"levels/sbz2.unc"
+		even
+Level_SBZBG:	binclude	"levels/sbzbg.unc"
+		even
+
+Level_End:	binclude	"levels/ending.unc"
+		even
+Level_EndBG:	binclude	"levels/endingbg.unc"
+		even
+
+Level_Title:	binclude	"levels/title.unc"
+		even
+Level_TitleBG:	binclude	"levels/titlebg.unc"
 		even
 
 ; ---------------------------------------------------------------------------

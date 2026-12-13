@@ -225,7 +225,7 @@ DLE_LZ12:
 DLE_LZ3:
 		tst.b	(f_switch+$F).w				; has switch $F	been pressed?
 		beq.s	.skip_layout				; if not, branch
-		lea	(v_lvllayout_fg+((layout_row*5)+12)).w,a1 ; target chunk at row 2, column 6 (zero-based)
+		lea	    (v_lvllayout+(layout_row*$100)+12).l,a1
 		cmpi.w	#$1718,(a1)
 		beq.s	.skip_layout				; branch if already modified
 		move.w	#$1718,(a1)		; MJ: modify level layout (P128 overwrites two chunks instead of one)

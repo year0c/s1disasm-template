@@ -473,23 +473,23 @@ LZWaterSlides:
 		lsr.w	#7,d1			; MJ: divide X position by 80 (00 = 0, 80 = 1, etc)
 		andi.w	#$7F,d1					; keep in range of $80 chunks horizontally
 		add.w	d1,d0					; fuse with layout Y-position
-		lea	(v_lvllayout_fg).w,a2			; load FG layout address
+		lea	(v_lvllayout).w,a2			; load FG layout address
 		move.b	(a2,d0.w),d0				; d0 = chunk ID Sonic is located in
 		lea	Slide_Chunks_End(pc),a2			; start checking at end of chunk ID list
 		moveq	#Slide_Chunks_End-Slide_Chunks-1,d1	; check all chunk IDs
-	.checkWaterChunk:
+    .checkWaterChunk:
 		cmp.b	-(a2),d0				; is Sonic located within a water slide chunk?
 		dbeq	d1,.checkWaterChunk			; if not, repeat until match is found, or counter is finished
 		beq.s	LZSlide_Move				; has any water slide chunk been found? if yes, branch
 ; ---------------------------------------------------------------------------
 
-.exitWaterSlide:
+    .exitWaterSlide:
 		tst.b	(f_slidemode).w				; was Sonic on a water slide this frame?
 		beq.s	.return					; if not, branch
 		move.w	#5,locktime(a1)				; lock D-Pad for 5 frames (prevent moving and detaching again for a while)
 		clr.b	(f_slidemode).w				; clear water slide flag
 
-	.return:
+    .return:
 		rts						; return
 ; ===========================================================================
 

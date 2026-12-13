@@ -57,20 +57,84 @@ LevelDataLoad:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Level layout loading subroutine
+; Subroutine to load an uncompressed level layout
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad:
-		move.w	(v_zone_act).w,d0			; get current zone and act
-		cmpi.b	#id_Title,(v_gamemode).w 		; is this the title screen?
-		bne.s	.notTitle		 		; if not, branch
-		move.w	#(id_EndZ<<8)+act4,d0	 		; use EndZ/act4 (location of title BG pointer)
-.notTitle:
-		lsl.b	#6,d0					; shift only act byte
-		lsr.w	#5,d0					; d0 = pointer for current level in Level_Index
-		lea	(Level_Index).l,a0			; get layout index
-		move.w	(a0,d0.w),d0				; advance to desired layout pointer in index
-		lea	(a0,d0.w),a0				; load layout pointer from index
-		lea	(v_lvllayout).w,a1			; MJ: FG and BG rows are interlaced $80 bytes each
-		bra.w	PLC_Decompressor					; MJ: decompress layout
+		; Clear the shared FG/BG layout buffer.
+		lea	(v_lvllayout).w,a3
+		move.w	#bytesToLcnt(v_lvllayout_end-v_lvllayout),d1
+		moveq	#0,d0
+
+.clearLayout:
+		move.l	d0,(a3)+
+		dbf	d1,.clearLayout
+
+		; Load foreground and background layouts.
+		lea	(v_lvllayout).w,a3
+		moveq	#0,d1				; FG index offset
+		bsr.w	LevelLayoutLoadPlane
+
+		lea	(v_lvllayoutbg).w,a3
+		moveq	#2,d1				; BG index offset
+		bsr.w	LevelLayoutLoadPlane
+		rts
 ; End of function LevelLayoutLoad
+
+; ---------------------------------------------------------------------------
+; Load one uncompressed layout plane.
+;
+; Input:
+;   a3 = destination base
+;   d1 = layout index offset (0 for FG, 2 for BG)
+; ---------------------------------------------------------------------------
+
+LevelLayoutLoadPlane:
+		; Find this zone/act's layout entry.
+		move.w	(v_zone_act).w,d0
+		lsl.b	#6,d0
+		lsr.w	#5,d0
+
+		move.w	d0,d2
+		add.w	d0,d0
+		add.w	d2,d0
+		add.w	d1,d0
+
+		lea	(Level_Index).l,a1
+		move.w	(a1,d0.w),d0
+		lea	(a1,d0.w),a1
+
+		; Read layout dimensions.
+		moveq	#0,d1
+		moveq	#0,d2
+		move.b	(a1)+,d1			; width in tiles
+		move.b	(a1)+,d2			; height in tiles
+
+		; Calculate how many times each packed row is copied.
+		move.l	d1,d5
+		addq.l	#1,d5
+		moveq	#0,d3
+		move.w	#$80,d3
+		divu.w	d5,d3
+		subq.w	#1,d3
+
+.layoutRow:
+		movea.l	a3,a0
+		move.w	d3,d4
+
+.copyRow:
+		move.l	a1,-(sp)
+		move.w	d1,d0
+
+.copyTile:
+		move.b	(a1)+,(a0)+
+		dbf	d0,.copyTile
+
+		movea.l	(sp)+,a1
+		dbf	d4,.copyRow
+
+		lea	(a1,d5.w),a1
+		lea	$100(a3),a3			; next row of this plane
+		dbf	d2,.layoutRow
+		rts
+; End of function LevelLayoutLoadPlane
