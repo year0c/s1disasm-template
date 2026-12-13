@@ -75,7 +75,7 @@ LevelLayoutLoad:
 		moveq	#0,d1				; FG index offset
 		bsr.w	LevelLayoutLoadPlane
 
-		lea	(v_lvllayoutbg).w,a3
+		lea	(v_lvllayout_bg).w,a3
 		moveq	#2,d1				; BG index offset
 		bsr.w	LevelLayoutLoadPlane
 		rts
@@ -111,12 +111,12 @@ LevelLayoutLoadPlane:
 		move.b	(a1)+,d2			; height in tiles
 
 		; Calculate how many times each packed row is copied.
-		move.l	d1,d5
-		addq.l	#1,d5
-		moveq	#0,d3
-		move.w	#$80,d3
-		divu.w	d5,d3
-		subq.w	#1,d3
+        move.l  d1,d5
+        addq.l  #1,d5                  ; row width: 1..256
+        moveq   #0,d3
+        move.w  #$100,d3               ; row capacity: 256 bytes
+        divu.w  d5,d3                  ; copies = 256 / width
+        subq.w  #1,d3                  ; DBF count
 
 .layoutRow:
 		movea.l	a3,a0

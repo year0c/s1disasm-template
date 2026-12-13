@@ -1563,7 +1563,7 @@ Tit_LoadText:
 		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunks mappings to buffer
 
 		lea	(Level_TitleBG).l,a1
-		lea	(v_lvllayoutbg).w,a3
+		lea	(v_lvllayout_bg).w,a3
 
 		moveq	#0,d1
 		moveq	#0,d2
@@ -1611,7 +1611,7 @@ Tit_LoadText:
 		lea	(vdp_control_port).l,a5			; set VDP control port
 		lea	(vdp_data_port).l,a6			; set VDP data port
 		lea	(v_bgscreenposx).w,a3			; get current background X position
-        lea (v_lvllayoutbg).w,a4            ; get location in level layout RAM where background is stored
+        lea (v_lvllayout_bg).w,a4            ; get location in level layout RAM where background is stored
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)
 		bsr.w	DrawChunks				; draw initial background layer
 

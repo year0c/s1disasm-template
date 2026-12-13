@@ -16,17 +16,15 @@ v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-Level_Layout:		ds.b	$1000			; level layout buffer ($1000 bytes)
+Level_Layout:		ds.b	$2000			; level layout buffer ($2000 bytes)
 Level_Layout_End:
 
 v_lvllayout:		equ	Level_Layout
 v_lvllayout_end:	equ	Level_Layout_End
-v_lvllayoutbg:		equ	Level_Layout+$80
+v_lvllayout_bg:		equ	Level_Layout+$1000
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
-
-            ds.b	$600-8				;   unused
 
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)
@@ -54,11 +52,10 @@ v_spritequeue:		ds.b	spritelayer_num*spritelayer_size ; sprite display queue, in
 
 Art_Buffer:		ds.b	$1000				; art decompression buffer used for PLCs
 Art_Buffer_End:							; end of decompression buffer
-			ds.b	$800				; unused
 
 VDP_Command_Buffer:	ds.w	7*$12				; stores 18 ($12) VDP commands to issue the next time ProcessDMAQueue is called
 VDP_Command_Buffer_Slot:ds.l	1				; stores the address of the next open slot for a queued VDP command
-			ds.b	$200-$80				; unused ($200 were freed up by the new DMA Queue)
+			ds.b	$200-$88				; unused ($200 were freed up by the new DMA Queue)
 v_registeredcollision:	ds.b	$80				; collision response queue for ReactToItem
 v_tracksonic:		ds.b	$100				; position tracking data for Sonic
 v_hscrolltablebuffer:	ds.b	$380				; scrolling table data
@@ -140,8 +137,6 @@ v_eggmanchaos:		equ	v_objspace+object_size*32	; object variable space for the em
 Snd_driver_RAM:		ds.b $400				; sound driver state
 Snd_driver_RAM_end	= *
 SegaCD_Mode:		= Snd_driver_RAM+$3F0
-
-			ds.b	$200				; unused
 
 v_gamemode:		ds.b	1				; game mode (00=Sega; 04=Title; 08=Demo; 0C=Level; 10=SS; 14=Cont; 18=End; 1C=Credit; +8C=PreLevel)
 			ds.b	1				; unused
