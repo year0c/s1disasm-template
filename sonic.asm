@@ -30,7 +30,7 @@ FixBugs = 1
 ;	| If 1, enables various bugfixes across the game and sound driver
 ;	|       (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
 
-CheatsEnabled = 1
+CheatsEnabled = 0
 ;	| If 1, all in-game cheats (Level Select, Debug Mode, Slow-Motion, Japanese Credits)
 ;	|       will be enabled by default, without requiring any title screen button inputs
 
@@ -1562,7 +1562,40 @@ Tit_LoadText:
 		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
 		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunks mappings to buffer
 
-		bsr.w	LevelLayoutLoad				; load level layout for the background
+		lea	(Level_TitleBG).l,a1
+		lea	(v_lvllayoutbg).w,a3
+
+		moveq	#0,d1
+		moveq	#0,d2
+		move.b	(a1)+,d1			; width in tiles
+		move.b	(a1)+,d2			; height in tiles
+
+		move.l	d1,d5
+		addq.l	#1,d5				; packed bytes per row
+		moveq	#0,d3
+		move.w	#$80,d3
+		divu.w	d5,d3
+		subq.w	#1,d3				; copies per packed row
+
+    .titleLayoutRow:
+		movea.l	a3,a0
+		move.w	d3,d4
+
+    .titleCopyRow:
+		move.l	a1,-(sp)
+		move.w	d1,d0
+
+    .titleCopyTile:
+		move.b	(a1)+,(a0)+
+		dbf	d0,.titleCopyTile
+
+		movea.l	(sp)+,a1
+		dbf	d4,.titleCopyRow
+
+		lea	(a1,d5.w),a1
+		lea	$100(a3),a3			; next BG row
+		dbf	d2,.titleLayoutRow
+
 		moveq	#60-1,d0				; frames to manually wait on STP screen
 	.delay:
 		move.b	#id_VBlank_Title,(v_vblank_routine).w
