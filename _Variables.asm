@@ -16,7 +16,7 @@ v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-                ds.b    $2000           ; unused
+            ds.b    $2000           ; unused
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
@@ -40,8 +40,7 @@ v_ringmanager_size:	equ	*-v_ringmanager			; size of all RAM occupied by rings ma
 			ds.b	$1200-Object_Manager_size-v_ringmanager_size
 
 v_bgscroll_buffer:	ds.b	$200				; background scroll buffer
-v_ngfx_buffer:		ds.b	$200				; Nemesis graphics decompression buffer
-v_ngfx_buffer_end:
+            ds.b	$200				        ; unused
 
 v_spritequeue:		ds.b	spritelayer_num*spritelayer_size ; sprite display queue, in order of priority (8*$80=$400 bytes)
 
