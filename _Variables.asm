@@ -16,12 +16,7 @@ v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-Level_Layout:		ds.b	$2000			; level layout buffer ($2000 bytes)
-Level_Layout_End:
-
-v_lvllayout:		equ	Level_Layout
-v_lvllayout_end:	equ	Level_Layout_End
-v_lvllayout_bg:		equ	Level_Layout+$1000
+                ds.b    $2000           ; unused
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
@@ -516,21 +511,40 @@ ss_layout_rowlength:	equ $80
 ss_layout_rows:		equ $40
 ss_matrixsize:		equ 16
 
-v_sslayout_base:	ds.b	(ss_layout_rowlength*ss_layout_padding)+ss_layout_padding ; SS layout start, with top and left padding ($20 cells each)
-v_sslayout_actual:	ds.b	ss_layout_rowlength*ss_layout_rows ; actual SS layout, after padding
-v_sslayout_end:							; end of SS layout buffer
-			ds.b	$FE0				; unused in SS
-v_ss_spritesettings:	ds.b	8*$4F				; sprite mappings/VRAM settings loaded from SS_MapIndex (total $278 bytes)
-v_sslayout_decompress:	equ	v_ss_spritesettings		; temporary buffer when decompressing the Enigma-compressed SS layout ($1000 bytes)
-			ds.b	$188				; unused in SS
-v_ss_animations:	ds.b	8*$20				; animation update queue (8 bytes per entry, $20 entries total)
-v_ss_animations_end:						; end of animation update queue
-	org	$FFFF8000					; (need 32-bit addressing starting at FFFF8000)
-v_ss_rotationmatrix:	ds.b	2*2*ss_matrixsize*ss_matrixsize	; rotated X/Y sprite coordinates (words) per visible cell (2*2*$10*$10 = $400 bytes)
-			ds.b	$2600				; unused in SS
-v_ss_scroll_bubbles:	ds.b	$28				; buffer to store scroll positions for SS background bubbles
-			ds.b	$D8				; unused in SS
-v_ss_scroll_clouds:	ds.b	$1C				; buffer to store scroll positions for SS background clouds
+v_sslayout_base:	ds.b	(ss_layout_rowlength*ss_layout_padding)+ss_layout_padding
+v_sslayout_actual:	ds.b	ss_layout_rowlength*ss_layout_rows
+v_sslayout_end:
+			ds.b	$FE0
+v_ss_spritesettings:	ds.b	8*$4F
+v_sslayout_decompress:	equ	v_ss_spritesettings
+			ds.b	$188
+v_ss_animations:	ds.b	8*$20
+v_ss_animations_end:
+	dephase
+
+	phase	$FFFF8000
+v_ss_rotationmatrix:	ds.b	2*2*ss_matrixsize*ss_matrixsize	; $400 bytes
+	dephase
+
+; Level layout, shares the special stage gap
+	phase	$FFFF8400
+Level_Layout:		ds.b	$2000
+Level_Layout_End:
+	dephase
+
+v_lvllayout:		equ	Level_Layout
+v_lvllayout_end:	equ	Level_Layout_End
+v_lvllayout_bg:		equ	Level_Layout+$1000
+
+	if Level_Layout < $FFFF8000 || Level_Layout > $FFFFF000
+		fatal "Level_Layout is outside the expected range"
+	endif
+
+; Special stage scroll buffers, kept at their original addresses
+	phase	$FFFFAA00
+v_ss_scroll_bubbles:	ds.b	$28
+			ds.b	$D8
+v_ss_scroll_clouds:	ds.b	$1C
 	dephase
 
 
