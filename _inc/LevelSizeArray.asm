@@ -16,10 +16,10 @@ lvlsize macro left,right,top,bottom
 		;           |      |      |-------------------Top boundary
 		;           |      |      |      |------------Bottom boundary
 		; GHZ       |      |      |      |
-		lvlsize     0, $8000,     0,  $400 ; GHZ1
-		lvlsize     0, $1EBF,     0,  $300 ; GHZ2
-		lvlsize     0, $2960,     0,  $300 ; GHZ3
-		lvlsize     0, $2ABF,     0,  $300 ; GHZ4 (unused)
+		lvlsize     0, $2000,     0,  $300 ; GHZ1
+		lvlsize     0, $2000,     0,  $300 ; GHZ2
+		lvlsize     0, $2000,     0,  $300 ; GHZ3
+		lvlsize     0, $2000,     0,  $300 ; GHZ4 (unused)
 		; LZ
 		lvlsize     0, $19BF,     0,  $530 ; LZ1
 		lvlsize     0, $10AF,     0,  $720 ; LZ2
