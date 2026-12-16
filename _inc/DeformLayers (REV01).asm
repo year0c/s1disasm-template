@@ -147,10 +147,18 @@ Deform_GHZ:
 		move.w	(v_screenposx).w,d2
 		sub.w	d0,d2
 		ext.l	d2
-		asl.l	#8,d2
-		divs.w	#$68,d2
+		; d2 = (dx * 256) / $68, computed without overflowing a word
+		divs.w	#$68,d2				; low word = dx/104, high word = remainder
+		move.w	d2,d5				; save integer part
+		swap	d2				; low word = remainder
 		ext.l	d2
 		asl.l	#8,d2
+		divs.w	#$68,d2				; low word = fraction (remainder*256/104)
+		ext.l	d2
+		ext.l	d5
+		asl.l	#8,d5
+		add.l	d5,d2				; d2 = (dx*256)/104, full 32-bit
+		asl.l	#8,d2				; same final shift as before
 		moveq	#0,d3
 		move.w	d0,d3
 		move.w	#72-1,d1

@@ -89,11 +89,6 @@ DLE_GHZ1:
 	endif
 
 		move.w	#$300,(v_limitbtm1).w			; initial boundary
-		cmpi.w	#$1780,(v_screenposx).w
-		blo.s	.exit					; branch if camera is left of $1780
-
-		move.w	#$400,(v_limitbtm1).w			; set lower y-boundary
-
 	.exit:
 		rts
 ; ===========================================================================
