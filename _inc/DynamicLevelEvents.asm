@@ -88,7 +88,7 @@ DLE_GHZ1:
 		beq.s	.exit
 	endif
 
-		move.w	#$300,(v_limitbtm1).w			; initial boundary
+		move.w	#$400,(v_limitbtm1).w			; initial boundary
 	.exit:
 		rts
 ; ===========================================================================
