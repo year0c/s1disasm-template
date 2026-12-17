@@ -1558,9 +1558,12 @@ Tit_LoadText:
 
 		move.l	#Blk16_Title,(v_rom_blocks).w		; set Blk16 pointer to use GHZ blocks
 
-		lea	(Blk128_Title).l,a0			; load GHZ 128x128 mappings
+		lea	(Blk128_Title).l,a0			; load title 128x128 mappings
 		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
-		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunks mappings to buffer
+		move.w	#(chunk_size_128*$100)/2-1,d0		; number of words to copy
+.copyChunks:
+		move.w	(a0)+,(a1)+				; copy uncompressed chunk data to RAM
+		dbf	d0,.copyChunks
 
 		bsr.w	LevelLayoutLoad				; load level layout for the background
 		moveq	#60-1,d0				; frames to manually wait on STP screen
@@ -1578,8 +1581,8 @@ Tit_LoadText:
 		lea	(vdp_control_port).l,a5			; set VDP control port
 		lea	(vdp_data_port).l,a6			; set VDP data port
 		lea	(v_bgscreenposx).w,a3			; get current background X position
-		movea.l	(v_rom_layout).w,a4			; ROM base of current layout
-		adda.w	#v_rom_layout_bg,a4			; point a4 at the BG rows in ROM
+		lea	(v_lvllayoutbg).w,a4			; get location in level layout RAM where background is stored
+
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)
 		bsr.w	DrawChunks				; draw initial background layer
 
@@ -2325,7 +2328,6 @@ Level_ClrRam:
 		clearRAM v_misc_variables			; clear various miscellaneous RAM
 		clearRAM v_levelvariables			; clear level variables RAM (camera position, etc.)
 		clearRAM v_timingandscreenvariables		; clear various timing and screen RAM (for animated tiles, etc.)
-		clr.b	(v_lz3_hole).w				; close the LZ3 wall hole at the start of every level
 
 		disable_ints					; disable interrupts
 		bsr.w	ClearScreen				; wipe the screen
@@ -3390,12 +3392,17 @@ End_SlowFade:
 		beq.w	End_AllEmlds				; if not, loop
 ; ---------------------------------------------------------------------------
 
-		; screen is fully white and emeralds are gone, draw the extra flowers directly to VRAM and fade back in
+		; screen is fully white and emeralds are gone, update level layout with extra flowers and fade back in
 		clr.w	(f_restart).w				; clear level restart flag
+		move.l	#$AAABAE9A,(v_lvllayout+layout_row*2).w	; MJ: modify level layout
+		move.l	#$ACADAFB0,(v_lvllayout+layout_row*3).w
 
-		lea	    (vdp_control_port).l,a5			; set VDP control port
-		lea	    (vdp_data_port).l,a6			; set VDP data port
-		bsr.w	DrawFlowerChunks			; write the flower chunks straight to the FG nametable
+		lea	(vdp_control_port).l,a5			; set VDP control port
+		lea	(vdp_data_port).l,a6			; set VDP data port
+		lea	(v_screenposx).w,a3			; get current foreground X position
+		lea	(v_lvllayout).w,a4			; get location in level layout RAM where foreground is stored
+		move.w	#$4000,d2				; set VRAM write command to vram_fg nametable start address
+		bsr.w	DrawChunks				; update drawn chunks to show the new flowers
 
 		moveq	#palid_Ending,d0			; reload ending palette...
 		bsr.w	PalLoad_Fade				; ...to fade-in buffer
@@ -4390,21 +4397,21 @@ Blk16_Title:	binclude	"map16/Title.unc"
 		even
 KosPM_Title:	binclude	"artkospm/8x8 - Title.kospm"	; Title screen patterns
 		even
-Blk128_Title:	binclude	"map128/Title.kosp"
+Blk128_Title:	binclude	"map128/Title.unc"
 		even
 
 Blk16_GHZ:	binclude	"map16/GHZ.unc"
 		even
 KosPM_GHZ:	binclude	"artkospm/8x8 - GHZ (Combined).kospm"	; GHZ patterns
 		even
-Blk128_GHZ:	binclude	"map128/GHZ.kosp"
+Blk128_GHZ:	binclude	"map128/GHZ.unc"
 		even
 
 Blk16_LZ:	binclude	"map16/LZ.unc"
 		even
 KosPM_LZ:		binclude	"artkospm/8x8 - LZ.kospm" ; LZ primary patterns
 		even
-Blk128_LZ:	binclude	"map128/LZ.kosp"
+Blk128_LZ:	binclude	"map128/LZ.unc"
 		even
 
 Blk16_MZ:	binclude	"map16/MZ.unc"
@@ -4413,10 +4420,10 @@ KosPM_MZ:		binclude	"artkospm/8x8 - MZ.kospm" ; MZ primary patterns
 		even
 Blk128_MZ:
 	if Revision=0
-		binclude	"map128/MZ (REV00).kosp"
+		binclude	"map128/MZ (REV00).unc"
 		even
 	else
-		binclude	"map128/MZ (REV01).kosp"
+		binclude	"map128/MZ (REV01).unc"
 		even
 	endif
 
@@ -4424,14 +4431,14 @@ Blk16_SLZ:	binclude	"map16/SLZ.unc"
 		even
 KosPM_SLZ:	binclude	"artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
 		even
-Blk128_SLZ:	binclude	"map128/SLZ.kosp"
+Blk128_SLZ:	binclude	"map128/SLZ.unc"
 		even
 
 Blk16_SYZ:	binclude	"map16/SYZ.unc"
 		even
 KosPM_SYZ:	binclude	"artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
 		even
-Blk128_SYZ:	binclude	"map128/SYZ.kosp"
+Blk128_SYZ:	binclude	"map128/SYZ.unc"
 		even
 
 Blk16_SBZ:	binclude	"map16/SBZ.unc"
@@ -4440,10 +4447,10 @@ KosPM_SBZ:	binclude	"artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
 		even
 Blk128_SBZ:
 	if Revision=0
-		binclude	"map128/SBZ (REV00).kosp"
+		binclude	"map128/SBZ (REV00).unc"
 		even
 	else
-		binclude	"map128/SBZ (REV01).kosp"
+		binclude	"map128/SBZ (REV01).unc"
 		even
 	endif
 
@@ -4451,7 +4458,7 @@ Blk16_Ending:	binclude	"map16/Ending.unc"
 		even
 KosPM_Ending:	binclude	"artkospm/8x8 - Ending.kospm" ; Ending sequence patterns
 		even
-Blk128_Ending:	binclude	"map128/Ending.kosp"
+Blk128_Ending:	binclude	"map128/Ending.unc"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4602,41 +4609,41 @@ Art_SbzSmoke:	binclude	"artunc/SBZ Background Smoke.unc"
 ; ---------------------------------------------------------------------------
 Level_Index:
 		; GHZ
-		dc.l Level_GHZ1-Level_Index
-		dc.l Level_GHZ2-Level_Index
-		dc.l Level_GHZ3-Level_Index
-		dc.l Level_Null-Level_Index
+		dc.l Level_GHZ1-Level_GHZBg-Level_Index
+		dc.l Level_GHZ2-Level_GHZBg-Level_Index
+		dc.l Level_GHZ3-Level_GHZBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
 		; LZ
-		dc.l Level_LZ1-Level_Index
-		dc.l Level_LZ2-Level_Index
-		dc.l Level_LZ3-Level_Index
-		dc.l Level_SBZ3-Level_Index
+		dc.l Level_LZ1-Level_LZBg-Level_Index
+		dc.l Level_LZ2-Level_LZBg-Level_Index
+		dc.l Level_LZ3-Level_LZBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
 		; MZ
-		dc.l Level_MZ1-Level_Index
-		dc.l Level_MZ2-Level_Index
-		dc.l Level_MZ3-Level_Index
-		dc.l Level_Null-Level_Index
+		dc.l Level_MZ1-Level_MZBg-Level_Index
+		dc.l Level_MZ2-Level_MZBg-Level_Index
+		dc.l Level_MZ3-Level_MZBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
 		; SLZ
-		dc.l Level_SLZ1-Level_Index
-		dc.l Level_SLZ2-Level_Index
-		dc.l Level_SLZ3-Level_Index
-		dc.l Level_Null-Level_Index
+		dc.l Level_SLZ1-Level_SLZBg-Level_Index
+		dc.l Level_SLZ2-Level_SLZBg-Level_Index
+		dc.l Level_SLZ3-Level_SLZBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
 		; SYZ
-		dc.l Level_SYZ1-Level_Index
-		dc.l Level_SYZ2-Level_Index
-		dc.l Level_SYZ3-Level_Index
-		dc.l Level_Null-Level_Index
+		dc.l Level_SYZ1-Level_SYZBg-Level_Index
+		dc.l Level_SYZ2-Level_SYZBg-Level_Index
+		dc.l Level_SYZ3-Level_SYZBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
 		; SBZ
-		dc.l Level_SBZ1-Level_Index
-		dc.l Level_SBZ2-Level_Index
-		dc.l Level_SBZ2-Level_Index
-		dc.l Level_Null-Level_Index
+		dc.l Level_SBZ1-Level_SBZBg-Level_Index
+		dc.l Level_SBZ2-Level_SBZBg-Level_Index
+		dc.l Level_SBZ2-Level_SBZBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
 		zonewarning Level_Index,16
 		; Ending
-		dc.l Level_End-Level_Index
-		dc.l Level_End-Level_Index
-		dc.l Level_Null-Level_Index
-		dc.l Level_Title-Level_Index ; title screen background
+		dc.l Level_End-Level_EndBg-Level_Index
+		dc.l Level_End-Level_EndBg-Level_Index
+		dc.l Level_Null-Level_Null-Level_Index
+		dc.l Level_Title-Level_TitleBg-Level_Index ; title screen background
 
 Level_Null:
 
@@ -4645,6 +4652,8 @@ Level_GHZ1:	binclude	"levels/ghz1.unc"
 Level_GHZ2:	binclude	"levels/ghz2.unc"
 		even
 Level_GHZ3:	binclude	"levels/ghz3.unc"
+		even
+Level_GHZBg:	binclude	"levels/ghzbg.unc"
 		even
 
 Level_LZ1:	binclude	"levels/lz1.unc"
@@ -4655,12 +4664,16 @@ Level_LZ3:	binclude	"levels/lz3.unc"
 		even
 Level_SBZ3:	binclude	"levels/sbz3.unc"
 		even
+Level_LZBg:	binclude	"levels/lzbg.unc"
+		even
 
 Level_MZ1:	binclude	"levels/mz1.unc"
 		even
 Level_MZ2:	binclude	"levels/mz2.unc"
 		even
 Level_MZ3:	binclude	"levels/mz3.unc"
+		even
+Level_MZBg:	binclude	"levels/mzbg.unc"
 		even
 
 Level_SLZ1:	binclude	"levels/slz1.unc"
@@ -4669,6 +4682,8 @@ Level_SLZ2:	binclude	"levels/slz2.unc"
 		even
 Level_SLZ3:	binclude	"levels/slz3.unc"
 		even
+Level_SLZBg:	binclude	"levels/slzbg.unc"
+		even
 
 Level_SYZ1:	binclude	"levels/syz1.unc"
 		even
@@ -4676,16 +4691,24 @@ Level_SYZ2:	binclude	"levels/syz2.unc"
 		even
 Level_SYZ3:	binclude	"levels/syz3.unc"
 		even
+Level_SYZBg:	binclude	"levels/syzbg.unc"
+		even
 
 Level_SBZ1:	binclude	"levels/sbz1.unc"
 		even
 Level_SBZ2:	binclude	"levels/sbz2.unc"
 		even
+Level_SBZBg:	binclude	"levels/sbzbg.unc"
+		even
 
 Level_End:	binclude	"levels/ending.unc"
 		even
+Level_EndBg:	binclude	"levels/endingbg.unc"
+		even
 
 Level_Title:	binclude	"levels/title.unc"
+		even
+Level_TitleBg:	binclude	"levels/titlebg.unc"
 		even
 
 ; ---------------------------------------------------------------------------

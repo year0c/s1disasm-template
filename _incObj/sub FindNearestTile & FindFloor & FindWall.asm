@@ -20,22 +20,10 @@ FindNearestTile:
 		andi.w	#$7F,d1					; read only high byte of X-position
 		add.w	d1,d0					; combine for position within layout
 		moveq	#$FFFFFFFF,d1				; d1 = $FFFFFFFF (used to make a RAM address)
-		movea.l	(v_rom_layout).w,a1			; ROM base of current layout
-		adda.w	#v_rom_layout_fg,a1			; point a1 at the FG rows
-		moveq	#$FFFFFFFF,d1				; d1 = $FFFFFFFF (used to make a RAM address)
+		lea	(v_lvllayout).w,a1			; FG rows of the RAM layout buffer
 		move.b	(a1,d0.w),d1				; get 128x128 chunk number
-		tst.b	(v_lz3_hole).w				; is the LZ3 wall hole open?
-		beq.s	.gotchunk				; if not, use the layout's chunk
-		cmpi.w	#(layout_row*5)+12,d0			; wall cell at row 5, column 12?
-		beq.s	.hole_f8				; if yes, use open chunk $F8
-		cmpi.w	#(layout_row*5)+13,d0			; wall cell at row 5, column 13?
-		bne.s	.gotchunk				; if not, use the layout's chunk
-		move.b	#$F9,d1					; open chunk $F9
-		bra.s	.gotchunk
-.hole_f8:
-		move.b	#$F8,d1					; open chunk $F8
-.gotchunk:
-		andi.w	#$FF,d1					; MJ: keep within FF
+
+		andi.w	#$FF,d1			; MJ: keep within FF
 		lsl.w	#7,d1			; MJ: multiply by 80
 		move.w	d2,d0
 		andi.w	#$70,d0			; MJ: keep Y within 80 pixels

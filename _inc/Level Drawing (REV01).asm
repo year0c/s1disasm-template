@@ -11,8 +11,7 @@ LoadTilesAsYouMove_BGOnly:
 
 		lea	(v_bg1_scroll_flags).w,a2		; load background draw flags
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		movea.l	(v_rom_layout).w,a4			; ROM base of current layout
-		adda.w	#v_rom_layout_bg,a4			; point a4 at the BG's first row
+		lea	(v_lvllayoutbg).w,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -36,8 +35,7 @@ LoadTilesAsYouMove:
 		; First, update the background
 		lea	(v_bg1_scroll_flags_dup).w,a2		; load background draw flags
 		lea	(v_bgscreenposx_dup).w,a3		; load background position data
-		movea.l	(v_rom_layout).w,a4			; ROM base of current layout
-		adda.w	#v_rom_layout_bg,a4			; point a4 at the BG's first row
+		lea	(v_lvllayoutbg).w,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -54,8 +52,7 @@ LoadTilesAsYouMove:
 		; Then, update the foreground
 		lea	(v_fg_scroll_flags_dup).w,a2		; load foreground draw flags
 		lea	(v_screenposx_dup).w,a3			; load foreground position data
-		movea.l	(v_rom_layout).w,a4			; ROM base of current layout
-		adda.w	#v_rom_layout_fg,a4			; point a4 at the FG's first row (offset 0)
+		lea	(v_lvllayout).w,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 
 ; ---------------------------------------------------------------------------
@@ -877,16 +874,14 @@ LoadTilesFromStart:
 	; --- Foreground ---
 
 		lea	(v_screenposx).w,a3			; load foreground position data
-		movea.l	(v_rom_layout).w,a4			; ROM base of current layout
-		adda.w	#v_rom_layout_fg,a4			; point a4 at the FG's first row (offset 0)
+		lea	(v_lvllayout).w,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 		bsr.s	DrawChunks				; draw level data to FG plane ($C000)
 
 	; --- Background ---
 
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		movea.l	(v_rom_layout).w,a4			; ROM base of current layout
-		adda.w	#v_rom_layout_bg,a4			; point a4 at the BG's first row
+		lea	(v_lvllayoutbg).w,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 
 		tst.b	(v_zone).w				; is current zone GHZ? (zone ID = 0)
@@ -895,7 +890,7 @@ LoadTilesFromStart:
 		beq.w	Draw_MZ_BG				; if yes, branch
 		cmpi.w	#id_SBZ_act1,(v_zone_act).w		; is current level SBZ act 1?
 		beq.w	Draw_SBZ_act1_BG			; if yes, branch
-		cmpi.b	#id_EndZ,(v_zone).w			; is current zone the ending sequence?
+		cmpi.b	#id_EndZ,(v_zone).w			; is current zone the ending sequenc?
 		beq.w	Draw_GHZ_BG				; if yes, branch (use GHZ)
 
 		; fall-through to DrawChunks to draw level data to BG plane ($E000)...
@@ -926,171 +921,6 @@ DrawChunks:
 		dbf	d6,.nextRow				; repeat for all horizontal row strips
 		rts						; return
 ; End of function DrawChunks
-
-
-; ---------------------------------------------------------------------------
-; Draws one 128x128 chunk into the FG nametable
-; In: d0 = chunk ID, d5 = origin column (cells), d6 = origin row (cells)
-; Uses Blk128_LZ (chunk table) and Blk16_LZ (block table)
-; ---------------------------------------------------------------------------
-
-DrawChunkFG:
-		movem.l	d0-d7/a0-a6,-(sp)
-		lea	(vdp_control_port).l,a5		; VDP control port
-		lea	(vdp_data_port).l,a6		; VDP data port
-		andi.w	#$FF,d0				; chunk ID
-		lsl.w	#7,d0				; * 128 bytes per chunk
-		lea	(Blk128_LZ).l,a1
-		lea	(a1,d0.w),a4			; a4 = this chunk's block-index words
-		lea	(Blk16_LZ).l,a2
-		move.w	d5,d1				; origin column
-		move.w	d6,d2				; origin row
-		moveq	#7,d3				; by = 7..0
-.by:
-		moveq	#7,d4				; bx = 7..0
-.bx:
-		move.w	d3,d0
-		lsl.w	#4,d0				; by * 8 words * 2 bytes
-		move.w	d4,d7
-		add.w	d7,d7				; bx * 2 bytes
-		add.w	d7,d0
-		move.w	(a4,d0.w),d0			; chunk word for this block
-		andi.w	#$3FF,d0			; block index
-		lsl.w	#3,d0				; * 8 bytes per block
-		lea	(a2,d0.w),a0			; a0 = this block's four tile words
-		move.w	d4,d5
-		add.w	d5,d5
-		add.w	d1,d5				; x cell = origin + bx * 2
-		move.w	d3,d6
-		add.w	d6,d6
-		add.w	d2,d6				; y cell = origin + by * 2
-		move.w	(a0),d0				; top-left
-		bsr.w	FlowerWriteCell
-		move.w	2(a0),d0			; top-right
-		addq.w	#1,d5
-		bsr.w	FlowerWriteCell
-		move.w	4(a0),d0			; bottom-left
-		subq.w	#1,d5
-		addq.w	#1,d6
-		bsr.w	FlowerWriteCell
-		move.w	6(a0),d0			; bottom-right
-		addq.w	#1,d5
-		bsr.w	FlowerWriteCell
-		dbf	d4,.bx
-		dbf	d3,.by
-		movem.l	(sp)+,d0-d7/a0-a6
-		rts
-; End of function DrawChunks
-
-
-; ---------------------------------------------------------------------------
-; Draws the flower chunks straight into the FG nametable
-; Requires a5 = vdp_control_port and a6 = vdp_data_port
-; ---------------------------------------------------------------------------
-
-DrawFlowerChunks:
-		lea	(Blk128_Ending).l,a1		; chunk table (uncompressed, 128 bytes per chunk)
-		lea	(Blk16_Ending).l,a2		; block table (uncompressed, 8 bytes per block)
-		lea	(Flower_Chunks).l,a3		; 8 chunk IDs: 4 for chunk row 2, 4 for chunk row 3
-		moveq	#0,d7				; k = 0..7
-.chunk:
-		moveq	#0,d6
-		move.b	(a3)+,d6			; chunk ID
-		lsl.w	#7,d6				; * 128 bytes per chunk
-		lea	(a1,d6.w),a4			; a4 = this chunk's 8x8 block-index words
-		move.w	d7,d1
-		andi.w	#3,d1
-		lsl.w	#4,d1				; cx = column * 16 cells
-		move.w	d7,d2
-		lsr.w	#2,d2
-		lsl.w	#4,d2				; cy = row * 16 cells
-		moveq	#7,d3				; by = 7..0
-.by:
-		moveq	#7,d4				; bx = 7..0
-.bx:
-		move.w	d3,d0
-		lsl.w	#4,d0				; by * 8 words * 2 bytes
-		move.w	d4,d5
-		add.w	d5,d5				; bx * 2 bytes
-		add.w	d5,d0
-		move.w	(a4,d0.w),d0			; chunk word for this block
-		andi.w	#$3FF,d0			; block index (flip bits ignored, see note)
-		lsl.w	#3,d0				; * 8 bytes per block
-		lea	(a2,d0.w),a0			; a0 = this block's four tile words
-		move.w	d4,d5
-		add.w	d5,d5
-		add.w	d1,d5				; x cell = cx + bx * 2
-		move.w	d3,d6
-		add.w	d6,d6
-		add.w	d2,d6				; y cell = cy + by * 2
-		move.w	(a0),d0				; top-left
-		bsr.w	FlowerWriteCell
-		move.w	2(a0),d0			; top-right
-		addq.w	#1,d5
-		bsr.w	FlowerWriteCell
-		move.w	4(a0),d0			; bottom-left
-		subq.w	#1,d5
-		addq.w	#1,d6
-		bsr.w	FlowerWriteCell
-		move.w	6(a0),d0			; bottom-right
-		addq.w	#1,d5
-		bsr.w	FlowerWriteCell
-		dbf	d4,.bx
-		dbf	d3,.by
-		addq.w	#1,d7
-		cmpi.w	#8,d7
-		blt.s	.chunk
-		rts
-
-; In: d0 = tile word, d5 = x cell, d6 = y cell
-; Preserves d1-d6 and a0-a4.
-FlowerWriteCell:
-		movem.l	d1-d2,-(sp)
-		andi.w	#63,d5				; plane is 64 cells wide
-		andi.w	#31,d6				; plane is 32 cells tall
-		move.w	d6,d1
-		lsl.w	#6,d1
-		add.w	d5,d1
-		add.w	d1,d1				; byte offset inside the plane
-		addi.w	#vram_fg,d1			; add the FG nametable base ($C000)
-		moveq	#0,d2				; clear the whole register so no old bits survive the swap
-		move.w	d1,d2
-		andi.w	#$3FFF,d2
-		swap	d2				; (address & $3FFF) << 16
-		lsr.w	#8,d1				; address >> 8
-		lsr.w	#6,d1				; address >> 14 total; high bits now in d1 (0-3)
-		or.w	d1,d2
-		ori.l	#$40000000,d2			; VRAM write command
-		move.l	d2,(a5)
-		move.w	d0,(a6)
-		movem.l	(sp)+,d1-d2
-		rts
-
-Flower_Chunks:
-		dc.b	$AA,$AB,$AE,$9A,$AC,$AD,$AF,$B0
-		even
-; End of function DrawFlowerChunks
-
-
-; ---------------------------------------------------------------------------
-; Redraws the two open wall chunks for LZ Act 3 into the FG nametable
-; Chunk $F8 at row 16, column 0; chunk $F9 at row 16, column 16 (cells)
-; ---------------------------------------------------------------------------
-
-DynWater_LZ3_DrawHole:
-		movem.l	d0-d6/a0-a6,-(sp)		; preserve registers, since this is called from the water routines
-		move.w	#$F8,d0				; left open chunk
-		moveq	#0,d5				; origin column 0
-		moveq	#16,d6				; origin row 16
-		bsr.w	DrawChunkFG			; draw chunk $F8
-
-		move.w	#$F9,d0				; right open chunk
-		moveq	#16,d5				; origin column 16
-		moveq	#16,d6				; origin row 16
-		bsr.w	DrawChunkFG			; draw chunk $F9
-
-		movem.l	(sp)+,d0-d6/a0-a6
-		rts
 
 
 ; ===========================================================================

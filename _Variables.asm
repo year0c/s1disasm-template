@@ -16,11 +16,13 @@ v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-v_rom_layout:		ds.l	1		                ; pointer to current level layout data in ROM
-v_rom_layout_fg:	equ	    0				        ; offset of foreground's first row
-v_rom_layout_bg:	equ	layout_row_interlaced	    ; offset of background's first row
+		    even
+Level_Layout:		ds.b	$1000				; level layout buffer ($1000 bytes)
+Level_Layout_End:
 
-            ds.b    $FFC
+v_lvllayout:		equ	Level_Layout
+v_lvllayout_end:	equ	Level_Layout_End
+v_lvllayoutbg:		equ	Level_Layout+layout_row_interlaced
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM

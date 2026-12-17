@@ -207,10 +207,7 @@ DynWater_LZ3_Routine0:
 		cmpi.w	#$600,(v_player+obY).w			; ''
 		bhs.s	.setWaterTarget				; if not, branch
 		move.w	#$4C8,d1				; set new water height
-		tst.b	(v_lz3_hole).w				; has the wall already been opened by the switch?
-		bne.s	.setWaterTarget				; if so, skip the redraw and sound
-		move.b	#1,(v_lz3_hole).w			; open the wall for collision and the layout lookup
-		bsr.w	DynWater_LZ3_DrawHole			; redraw the open wall chunks in VRAM
+		move.w	#$F8F9,(v_lvllayout+(layout_row*5)+12).w ; update level layout
 		move.b	#1,(v_wtr_routine).w			; set to DynWater_LZ3_Routine1
 		move.w	#sfx_Rumbling,d0			; set rumbling sound
 		bsr.w	QueueSound2				; play it
@@ -476,8 +473,7 @@ LZWaterSlides:
 		lsr.w	#7,d1			; MJ: divide X position by 80 (00 = 0, 80 = 1, etc)
 		andi.w	#$7F,d1					; keep in range of $80 chunks horizontally
 		add.w	d1,d0					; fuse with layout Y-position
-		movea.l	(v_rom_layout).w,a2			; load ROM layout base address
-		adda.w	#v_rom_layout_fg,a2			; add FG offset (0), so a2 points at the FG layout rows
+		lea	(v_lvllayout).w,a2			; load FG layout address (RAM buffer)
 		move.b	(a2,d0.w),d0				; d0 = chunk ID Sonic is located in
 		lea	Slide_Chunks_End(pc),a2			; start checking at end of chunk ID list
 		moveq	#Slide_Chunks_End-Slide_Chunks-1,d1	; check all chunk IDs
