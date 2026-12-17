@@ -62,15 +62,16 @@ LevelDataLoad:
 
 LevelLayoutLoad:
 		move.w	(v_zone_act).w,d0			; get current zone and act
-		cmpi.b	#id_Title,(v_gamemode).w 		; is this the title screen?
-		bne.s	.notTitle		 		; if not, branch
-		move.w	#(id_EndZ<<8)+act4,d0	 		; use EndZ/act4 (location of title BG pointer)
+		cmpi.b	#id_Title,(v_gamemode).w		; is this the title screen?
+		bne.s	.notTitle				; if not, branch
+		move.w	#(id_EndZ<<8)+act4,d0			; use EndZ/act4 (location of title BG pointer)
 .notTitle:
-		lsl.b	#6,d0					; shift only act byte
-		lsr.w	#5,d0					; d0 = pointer for current level in Level_Index
+		lsl.b	#6,d0					; shift only act byte (act * $40)
+		lsr.w	#4,d0					; d0 = zone * 16 + act * 4 (4 acts, 4-byte entries)
 		lea	(Level_Index).l,a0			; get layout index
-		move.w	(a0,d0.w),d0				; advance to desired layout pointer in index
-		lea	(a0,d0.w),a0				; load layout pointer from index
-		lea	(v_lvllayout).w,a1			; MJ: FG and BG rows are interlaced $80 bytes each
-		bra.w	PLC_Decompressor					; MJ: decompress layout
+		move.l	(a0,d0.w),d0				; get 4-byte offset of desired layout from index
+		lea	(Level_Index).l,a0
+		adda.l	d0,a0					; a0 = ROM address of layout
+		move.l	a0,(v_rom_layout).w			; store ROM address for block lookups
+		rts
 ; End of function LevelLayoutLoad

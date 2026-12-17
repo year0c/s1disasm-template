@@ -225,10 +225,10 @@ DLE_LZ12:
 DLE_LZ3:
 		tst.b	(f_switch+$F).w				; has switch $F	been pressed?
 		beq.s	.skip_layout				; if not, branch
-		lea	(v_lvllayout_fg+((layout_row*5)+12)).w,a1 ; target chunk at row 2, column 6 (zero-based)
-		cmpi.w	#$1718,(a1)
-		beq.s	.skip_layout				; branch if already modified
-		move.w	#$1718,(a1)		; MJ: modify level layout (P128 overwrites two chunks instead of one)
+		tst.b	(v_lz3_hole).w				; is the wall hole already open?
+		bne.s	.skip_layout				; if so, branch
+		move.b	#1,(v_lz3_hole).w			; open hole (FindNearestTile substitutes $F8/$F9 at row 5, columns 12-13)
+		bsr.w	DynWater_LZ3_DrawHole			; redraw both chunks directly to the FG nametable
 		move.w	#sfx_Rumbling,d0
 		bsr.w	QueueSound2				; play rumbling sound
 

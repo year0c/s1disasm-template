@@ -16,10 +16,11 @@ v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-v_lvllayout:		ds.b	layout_row*$10			; level layouts (FG/BG rows interlaced, 8 rows and $400 total)
-v_lvllayout_fg:		equ	v_lvllayout			; start address of foreground's first row
-v_lvllayout_bg:		equ	v_lvllayout+layout_row_interlaced ; start address of background's first row
-v_lvllayout_end:
+v_rom_layout:		ds.l	1		                ; pointer to current level layout data in ROM
+v_rom_layout_fg:	equ	    0				        ; offset of foreground's first row
+v_rom_layout_bg:	equ	layout_row_interlaced	    ; offset of background's first row
+
+            ds.b    $FFC
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
@@ -142,7 +143,7 @@ SegaCD_Mode:		= Snd_driver_RAM+$3F0
 			ds.b	$200				; unused
 
 v_gamemode:		ds.b	1				; game mode (00=Sega; 04=Title; 08=Demo; 0C=Level; 10=SS; 14=Cont; 18=End; 1C=Credit; +8C=PreLevel)
-			ds.b	1				; unused
+v_lz3_hole:		ds.b	1				; 1 = LZ3 wall hole is open
 v_jpadhold2:		ds.b	1				; joypad input - held, duplicate
 v_jpadpress2:		ds.b	1				; joypad input - pressed, duplicate
 v_jpadhold1:		ds.b	1				; joypad input - held
