@@ -2913,7 +2913,6 @@ GM_Special:		; white fade-out from previous game mode
 		clearRAM v_objspace				; clear object RAM space
 		clearRAM v_levelvariables			; clear various level variables
 		clearRAM v_timingvariables			; clear various timing variables
-		clearRAM v_ngfx_buffer				; clear Nemesis decompression buffer
 
 		clr.b	(f_wtr_state).w				; clear water state
 		clr.w	(f_restart).w				; clear level restart flag
