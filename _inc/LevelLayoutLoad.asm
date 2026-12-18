@@ -71,7 +71,7 @@ LevelLayoutLoad:
 		lea	(v_lvllayout).w,a3			; load foreground into RAM
 		moveq	#0,d1					; FG is the first long of each act
 		bsr.w	LevelLayoutLoad2
-		lea	(v_lvllayoutbg).w,a3			; load background into RAM
+		lea	(v_lvllayout_bg).w,a3			; load background into RAM
 		moveq	#4,d1					; BG is the second long of each act
 		bra.w	LevelLayoutLoad2
 
@@ -94,13 +94,13 @@ LevelLayoutLoad2:
 		lea	(a1,d0.l),a1				; a1 = this plane's layout data
 		moveq	#0,d1
 		moveq	#0,d2
-		move.b	(a1)+,d1				; width-1 (in tiles)
+		move.b	(a1)+,d1				; width-1 (in tiles, up to 255)
 		move.b	(a1)+,d2				; height-1 (in rows)
 		move.l	d1,d5
-		addq.l	#1,d5					; d5 = width in tiles
+		addq.l	#1,d5					; d5 = width in tiles (1..256)
 		moveq	#0,d3
-		move.w	#$80,d3
-		divu.w	d5,d3					; repeat count = $80 / width
+		move.w	#$100,d3				; row capacity: 256 tiles
+		divu.w	d5,d3					; repeat count = 256 / width
 		subq.w	#1,d3
 
 	.row:
@@ -112,11 +112,10 @@ LevelLayoutLoad2:
 	.tile:
 		move.b	(a1)+,(a0)+
 		dbf	d0,.tile
-		movea.l	(sp)+,a1				; repeat the row across the $80 columns
+		movea.l	(sp)+,a1				; repeat the row across the 256 columns
 		dbf	d4,.repeat
 		lea	(a1,d5.w),a1				; advance to next source row
-		lea	layout_row(a3),a3			; next RAM row ($100 bytes)
+		lea	layout_row(a3),a3			; next RAM row (interlaced stride, $200)
 		dbf	d2,.row
 		rts
 ; End of function LevelLayoutLoad2
-

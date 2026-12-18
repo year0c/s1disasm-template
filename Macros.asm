@@ -87,6 +87,20 @@ clearRAM:	macro startAddress,endAddress
 		move.b	d0,(a1)+
 	endif
 		endm
+        
+; ---------------------------------------------------------------------------
+; calculates initial loop counter value for a dbf loop
+; that writes n bytes total at 4 bytes per iteration
+; ---------------------------------------------------------------------------
+
+bytesToLcnt function n,n>>2-1
+
+; ---------------------------------------------------------------------------
+; calculates initial loop counter value for a dbf loop
+; that writes n bytes total at 2 bytes per iteration
+; ---------------------------------------------------------------------------
+
+bytesToWcnt function n,n>>1-1
 
 ; ---------------------------------------------------------------------------
 ; calculates initial loop counter value for a dbf loop

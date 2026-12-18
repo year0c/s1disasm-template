@@ -16,7 +16,7 @@ namespace S1ObjectDefinitions.Common
 		{
 			List<byte> tmpartfile = new List<byte>();
 			tmpartfile.AddRange(ObjectHelper.OpenArtFile("Common/pathswapper-art.kospm", CompressionType.KosinskiPlusM));
-			byte[] mapfile = System.IO.File.ReadAllBytes("Common/pathswapper-map.bin");
+			byte[] mapfile = System.IO.File.ReadAllBytes("Common/pathswapper-map.unc");
 			byte[] artfile1 = tmpartfile.ToArray();
 			img = ObjectHelper.MapToBmp(artfile1, mapfile, 0, 0);
 			Point off;
