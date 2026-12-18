@@ -1558,14 +1558,14 @@ Tit_LoadText:
 
 		move.l	#Blk16_Title,(v_rom_blocks).w		; set Blk16 pointer to use GHZ blocks
 
-		lea	(Blk128_Title).l,a0			; load title 128x128 mappings
-		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
+		lea	(Blk128_Title).l,a0			; load title 128x128 chunks (uncompressed)
+		lea	(v_128x128).l,a1			; set target buffer for chunks
 		move.w	#(chunk_size_128*$100)/2-1,d0		; number of words to copy
 .copyChunks:
 		move.w	(a0)+,(a1)+				; copy uncompressed chunk data to RAM
 		dbf	d0,.copyChunks
 
-		bsr.w	LevelLayoutLoad				; load level layout for the background
+		bsr.w	LevelLayoutLoad				; load title FG and BG layouts
 		moveq	#60-1,d0				; frames to manually wait on STP screen
 	.delay:
 		move.b	#id_VBlank_Title,(v_vblank_routine).w
@@ -4609,44 +4609,44 @@ Art_SbzSmoke:	binclude	"artunc/SBZ Background Smoke.unc"
 ; ---------------------------------------------------------------------------
 Level_Index:
 		; GHZ
-		dc.l Level_GHZ1-Level_GHZBg-Level_Index
-		dc.l Level_GHZ2-Level_GHZBg-Level_Index
-		dc.l Level_GHZ3-Level_GHZBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
+		dc.l Level_GHZ1-Level_Index,Level_GHZBg-Level_Index
+		dc.l Level_GHZ2-Level_Index,Level_GHZBg-Level_Index
+		dc.l Level_GHZ3-Level_Index,Level_GHZBg-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
 		; LZ
-		dc.l Level_LZ1-Level_LZBg-Level_Index
-		dc.l Level_LZ2-Level_LZBg-Level_Index
-		dc.l Level_LZ3-Level_LZBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
+		dc.l Level_LZ1-Level_Index,Level_LZBg-Level_Index
+		dc.l Level_LZ2-Level_Index,Level_LZBg-Level_Index
+		dc.l Level_LZ3-Level_Index,Level_LZBg-Level_Index
+		dc.l Level_SBZ3-Level_Index,Level_LZBg-Level_Index
 		; MZ
-		dc.l Level_MZ1-Level_MZBg-Level_Index
-		dc.l Level_MZ2-Level_MZBg-Level_Index
-		dc.l Level_MZ3-Level_MZBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
+		dc.l Level_MZ1-Level_Index,Level_MZBg-Level_Index
+		dc.l Level_MZ2-Level_Index,Level_MZBg-Level_Index
+		dc.l Level_MZ3-Level_Index,Level_MZBg-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
 		; SLZ
-		dc.l Level_SLZ1-Level_SLZBg-Level_Index
-		dc.l Level_SLZ2-Level_SLZBg-Level_Index
-		dc.l Level_SLZ3-Level_SLZBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
+		dc.l Level_SLZ1-Level_Index,Level_SLZBg-Level_Index
+		dc.l Level_SLZ2-Level_Index,Level_SLZBg-Level_Index
+		dc.l Level_SLZ3-Level_Index,Level_SLZBg-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
 		; SYZ
-		dc.l Level_SYZ1-Level_SYZBg-Level_Index
-		dc.l Level_SYZ2-Level_SYZBg-Level_Index
-		dc.l Level_SYZ3-Level_SYZBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
+		dc.l Level_SYZ1-Level_Index,Level_SYZBg-Level_Index
+		dc.l Level_SYZ2-Level_Index,Level_SYZBg-Level_Index
+		dc.l Level_SYZ3-Level_Index,Level_SYZBg-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
 		; SBZ
-		dc.l Level_SBZ1-Level_SBZBg-Level_Index
-		dc.l Level_SBZ2-Level_SBZBg-Level_Index
-		dc.l Level_SBZ2-Level_SBZBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
-		zonewarning Level_Index,16
+		dc.l Level_SBZ1-Level_Index,Level_SBZBg-Level_Index
+		dc.l Level_SBZ2-Level_Index,Level_SBZBg-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
+		zonewarning Level_Index,$20
 		; Ending
-		dc.l Level_End-Level_EndBg-Level_Index
-		dc.l Level_End-Level_EndBg-Level_Index
-		dc.l Level_Null-Level_Null-Level_Index
-		dc.l Level_Title-Level_TitleBg-Level_Index ; title screen background
+		dc.l Level_End-Level_Index,Level_EndBg-Level_Index
+		dc.l Level_End-Level_Index,Level_EndBg-Level_Index
+		dc.l Level_Null-Level_Index,Level_Null-Level_Index
+		dc.l Level_Title-Level_Index,Level_TitleBg-Level_Index ; title screen background
 
-Level_Null:
-
+Level_Null:	dc.l 0,0
+		even
 Level_GHZ1:	binclude	"levels/ghz1.unc"
 		even
 Level_GHZ2:	binclude	"levels/ghz2.unc"

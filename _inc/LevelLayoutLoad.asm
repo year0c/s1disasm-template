@@ -64,44 +64,62 @@ LevelDataLoad:
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad:
-		move.w	(v_zone_act).w,d0			; get current zone and act
+		lea	(v_lvllayout).w,a3			; clear the whole buffer first
+		move.w	#(v_lvllayout_end-v_lvllayout)/4-1,d1
+		moveq	#0,d0
+	.clear:
+		move.l	d0,(a3)+
+		dbf	d1,.clear
+
+		lea	(v_lvllayout).w,a3			; load foreground into RAM
+		moveq	#0,d1					; FG is the first long of each act
+		bsr.w	LevelLayoutLoad2
+		lea	(v_lvllayoutbg).w,a3			; load background into RAM
+		moveq	#4,d1					; BG is the second long of each act
+		bra.w	LevelLayoutLoad2
+
+; ---------------------------------------------------------------------------
+; d1 = plane offset in Level_Index (0 = FG, 4 = BG)
+; a3 = destination RAM buffer
+; ---------------------------------------------------------------------------
+LevelLayoutLoad2:
+		move.w	(v_zone_act).w,d0
 		cmpi.b	#id_Title,(v_gamemode).w		; is this the title screen?
-		bne.s	.notTitle				; if not, branch
-		move.w	#(id_EndZ<<8)+act4,d0			; use EndZ/act4 (title BG layout)
-    .notTitle:
-		lsl.b	#6,d0					; shift only act byte
-		lsr.w	#5,d0					; d0 = pointer for current level in Level_Index
-		lea	(Level_Index).l,a1			; get layout index
-		move.w	(a1,d0.w),d0				; advance to desired layout pointer in index
-		lea	(a1,d0.w),a1				; a1 = uncompressed layout data
+		bne.s	.notTitle
+		move.w	#(id_EndZ<<8)+act4,d0			; use EndZ/act4 (title layout)
+	.notTitle:
+		lsl.b	#6,d0					; act in bits 6-7 of the low byte
+		lsr.w	#3,d0					; d0 = zone*32 + act*8
+		add.w	d1,d0					; select FG or BG entry
+		lea	(Level_Index).l,a1
+		move.l	(a1,d0.w),d0				; 4-byte offset relative to Level_Index
+		lea	(a1,d0.l),a1				; a1 = this plane's layout data
 
 		moveq	#0,d1
 		moveq	#0,d2
 		move.b	(a1)+,d1				; width-1 (in tiles)
 		move.b	(a1)+,d2				; height-1 (in rows)
-
-		lea	(v_lvllayout).w,a3			; clear the whole buffer first,
-		move.w	#(v_lvllayout_end-v_lvllayout)/4-1,d0	; since small layouts leave rows unused
+		move.l	d1,d5
+		addq.l	#1,d5					; d5 = width in tiles
 		moveq	#0,d3
-    .clear:
-		move.l	d3,(a3)+
-		dbf	d0,.clear
-		lea	(v_lvllayout).w,a3
+		move.w	#$80,d3
+		divu.w	d5,d3					; repeat count = $80 / width
+		subq.w	#1,d3
 
-    .row:
-		movea.l	a3,a0					; FG destination for this row
+	.row:
+		movea.l	a3,a0
+		move.w	d3,d4
+	.repeat:
+		move.l	a1,-(sp)
 		move.w	d1,d0
-    .fgTile:
-		move.b	(a1)+,(a0)+				; copy FG tiles
-		dbf	d0,.fgTile
-
-		lea	layout_row_interlaced(a3),a0		; BG destination (interlaced $80 bytes below FG)
-		move.w	d1,d0
-    .bgTile:
-		move.b	(a1)+,(a0)+				; copy BG tiles
-		dbf	d0,.bgTile
-
-		lea	layout_row(a3),a3			; next row ($100 bytes)
+	.tile:
+		move.b	(a1)+,(a0)+
+		dbf	d0,.tile
+		movea.l	(sp)+,a1				; repeat the row across the $80 columns
+		dbf	d4,.repeat
+		lea	(a1,d5.w),a1				; advance to next source row
+		lea	layout_row(a3),a3			; next RAM row ($100 bytes)
 		dbf	d2,.row
 		rts
-; End of function LevelLayoutLoad
+; End of function LevelLayoutLoad2
+
