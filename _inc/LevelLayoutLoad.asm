@@ -19,10 +19,7 @@ LevelDataLoad:
 	; --- 128x128 Chunk Mappings ---
 		movea.l	(a2)+,a0				; get 128x128 chunk data pointer from level header
 		lea	(v_128x128).l,a1			; set target RAM buffer for 128x128 mappings
-		move.w	#(chunk_size_128*$100)/2-1,d0		; number of words to copy (full 128x128 buffer)
-.copyChunks:
-		move.w	(a0)+,(a1)+				; copy uncompressed chunk data to RAM
-		dbf	d0,.copyChunks
+		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunk data to buffer
 
 	; --- Level Layout (FG/BG) ---
 		bsr.w	LevelLayoutLoad				; load FG and BG layout
@@ -82,6 +79,7 @@ LevelLayoutLoad:
 ; d1 = plane offset in Level_Index (0 = FG, 4 = BG)
 ; a3 = destination RAM buffer
 ; ---------------------------------------------------------------------------
+
 LevelLayoutLoad2:
 		move.w	(v_zone_act).w,d0
 		cmpi.b	#id_Title,(v_gamemode).w		; is this the title screen?
@@ -94,7 +92,6 @@ LevelLayoutLoad2:
 		lea	(Level_Index).l,a1
 		move.l	(a1,d0.w),d0				; 4-byte offset relative to Level_Index
 		lea	(a1,d0.l),a1				; a1 = this plane's layout data
-
 		moveq	#0,d1
 		moveq	#0,d2
 		move.b	(a1)+,d1				; width-1 (in tiles)
