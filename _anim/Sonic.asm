@@ -45,7 +45,7 @@ id_Balance2:	sonani	SonAni_Balance2	; $1F
 id_SpinDash:	sonani	SonAni_Spindash	; $20
 id_Figure8:	sonani	SonAni_Figure8	; $21
 
-SonAni_Walk:	dc.b $FF, $A, $B, $C, $D, $E, $F, 8, 9,afEnd
+SonAni_Walk:	dc.b $FF, $B, $C, $D, $E, $F, 8, 9, $A,afEnd
 	even
 SonAni_Run:	    dc.b $FF,$28,$29,$2A,$2B,afEnd,afEnd,afEnd,afEnd,afEnd
 	even
