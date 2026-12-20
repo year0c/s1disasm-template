@@ -104,7 +104,20 @@ Sonic_AnglePos:
 
 ; loc_146C0:
 .above_floor:
-		cmpi.w	#$E,d1
+    ; Mercury Quarterloop Fix
+		move.b	obVelX(a0),d0
+		bpl.s	.next1
+		neg.b	d0
+
+	.next1:
+		addq.b	#5,d0			; ++ SpirituInsanum (4 -> 5)
+		cmpi.b	#$E,d0
+		bcs.s	.next2
+		move.b	#$E,d0
+
+	.next2:
+		cmp.b	d0,d1
+	; Quarterloop Fix End
 		bgt.s	.in_air					; branch if Sonic is > 14px above floor
 
 ; loc_146C6:
@@ -201,6 +214,34 @@ Sonic_Angle:
 	.left_nearer:
 		btst	#0,d2
 		bne.s	.snap_angle				; branch if bit 0 of angle is set
+    ; Mercury Quarterloop Fix
+		tst.b	sticktoconvex(a0)
+		bne.s	.onwheel
+		move.w	obVelY(a0),d6	; ++ SpirituInsanum
+		bpl.s	.yVelPositive	; ++ SpirituInsanum
+		neg.w	d6				; ++ SpirituInsanum
+
+	.yVelPositive:				; ++ SpirituInsanum
+		cmpi.w	#$80,d6			; ++ SpirituInsanum
+		bcc.s	.onwheel		; ++ SpirituInsanum
+		move.b	obAngle(a0),d6	; ++ SpirituInsanum
+		bpl.s	.fixpositive	; ++ SpirituInsanum
+		neg.b	d6				; ++ SpirituInsanum
+
+	.fixpositive:				; ++ SpirituInsanum
+		cmpi.b	#$30,d6			; ++ SpirituInsanum
+		bcc.s	.onwheel		; ++ SpirituInsanum
+		move.b	d2,d0
+		sub.b	obAngle(a0),d0
+		bpl.s	.positive
+		neg.b	d0
+
+	.positive:
+		cmpi.b	#$21,d0			; ++ SpirituInsanum ($20 -> $21)
+		bcc.s	.snap_angle
+
+	.onwheel:
+	; Quarterloop Fix End
 		move.b	d2,obAngle(a0)				; update angle
 		rts
 ; ===========================================================================
@@ -267,7 +308,20 @@ Sonic_WalkVertR:
 
 ; loc_147F2:
 .outside_wall:
-		cmpi.w	#$E,d1
+	; Mercury Quarterloop Fix
+		move.b	obVelY(a0),d0
+		bpl.s	.next1
+		neg.b	d0
+
+	.next1:
+		addq.b	#5,d0			; ++ SpirituInsanum (4 -> 5)
+		cmpi.b	#$E,d0
+		bcs.s	.next2
+		move.b	#$E,d0
+
+	.next2:
+		cmp.b	d0,d1
+	; Quarterloop Fix End
 		bgt.s	.in_air					; branch if Sonic is > 14px outside wall
 
 ; loc_147F8:
@@ -340,7 +394,20 @@ Sonic_WalkCeiling:
 
 ; loc_14894:
 .below_ceiling:
-		cmpi.w	#$E,d1
+	; Mercury Quarterloop Fix
+		move.b	obVelX(a0),d0
+		bpl.s	.next1
+		neg.b	d0
+
+	.next1:	
+		addq.b	#5,d0			; ++ SpirituInsanum (4 -> 5)
+		cmpi.b	#$E,d0
+		bcs.s	.next2
+		move.b	#$E,d0
+
+	.next2:
+		cmp.b	d0,d1
+	; Quarterloop Fix End
 		bgt.s	.in_air					; branch if Sonic is > 14px below ceiling
 
 ; loc_1489A:
@@ -413,7 +480,20 @@ Sonic_WalkVertL:
 
 ; loc_14936:
 .outside_wall:
-		cmpi.w	#$E,d1
+	; Mercury Quarterloop Fix
+		move.b	obVelY(a0),d0
+		bpl.s	.next1
+		neg.b	d0
+
+	.next1:
+		addq.b	#5,d0			; ++ SpirituInsanum (4 -> 5)
+		cmpi.b	#$E,d0
+		bcs.s	.next2
+		move.b	#$E,d0
+
+	.next2:
+		cmp.b	d0,d1
+	; Quarterloop Fix End
 		bgt.s	.in_air					; branch if Sonic is > 14px outside wall
 
 ; loc_1493C:
