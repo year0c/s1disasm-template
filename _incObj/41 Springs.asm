@@ -93,7 +93,19 @@ Spring_Up:	; Routine 2
 		move.w	spring_pow(a0),obVelY(a1)		; bounce Sonic upwards
 		bset	#status_in_air_bit,obStatus(a1)		; set Sonic's airborne flag
 		bclr	#status_on_object_bit,obStatus(a1)	; clear Sonic's on-platform flag
-		move.b	#id_Spring,obAnim(a1)			; use "bouncing" animation
+		btst	#status_rolling_bit,obStatus(a1)	; is Sonic in a ball state?
+		bne.s	.cancelFlip				; if yes, cancel any flip and skip the walk animation
+		move.b	#1,flip_angle(a1)			; start the flip
+		move.b	#2,flips_remaining(a1)			; number of turns
+		move.b	#4,flip_speed(a1)			; angle added per frame
+		clr.b	flip_turned(a1)				; right flip
+		bra.s	.setRoutine				; skip the cancel block
+	.cancelFlip:
+		clr.b	flip_angle(a1)				; cancel any leftover flip while rolling
+		clr.b	flips_remaining(a1)			; clear remaining turns
+		clr.b	flip_speed(a1)				; clear flip speed
+		clr.b	flip_turned(a1)				; clear flip direction
+	.setRoutine:
 		move.b	#2,obRoutine(a1)			; set Sonic to Sonic_Control routine
 		bclr	#status_on_object_bit,obStatus(a0)	; clear spring's Sonic touch flag
 		clr.b	obSolid(a0)				; clear spring's solidity flag
@@ -203,6 +215,28 @@ Spring_Down:	; Routine $E
 		neg.w	obVelY(a1)				; negate it to move Sonic downwards
 		bset	#status_in_air_bit,obStatus(a1)		; set Sonic's airborne flag
 		bclr	#status_on_object_bit,obStatus(a1)	; clear Sonic's on-platform flag
+		btst	#status_rolling_bit,obStatus(a1)	; is Sonic in a ball state?
+		bne.s	.cancelFlip				; if yes, cancel any flip
+
+		move.b	#1,flip_angle(a1)			; start the flip
+		move.b	#2,flips_remaining(a1)			; number of turns
+		move.b	#4,flip_speed(a1)			; angle added per frame
+
+		; Flip direction follows horizontal movement
+		tst.w	obVelX(a1)				; is Sonic moving left or right?
+		bpl.s	.flipRight				; if right (or still), branch
+		move.b	#1,flip_turned(a1)			; left flip
+		bra.s	.setRoutine
+	.flipRight:
+		clr.b	flip_turned(a1)				; right flip
+		bra.s	.setRoutine
+
+	.cancelFlip:
+		clr.b	flip_angle(a1)				; cancel any leftover flip while rolling
+		clr.b	flips_remaining(a1)			; clear remaining turns
+		clr.b	flip_speed(a1)				; clear flip speed
+		clr.b	flip_turned(a1)				; clear flip direction
+	.setRoutine:
 		move.b	#2,obRoutine(a1)			; set Sonic to Sonic_Control routine
 		bclr	#status_on_object_bit,obStatus(a0)	; clear spring's Sonic touch flag
 		clr.b	obSolid(a0)				; clear spring's solidity flag

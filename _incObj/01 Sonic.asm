@@ -101,14 +101,16 @@ Sonic_Control:	; Routine 2
 		bne.s	.nowindtunnel				; if not, branch
 		move.b	obPrevAni(a0),obAnim(a0)		; make sure Sonic is in the correct animation while in a wind tunnel
 
-; loc_12CA6:
 .nowindtunnel:
 		bsr.w	Sonic_Animate				; run Sonic's animation scripts
+
+		tst.b	flip_angle(a0)				; is a flip in progress?
+		beq.s	.noFlipFrame				; if not, keep the animation's frame
+		bsr.w	Sonic_FlipFrameLookup			; set obFrame and facing render bits from the flip angle
+.noFlipFrame:
 		tst.b	(f_playerctrl).w			; is object interactions ignore flag set?
 		bmi.s	.ignoreobjcoll				; if yes, branch
 		jsr	(ReactToItem).l				; handle object interaction with Sonic
-
-; loc_12CB6:
 .ignoreobjcoll:
 		bsr.w	Sonic_Loops				; handle Sonic running through loops
 		bsr.w	Sonic_LoadGfx				; update Sonic's graphics if necessary
@@ -353,6 +355,7 @@ Sonic_MdJump:	; While Sonic is in the air but not rolling
 ; loc_12E5C:
 .notunderwater:
 		bsr.w	Sonic_JumpAngle				; steadily return Sonic's angle while jumping to 0
+		bsr.w	Sonic_FlipUpdate			; advance the corkscrew flip and set its frame
 		bsr.w	Sonic_Floor				; handle collision with level while airborne
 		rts						; return
 ; ===========================================================================
@@ -383,10 +386,12 @@ Sonic_MdJump2:	; While Sonic is in the air and rolling (usually, but not limited
 ; loc_12EA6:
 .notunderwater:
 		bsr.w	Sonic_JumpAngle				; steadily return Sonic's angle while jumping to 0
+		bsr.w	Sonic_FlipUpdate			; advance the corkscrew flip and set its frame
 		bsr.w	Sonic_Floor				; handle collision with level while airborne
 		rts						; return
 ; End of Sonic_Modes
 
+        include "_incObj/sub Corkscrew.asm"
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1049,17 +1054,10 @@ Sonic_JumpDirection:
         move.w  (v_sonspeedacc).w,d5
         asl.w   #1,d5
 
-    ;   btst    #status_rolljumping_bit,obStatus(a0)    <--- Uncomment if you want rolljump lock.
-    ;   bne.s   .reset_screen                           <--- Uncomment if you want rolljump lock.
-
         move.w  obVelX(a0),d0
         btst    #bitL,(v_jpadhold2).w
         beq.s   .check_right
-        bset    #status_xflip_bit,obStatus(a0)
-
-        tst.b   objoff_2B(a0)
-        beq.s   .left_accel
-        bclr    #status_xflip_bit,obStatus(a0)
+        bset    #status_xflip_bit,obStatus(a0)	; face left while holding left
 
 .left_accel:
         sub.w   d5,d0
@@ -1918,26 +1916,30 @@ Sonic_FloorRight:
 Sonic_ResetOnFloor:
 		bclr	#status_pushing_bit,obStatus(a0)	; clear push flag
 		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
-	if FixBugs
-		; This line was placed too late into the routine,
-		; occasionally causing Sonic "sliding" on the floor
-		move.b	#id_Walk,obAnim(a0)			; use running/walking animation
-	endif
-		btst	#status_rolling_bit,obStatus(a0)	; check if Sonic is in a ball state
+		move.b	#id_Walk,obAnim(a0)			; use running/walking animation (set before the ball check to avoid sliding)
+
+		btst	#status_rolling_bit,obStatus(a0)	; is Sonic in a ball state?
 		beq.s	.notball				; if not, skip
 		bclr	#status_rolling_bit,obStatus(a0)	; clear ball flag
-		move.b	#sonic_height,obHeight(a0)		; set Sonic's hitbox height to standing
-		move.b	#sonic_width,obWidth(a0)		; set Sonic's hitbox width to standing
-	if FixBugs=0
-		move.b	#id_Walk,obAnim(a0)			; use running/walking animation
-	endif
-		subq.w	#sonic_height-sonic_roll_height,obY(a0)	; raise Sonic up 5 pixels so he's not inside the ground
+		move.b	#sonic_height,obHeight(a0)		; set hitbox height to standing
+		move.b	#sonic_width,obWidth(a0)		; set hitbox width to standing
+		subq.w	#sonic_height-sonic_roll_height,obY(a0)	; raise Sonic so he's not inside the ground
 
-; loc_137E4:
 .notball:
-		move.b	#0,jumping(a0)				; clear jump flag
-		move.w	#0,(v_itembonus).w			; clear enemy score chain
-		rts						; return
+		clr.b	jumping(a0)				; clear jump flag
+
+		tst.b	flip_angle(a0)				; is a flip still in progress?
+		beq.s	.noflip					; if not, skip
+		moveq	#0,d3					; no flip bits: normal orientation
+		bsr.w	Sonic_FlipSetRender			; restore facing-based render bits
+.noflip:
+		clr.b	flip_angle(a0)				; cancel any flip in progress
+		clr.b	flips_remaining(a0)			; clear remaining turns
+		clr.b	flip_speed(a0)				; clear flip speed
+		clr.b	flip_turned(a0)				; clear flip direction
+
+		clr.w	(v_itembonus).w				; clear enemy score chain
+		rts
 ; End of function Sonic_ResetOnFloor
 
 

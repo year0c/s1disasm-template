@@ -329,6 +329,10 @@ sub8_mapframe:		equ subspr_data+next_subspr*6+5	; objoff_39
 sub9_x_pos:		equ subspr_data+next_subspr*7+0	; objoff_3A/objoff_3B
 sub9_y_pos:		equ subspr_data+next_subspr*7+2	; objoff_3C/objoff_3D
 sub9_mapframe:		equ subspr_data+next_subspr*7+5	; objoff_3F
+flip_angle:         equ objoff_2B	    ; tumble angle, 360 degrees = 256
+flips_remaining:    equ objoff_2C	    ; flip revolutions left
+flip_speed:         equ objoff_2E	    ; angle added per frame (256 = one revolution)
+flip_turned:        equ objoff_2F	    ; 1 to invert the flip direction
 ; End of Sonic 2 variables
 
 ; Object variables used by Sonic

@@ -251,7 +251,7 @@ See_Spikeball_InAir_FallingDown:
 		move.w	see_origY(a0),d1			; get initial seesaw Y-position
 		add.w	(a2,d0.w),d1				; add relative spikeball Y-offset for current seesaw frame
 		cmp.w	obY(a0),d1				; has spikeball landed on the seesaw again?
-		bgt.s	.return					; if not, branch
+		bgt.w	.return					; if not, branch
 
 		movea.l	see_parent(a0),a1			; reload parent seesaw object (redundant)
 		moveq	#2,d1					; bounce if spikeball landed on left side
@@ -276,7 +276,20 @@ See_Spikeball_InAir_FallingDown:
 		bset	#status_in_air_bit,obStatus(a2)		; set Sonic's in-air flag
 		bclr	#status_on_object_bit,obStatus(a2)	; clear Sonic's on-platform flag
 		clr.b	jumping(a2)				; clear Sonic's jumping flag
-		move.b	#id_Spring,obAnim(a2)			; change Sonic's animation to "spring" ($10)
+
+		; Cancel any in-progress flip and restore facing-based render bits
+		tst.b	flip_angle(a2)				; is a flip in progress?
+		beq.s	.noFlipCancel				; if not, skip
+		move.b	obStatus(a2),d1				; get Sonic's status bitfield
+		andi.b	#status_xflip,d1			; keep only the facing flag
+		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a2)	; clear current flip bits
+		or.b	d1,obRender(a2)				; restore facing-based X-flip
+    .noFlipCancel:
+		clr.b	flip_angle(a2)				; cancel any in-progress flip
+		clr.b	flips_remaining(a2)			; clear remaining turns
+		clr.b	flip_speed(a2)				; clear flip speed
+		clr.b	flip_turned(a2)				; clear flip direction
+
 		move.b	#2,obRoutine(a2)			; force Sonic to Sonic_Control routine
 		move.w	#sfx_Spring,d0				; set spring sound
 		jsr	(QueueSound2).l				; play it
