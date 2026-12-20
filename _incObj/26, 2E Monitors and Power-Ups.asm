@@ -269,22 +269,22 @@ Pow_ChkShoes:
 		move.b	#1,(v_shoes).w				; set speed shoes flag (used for reverting when time ran out)
 		move.w	#20*60,(v_player+shoetime).w		; set time limit for speed shoes to 20 seconds
 
-		move.w	#son_maxspeed*2,(v_sonspeedmax).w	; double Sonic's top speed
-		move.w	#son_acceleration*2,(v_sonspeedacc).w	; double Sonic's acceleration
+		move.w	#sonic_maxspeed*2,(v_sonspeedmax).w	; double Sonic's top speed
+		move.w	#sonic_acceleration*2,(v_sonspeedacc).w	; double Sonic's acceleration
 
 		; In the prototype, Sonic's deceleration was $40 for his regular state and
 		; $80 when having speed shoes. While the former was doubled in the final
 		; game, the latter was not. It's hard to tell whether or not this was simply
 		; an oversight, or an intentional design choice.
-		move.w	#son_deceleration,(v_sonspeeddec).w 	; set Sonic's deceleration (same as regular)
+		move.w	#sonic_deceleration,(v_sonspeeddec).w 	; set Sonic's deceleration (same as regular)
 
 	if FixBugs
 		; Fix speed shoes for underwater state.
 		btst	#6,(v_player+obStatus).w		; is Sonic underwater?
 		beq.s	.notunderwater				; if not, branch
-		move.w	#son_maxspeed,(v_sonspeedmax).w		; initial Sonic's top speed
-		move.w	#son_acceleration,(v_sonspeedacc).w	; initial Sonic's acceleration
-		move.w	#son_deceleration,(v_sonspeeddec).w 	; initial Sonic's deceleration
+		move.w	#sonic_maxspeed,(v_sonspeedmax).w		; initial Sonic's top speed
+		move.w	#sonic_acceleration,(v_sonspeedacc).w	; initial Sonic's acceleration
+		move.w	#sonic_deceleration,(v_sonspeeddec).w 	; initial Sonic's deceleration
 	.notunderwater:
 	endif
 

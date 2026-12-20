@@ -75,9 +75,9 @@ Debug_Init:	; Routine 0
 		bclr	#status_underwater_bit,obStatus(a0)	; clear underwater status
 		beq.s	.notUnderwater				; if Sonic wasn't underwater, branch
 		jsr	(ResumeMusic).l				; resume music after a countdown
-		move.w  #son_maxspeed,(v_sonspeedmax).w		; restore Sonic's speed
-		move.w  #son_acceleration,(v_sonspeedacc).w	; restore Sonic's acceleration
-		move.w  #son_deceleration,(v_sonspeeddec).w	; restore Sonic's deceleration
+		move.w  #sonic_maxspeed,(v_sonspeedmax).w		; restore Sonic's speed
+		move.w  #sonic_acceleration,(v_sonspeedacc).w	; restore Sonic's acceleration
+		move.w  #sonic_deceleration,(v_sonspeeddec).w	; restore Sonic's deceleration
 	.notUnderwater:
 	endif
 
