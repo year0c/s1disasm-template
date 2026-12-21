@@ -102,8 +102,6 @@ Pri_Switch:     ; Routine 4
         move.w  #1*60,obTimeFrame(a0)
         clr.b   (f_timecount).w
         clr.b   (f_lockscreen).w
-        move.b  #1,(f_lockctrl).w
-        move.w  #(btnR<<8),(v_jpadhold2).w
         clr.b   obSolid(a0)
         bclr    #3,(v_player+obStatus).w
         bset    #1,(v_player+obStatus).w
@@ -215,6 +213,21 @@ Pri_EndAct:     ; Routine $E
         adda.w  d2,a1
         dbf     d0,.loopFindAnimals
 
+		move.b	#1,(f_lockctrl).w	; lock controls
+		clr.w	(v_jpadhold2).w		; clear inputs before locking controls
+
+		lea	(v_player).w,a1		; load Sonic object to a1
+		tst.b	obID(a1)		; has Sonic been deleted (because he entered the giant ring)?
+		beq.s	.bigRing		; if yes, branch
+		btst	#1,obStatus(a1)		; is Sonic still in the air?
+		bne.w	.return			; if yes, wait until he has landed
+
+		moveq	#0,d0			; set d0 to 0
+		move.w	d0,obInertia(a1)	; clear Sonic's ground inertia
+		move.w	d0,obVelX(a1)		; clear Sonic's X-velocity
+		move.b	#1,victorypose(a1)	; set Sonic's victory pose flag
+
+.bigRing:
         jsr     (GotThroughAct).l
     if FixBugs
         addq.l  #4,sp

@@ -269,13 +269,14 @@ Got_SBZ2_MoveOut: ; Routine $E
 		rts						; don't display card
 ; ---------------------------------------------------------------------------
 
-	; Got_SBZ2:
-	Got_SBZ2_StartCutscene:
+; Got_SBZ2:
+Got_SBZ2_StartCutscene:
 		cmpi.b	#4,obFrame(a0)				; is this the ring bonus element? (use ring bonus to control cutscene)
 		bne.w	DeleteObject				; if not, delete card element immediately
 
 		addq.b	#2,obRoutine(a0)			; set to Got_SBZ2_Boundary
 		clr.b	(f_lockctrl).w				; unlock controls
+		clr.b	(v_player+victorypose).w		; clear victory pose flag
 		move.w	#bgm_FZ,d0				; set FZ music
 		jmp	(QueueSound1).l				; play it
 ; ===========================================================================

@@ -26,7 +26,7 @@ id_Warp4:	sonani	SonAni_Blank	; $0C
 id_Stop:	sonani	SonAni_Stop	; $0D
 id_Float1:	sonani	SonAni_Float	; $0E
 id_Float2:	sonani	SonAni_Float	; $0F
-;id_SpringTwirl:	sonani	SonAni_Spring	; $10
+id_Victory:	sonani	SonAni_Victory	; $10
 id_Hang:	sonani	SonAni_Hang	; $11
 id_Leap1:	sonani	SonAni_Blank	; $12
 id_Leap2:	sonani	SonAni_Blank	; $13
@@ -62,7 +62,7 @@ SonAni_Wait:
 	dc.b   5,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5,  5
     dc.b   afBack, 6
 	even
-SonAni_Balance:	dc.b  $F,$58,$59,$5A,$5B,afEnd
+SonAni_Balance:	dc.b  $C,$58,$59,$5A,$5B,afEnd
 	even
 SonAni_LookUp:	dc.b   5,  6,  7,  afBack, 1
 	even
@@ -70,7 +70,7 @@ SonAni_Duck:	dc.b   5,$47,$48,  afBack, 1
 	even
 SonAni_Spindash:dc.b   0,$3D,$3E,$3D,$3F,$3D,$40,$3D,$41,$3D,$42,afEnd
 	even
-SonAni_Balance2:	dc.b  $F,$5C,$5D,$5E,$5F,afEnd
+SonAni_Balance2:	dc.b  $C,$5C,$5D,$5E,$5F,afEnd
 	even
 SonAni_Stop:	dc.b   7,$60,$61,afEnd
 	even
@@ -90,3 +90,5 @@ SonAni_Slide:	dc.b   9,$49,$4A,afEnd
 	even
 SonAni_Blank:	dc.b $77,  0,afChange, 0
 	even
+SonAni_Victory: dc.b   6,$7E,$7F,afEnd
+    even

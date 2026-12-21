@@ -336,6 +336,7 @@ flip_turned:        equ objoff_2F	    ; 1 to invert the flip direction
 ; End of Sonic 2 variables
 
 ; Object variables used by Sonic
+victorypose:	    equ objoff_2E		    ; flag set when Sonic should do his Sonic 3-styled victory pose
 flashtime:		equ $30					; time between flashes after getting hit (2 bytes)
 invtime:		equ $32					; time left for invincibility (2 bytes)
 shoetime:		equ $34					; time left for speed shoes (2 bytes)
