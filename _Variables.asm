@@ -12,9 +12,7 @@ ramaddr function x,(-(x&$80000000)<<1)|x
 v_ram_start_def:
 v_ram_start:		equ	v_ram_start_def&$FFFFFF		; 24-bit addressing
 
-v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
-v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
-v_128x128_end:
+            ds.b    $8000
 
 		    even
 Level_Layout:		ds.b	$1000				; level layout buffer ($1000 bytes)
@@ -325,7 +323,7 @@ v_scroll_block_2_size:	ds.w	1				; unused
 v_scroll_block_3_size:	ds.w	1				; unused
 v_scroll_block_4_size:	ds.w	1				; unused
 v_rom_blocks:		ds.l	1				; pointer for 16x16 blocks in ROM
-			ds.b	4				; unused
+v_rom_chunks:		ds.l	1				; pointer for 128x128 chunks in ROM
 v_levelvariables_end:
 
 v_spritetablebuffer:	ds.b	spritetable_entrysize*sprites_max ; sprite table (8*80=$280 bytes) (last $80 bytes are overwritten by v_palette_water_fading)

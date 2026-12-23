@@ -1558,9 +1558,7 @@ Tit_LoadText:
 
 		move.l	#Blk16_Title,(v_rom_blocks).w		; set Blk16 pointer to use GHZ blocks
 
-		lea	(Blk128_Title).l,a0			; load GHZ 128x128 mappings
-		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
-		bsr.w	PLC_Decompressor					; decompress Kosinski-compressed chunks mappings to buffer
+		move.l	#Blk128_Title,(v_rom_chunks).w		; set Blk128 pointer to use GHZ blocks
 
 		bsr.w	LevelLayoutLoad				; load title FG and BG layouts
 		moveq	#60-1,d0				; frames to manually wait on STP screen
@@ -4395,21 +4393,21 @@ Blk16_Title:	binclude	"map16/Title.unc"
 		even
 KosPM_Title:	binclude	"artkospm/8x8 - Title.kospm"	; Title screen patterns
 		even
-Blk128_Title:	binclude	"map128/Title.kosp"
+Blk128_Title:	binclude	"map128/Title.unc"
 		even
 
 Blk16_GHZ:	binclude	"map16/GHZ.unc"
 		even
 KosPM_GHZ:	binclude	"artkospm/8x8 - GHZ (Combined).kospm"	; GHZ patterns
 		even
-Blk128_GHZ:	binclude	"map128/GHZ.kosp"
+Blk128_GHZ:	binclude	"map128/GHZ.unc"
 		even
 
 Blk16_LZ:	binclude	"map16/LZ.unc"
 		even
 KosPM_LZ:		binclude	"artkospm/8x8 - LZ.kospm" ; LZ primary patterns
 		even
-Blk128_LZ:	binclude	"map128/LZ.kosp"
+Blk128_LZ:	binclude	"map128/LZ.unc"
 		even
 
 Blk16_MZ:	binclude	"map16/MZ.unc"
@@ -4418,10 +4416,10 @@ KosPM_MZ:		binclude	"artkospm/8x8 - MZ.kospm" ; MZ primary patterns
 		even
 Blk128_MZ:
 	if Revision=0
-		binclude	"map128/MZ (REV00).kosp"
+		binclude	"map128/MZ (REV00).unc"
 		even
 	else
-		binclude	"map128/MZ (REV01).kosp"
+		binclude	"map128/MZ (REV01).unc"
 		even
 	endif
 
@@ -4429,14 +4427,14 @@ Blk16_SLZ:	binclude	"map16/SLZ.unc"
 		even
 KosPM_SLZ:	binclude	"artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
 		even
-Blk128_SLZ:	binclude	"map128/SLZ.kosp"
+Blk128_SLZ:	binclude	"map128/SLZ.unc"
 		even
 
 Blk16_SYZ:	binclude	"map16/SYZ.unc"
 		even
 KosPM_SYZ:	binclude	"artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
 		even
-Blk128_SYZ:	binclude	"map128/SYZ.kosp"
+Blk128_SYZ:	binclude	"map128/SYZ.unc"
 		even
 
 Blk16_SBZ:	binclude	"map16/SBZ.unc"
@@ -4445,10 +4443,10 @@ KosPM_SBZ:	binclude	"artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
 		even
 Blk128_SBZ:
 	if Revision=0
-		binclude	"map128/SBZ (REV00).kosp"
+		binclude	"map128/SBZ (REV00).unc"
 		even
 	else
-		binclude	"map128/SBZ (REV01).kosp"
+		binclude	"map128/SBZ (REV01).unc"
 		even
 	endif
 
@@ -4456,7 +4454,7 @@ Blk16_Ending:	binclude	"map16/Ending.unc"
 		even
 KosPM_Ending:	binclude	"artkospm/8x8 - Ending.kospm" ; Ending sequence patterns
 		even
-Blk128_Ending:	binclude	"map128/Ending.kosp"
+Blk128_Ending:	binclude	"map128/Ending.unc"
 		even
 
 ; ---------------------------------------------------------------------------
