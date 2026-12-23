@@ -225,7 +225,7 @@ DLE_LZ12:
 DLE_LZ3:
 		tst.b	(f_switch+$F).w				; has switch $F	been pressed?
 		beq.s	.skip_layout				; if not, branch
-		lea	(v_lvllayout+((layout_row*5)+12)).w,a1	; wall cells at row 5, columns 12 and 13 (zero-based)
+		lea	(v_lvllayout+((layout_row*5)+12)).l,a1	; wall cells at row 5, columns 12 and 13 (zero-based)
 		cmpi.w	#$1718,(a1)
 		beq.s	.skip_layout				; branch if already modified
 		move.w	#$1718,(a1)				; overwrite both wall chunks in the RAM layout

@@ -59,17 +59,17 @@ LevelDataLoad:
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad:
-		lea	(v_lvllayout).w,a3			; clear the whole buffer first
+		lea	(v_lvllayout).l,a3			; clear the whole buffer first
 		move.w	#(v_lvllayout_end-v_lvllayout)/4-1,d1
 		moveq	#0,d0
 	.clear:
 		move.l	d0,(a3)+
 		dbf	d1,.clear
 
-		lea	(v_lvllayout).w,a3			; load foreground into RAM
+		lea	(v_lvllayout).l,a3			; load foreground into RAM
 		moveq	#0,d1					; FG is the first long of each act
 		bsr.w	LevelLayoutLoad2
-		lea	(v_lvllayoutbg).w,a3			; load background into RAM
+		lea	(v_lvllayout_bg).l,a3			; load background into RAM
 		moveq	#4,d1					; BG is the second long of each act
 		bra.w	LevelLayoutLoad2
 
@@ -97,8 +97,8 @@ LevelLayoutLoad2:
 		move.l	d1,d5
 		addq.l	#1,d5					; d5 = width in tiles
 		moveq	#0,d3
-		move.w	#$80,d3
-		divu.w	d5,d3					; repeat count = $80 / width
+		move.w	#layout_cols,d3				; CHANGED: repeat across the full row width
+		divu.w	d5,d3					; repeat count = layout_cols / width
 		subq.w	#1,d3
 
 	.row:
@@ -110,11 +110,10 @@ LevelLayoutLoad2:
 	.tile:
 		move.b	(a1)+,(a0)+
 		dbf	d0,.tile
-		movea.l	(sp)+,a1				; repeat the row across the $80 columns
+		movea.l	(sp)+,a1				; repeat the row across layout_cols
 		dbf	d4,.repeat
 		lea	(a1,d5.w),a1				; advance to next source row
-		lea	layout_row(a3),a3			; next RAM row ($100 bytes)
+		lea	layout_row(a3),a3			; CHANGED: next FG+BG row pair (layout_row)
 		dbf	d2,.row
 		rts
 ; End of function LevelLayoutLoad2
-

@@ -11,7 +11,7 @@ LoadTilesAsYouMove_BGOnly:
 
 		lea	(v_bg1_scroll_flags).w,a2		; load background draw flags
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		lea	(v_lvllayoutbg).w,a4			; load background layout
+		lea	(v_lvllayout_bg).l,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -35,7 +35,7 @@ LoadTilesAsYouMove:
 		; First, update the background
 		lea	(v_bg1_scroll_flags_dup).w,a2		; load background draw flags
 		lea	(v_bgscreenposx_dup).w,a3		; load background position data
-		lea	(v_lvllayoutbg).w,a4			; load background layout
+		lea	(v_lvllayout_bg).l,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -52,7 +52,7 @@ LoadTilesAsYouMove:
 		; Then, update the foreground
 		lea	(v_fg_scroll_flags_dup).w,a2		; load foreground draw flags
 		lea	(v_screenposx_dup).w,a3			; load foreground position data
-		lea	(v_lvllayout).w,a4			; load foreground layout
+		lea	(v_lvllayout).l,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 
 ; ---------------------------------------------------------------------------
@@ -742,17 +742,17 @@ GetBlockData_2:
 		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
 
 		; Turn Y coordinate into index into level layout
-		move.w	d4,d3					; copy X position to d3
-		andi.w	#$780,d3				; MJ: get within 780 (Not 380) (E00 pixels (not 700)) in multiples of 80
+		move.w	d4,d3					; copy Y position to d3
+		andi.w	#$F80,d3				; 32 rows of 128 pixels (was $780, which wrapped at 16)
 
 		; Turn X coordinate into index into level layout
 		lsr.w	#3,d5					; divide X by 8
 		move.w	d5,d0					; copy to d0
-		lsr.w	#4,d0					; MJ: divide by 10 (Not 20)
-		andi.w	#$7F,d0					; keep in range of layout's X size ($80 per row, $40 per plane)
+		lsr.w	#4,d0					; divide by 16 (one 128-pixel chunk)
+		andi.w	#$FF,d0					; keep in range of layout's X size (256 columns)
 
 		; Get chunk from level layout
-		lsl.w	#1,d3					; MJ: multiply by 2 (So it skips the BG)
+		lsl.w	#3,d3					; multiply by 8 (layout_row = $400 bytes per FG+BG row pair)
 		add.w	d3,d0					; fuse Y and X together (d0 = layout position of chunk)
 		moveq	#0,d3			; changed from -1 to 0
 		move.b	(a4,d0.w),d3				; load correct chunk ID from layout
@@ -875,14 +875,14 @@ LoadTilesFromStart:
 	; --- Foreground ---
 
 		lea	(v_screenposx).w,a3			; load foreground position data
-		lea	(v_lvllayout).w,a4			; load foreground layout
+		lea	(v_lvllayout).l,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 		bsr.s	DrawChunks				; draw level data to FG plane ($C000)
 
 	; --- Background ---
 
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		lea	(v_lvllayoutbg).w,a4			; load background layout
+		lea	(v_lvllayout_bg).l,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 
 		tst.b	(v_zone).w				; is current zone GHZ? (zone ID = 0)

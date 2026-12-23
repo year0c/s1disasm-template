@@ -66,7 +66,7 @@ WFall_OnWater:	; Routine 6
 ; loc_12B36:
 WFall_Priority:	; Routine 8
 		bclr	#7,obGfx(a0)				; render splash object on low-plane (hide behind level chunk)
-		cmpi.w	#$1718,(v_lvllayout+((layout_row*5)+12)).w ; MJ: is water slide layout currently altered? (P128)
+		cmpi.w	#$1718,(v_lvllayout+((layout_row*5)+12)).l ; MJ: is water slide layout currently altered? (P128)
 		bne.s	.animate				; if not, branch
 		bset	#7,obGfx(a0)				; render splash object on high-plane (make visible)
 

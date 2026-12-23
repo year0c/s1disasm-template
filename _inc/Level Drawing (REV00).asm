@@ -11,7 +11,7 @@ LoadTilesAsYouMove_BGOnly:
 
 		lea	(v_bg1_scroll_flags).w,a2		; load background draw flags
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		lea	(v_lvllayout_bg).w,a4			; load background layout
+		lea	(v_lvllayout_bg).l,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -35,7 +35,7 @@ LoadTilesAsYouMove:
 		; First, update the background
 		lea	(v_bg1_scroll_flags_dup).w,a2		; load background draw flags
 		lea	(v_bgscreenposx_dup).w,a3		; load background position data
-		lea	(v_lvllayout_bg).w,a4			; load background layout
+		lea	(v_lvllayout_bg).l,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -46,7 +46,7 @@ LoadTilesAsYouMove:
 		; Then, update the foreground
 		lea	(v_fg_scroll_flags_dup).w,a2		; load foreground draw flags
 		lea	(v_screenposx_dup).w,a3			; load foreground position data
-		lea	(v_lvllayout_fg).w,a4			; load foreground layout
+		lea	(v_lvllayout_fg).l,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 
 ; ---------------------------------------------------------------------------
@@ -707,14 +707,14 @@ LoadTilesFromStart:
 	; --- Foreground ---
 
 		lea	(v_screenposx).w,a3			; load foreground position data
-		lea	(v_lvllayout_fg).w,a4			; load foreground layout
+		lea	(v_lvllayout_fg).l,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 		bsr.s	DrawChunks				; draw level data to FG plane ($C000)
 
 	; --- Background ---
 
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		lea	(v_lvllayout_bg).w,a4			; load background layout
+		lea	(v_lvllayout_bg).l,a4			; load background layout
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		; fall-through to DrawChunks to draw level data to BG plane ($E000)...
 ; End of function LoadTilesFromStart

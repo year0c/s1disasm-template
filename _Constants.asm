@@ -127,8 +127,12 @@ tile_size:		equ 8*8/2				; size of a single 8x8 tile
 chunk_size_128:		equ $80					; size of a single 128x128 chunk
 plane_size_64x32:	equ 64*32*2				; size of plane in 512x256 mode
 
-layout_row_interlaced:	equ $80					; size of a single level layout row (FG/BG alternating)
-layout_row:		equ layout_row_interlaced*2		; size of a single level layout row (skipping over other plane)
+; Level layouts (word chunk IDs; the ID is in bits 0-9, the other bits are free)
+layout_cols:		equ 256				; chunks per row (32768 pixels wide)
+layout_rows:		equ 32				; rows in the buffer (4096 pixels tall)
+layout_plane_row:	equ layout_cols*2		; $200 bytes, one FG or BG row
+layout_row:		equ layout_plane_row*2		; $400 bytes, one FG+BG row pair (interlaced stride)
+layout_size:		equ layout_row*layout_rows	; $8000 bytes total
 
 ; Levels (zones)
 ; (Note: id_SS is only used by the level select)

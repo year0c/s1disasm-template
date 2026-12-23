@@ -12,15 +12,11 @@ ramaddr function x,(-(x&$80000000)<<1)|x
 v_ram_start_def:
 v_ram_start:		equ	v_ram_start_def&$FFFFFF		; 24-bit addressing
 
-            ds.b    $8000
+            ds.b    $1000
 
-		    even
-Level_Layout:		ds.b	$1000				; level layout buffer ($1000 bytes)
-Level_Layout_End:
-
-v_lvllayout:		equ	Level_Layout
-v_lvllayout_end:	equ	Level_Layout_End
-v_lvllayoutbg:		equ	Level_Layout+layout_row_interlaced
+v_lvllayout:		ds.b	layout_size			; level layout buffer ($8000 bytes)
+v_lvllayout_end:
+v_lvllayout_bg:		equ	v_lvllayout+layout_plane_row	; BG row starts after the FG row ($200 bytes in)
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
