@@ -4646,68 +4646,68 @@ Level_Index:
 
 Level_Null:	dc.l 0,0
 		even
-Level_GHZ1:	binclude	"levels/ghz1.unc"
+Level_GHZ1:	binclude	"levellayout/ghz1.unc"
 		even
-Level_GHZ2:	binclude	"levels/ghz2.unc"
+Level_GHZ2:	binclude	"levellayout/ghz2.unc"
 		even
-Level_GHZ3:	binclude	"levels/ghz3.unc"
+Level_GHZ3:	binclude	"levellayout/ghz3.unc"
 		even
-Level_GHZBg:	binclude	"levels/ghzbg.unc"
-		even
-
-Level_LZ1:	binclude	"levels/lz1.unc"
-		even
-Level_LZ2:	binclude	"levels/lz2.unc"
-		even
-Level_LZ3:	binclude	"levels/lz3.unc"
-		even
-Level_SBZ3:	binclude	"levels/sbz3.unc"
-		even
-Level_LZBg:	binclude	"levels/lzbg.unc"
+Level_GHZBg:	binclude	"levellayoutbg/ghzbg.unc"
 		even
 
-Level_MZ1:	binclude	"levels/mz1.unc"
+Level_LZ1:	binclude	"levellayout/lz1.unc"
 		even
-Level_MZ2:	binclude	"levels/mz2.unc"
+Level_LZ2:	binclude	"levellayout/lz2.unc"
 		even
-Level_MZ3:	binclude	"levels/mz3.unc"
+Level_LZ3:	binclude	"levellayout/lz3.unc"
 		even
-Level_MZBg:	binclude	"levels/mzbg.unc"
+Level_SBZ3:	binclude	"levellayout/sbz3.unc"
 		even
-
-Level_SLZ1:	binclude	"levels/slz1.unc"
-		even
-Level_SLZ2:	binclude	"levels/slz2.unc"
-		even
-Level_SLZ3:	binclude	"levels/slz3.unc"
-		even
-Level_SLZBg:	binclude	"levels/slzbg.unc"
+Level_LZBg:	binclude	"levellayoutbg/lzbg.unc"
 		even
 
-Level_SYZ1:	binclude	"levels/syz1.unc"
+Level_MZ1:	binclude	"levellayout/mz1.unc"
 		even
-Level_SYZ2:	binclude	"levels/syz2.unc"
+Level_MZ2:	binclude	"levellayout/mz2.unc"
 		even
-Level_SYZ3:	binclude	"levels/syz3.unc"
+Level_MZ3:	binclude	"levellayout/mz3.unc"
 		even
-Level_SYZBg:	binclude	"levels/syzbg.unc"
-		even
-
-Level_SBZ1:	binclude	"levels/sbz1.unc"
-		even
-Level_SBZ2:	binclude	"levels/sbz2.unc"
-		even
-Level_SBZBg:	binclude	"levels/sbzbg.unc"
+Level_MZBg:	binclude	"levellayoutbg/mzbg.unc"
 		even
 
-Level_End:	binclude	"levels/ending.unc"
+Level_SLZ1:	binclude	"levellayout/slz1.unc"
 		even
-Level_EndBg:	binclude	"levels/endingbg.unc"
+Level_SLZ2:	binclude	"levellayout/slz2.unc"
+		even
+Level_SLZ3:	binclude	"levellayout/slz3.unc"
+		even
+Level_SLZBg:	binclude	"levellayoutbg/slzbg.unc"
 		even
 
-Level_Title:	binclude	"levels/title.unc"
+Level_SYZ1:	binclude	"levellayout/syz1.unc"
 		even
-Level_TitleBg:	binclude	"levels/titlebg.unc"
+Level_SYZ2:	binclude	"levellayout/syz2.unc"
+		even
+Level_SYZ3:	binclude	"levellayout/syz3.unc"
+		even
+Level_SYZBg:	binclude	"levellayoutbg/syzbg.unc"
+		even
+
+Level_SBZ1:	binclude	"levellayout/sbz1.unc"
+		even
+Level_SBZ2:	binclude	"levellayout/sbz2.unc"
+		even
+Level_SBZBg:	binclude	"levellayoutbg/sbzbg.unc"
+		even
+
+Level_End:	binclude	"levellayout/ending.unc"
+		even
+Level_EndBg:	binclude	"levellayoutbg/endingbg.unc"
+		even
+
+Level_Title:	binclude	"levellayout/title.unc"
+		even
+Level_TitleBg:	binclude	"levellayoutbg/titlebg.unc"
 		even
 
 ; ---------------------------------------------------------------------------
