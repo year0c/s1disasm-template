@@ -3,6 +3,7 @@
 pkgs.mkShell {
   packages = with pkgs; [
     lua5_4
+    python3
   ];
 
   buildInputs = [ pkgs.icu ];

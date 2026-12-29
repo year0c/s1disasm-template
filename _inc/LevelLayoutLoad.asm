@@ -61,7 +61,7 @@ LevelDataLoad:
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad:
-		lea	(v_lvllayout).w,a3			; clear the whole buffer first
+		lea	(v_lvllayout).w,a3			; clear the foreground buffer only
 		move.w	#(v_lvllayout_end-v_lvllayout)/4-1,d1
 		moveq	#0,d0
 	.clear:
@@ -71,13 +71,12 @@ LevelLayoutLoad:
 		lea	(v_lvllayout).w,a3			; load foreground into RAM
 		moveq	#0,d1					; FG is the first long of each act
 		bsr.w	LevelLayoutLoad2
-		lea	(v_lvllayoutbg).w,a3			; load background into RAM
-		moveq	#4,d1					; BG is the second long of each act
+		moveq	#4,d1					; BG is the second long of each act (stored as ROM pointer)
 		bra.w	LevelLayoutLoad2
 
 ; ---------------------------------------------------------------------------
 ; d1 = plane offset in Level_Index (0 = FG, 4 = BG)
-; a3 = destination RAM buffer
+; a3 = destination RAM buffer (FG only)
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad2:
@@ -91,7 +90,14 @@ LevelLayoutLoad2:
 		add.w	d1,d0					; select FG or BG entry
 		lea	(Level_Index).l,a1
 		move.l	(a1,d0.w),d0				; 4-byte offset relative to Level_Index
-		lea	(a1,d0.l),a1				; a1 = this plane's layout data
+		lea	(a1,d0.l),a1				; a1 = this plane's layout header in ROM
+
+		tst.w	d1					; is this the background plane?
+		beq.s	.fg					; if not, branch
+		move.l	a1,(v_lvllayoutbg_rom).w		; store ROM pointer to BG layout header
+		rts
+
+	.fg:
 		moveq	#0,d1
 		moveq	#0,d2
 		move.b	(a1)+,d1				; width-1 (in tiles)
@@ -119,4 +125,3 @@ LevelLayoutLoad2:
 		dbf	d2,.row
 		rts
 ; End of function LevelLayoutLoad2
-

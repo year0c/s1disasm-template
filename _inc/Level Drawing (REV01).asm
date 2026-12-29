@@ -11,7 +11,8 @@ LoadTilesAsYouMove_BGOnly:
 
 		lea	(v_bg1_scroll_flags).w,a2		; load background draw flags
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		lea	(v_lvllayoutbg).w,a4			; load background layout
+		movea.l	(v_lvllayoutbg_rom).w,a4		; load background layout pointer from ROM
+		addq.l	#2,a4					; skip the width and height header bytes
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -35,7 +36,8 @@ LoadTilesAsYouMove:
 		; First, update the background
 		lea	(v_bg1_scroll_flags_dup).w,a2		; load background draw flags
 		lea	(v_bgscreenposx_dup).w,a3		; load background position data
-		lea	(v_lvllayoutbg).w,a4			; load background layout
+		movea.l	(v_lvllayoutbg_rom).w,a4		; load background layout pointer from ROM
+		addq.l	#2,a4					; skip the width and height header bytes
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 		bsr.w	DrawBG_Top				; draw the top section of the BG
 
@@ -881,7 +883,8 @@ LoadTilesFromStart:
 	; --- Background ---
 
 		lea	(v_bgscreenposx).w,a3			; load background position data
-		lea	(v_lvllayoutbg).w,a4			; load background layout
+		movea.l	(v_lvllayoutbg_rom).w,a4		; load background layout pointer from ROM
+		addq.l	#2,a4					; skip the width and height header bytes
 		move.w	#$6000,d2				; prepare VDP $E000 (BG plane) VRAM setting
 
 		tst.b	(v_zone).w				; is current zone GHZ? (zone ID = 0)

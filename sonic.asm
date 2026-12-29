@@ -1578,7 +1578,8 @@ Tit_LoadText:
 		lea	(vdp_control_port).l,a5			; set VDP control port
 		lea	(vdp_data_port).l,a6			; set VDP data port
 		lea	(v_bgscreenposx).w,a3			; get current background X position
-		lea	(v_lvllayoutbg).w,a4			; get location in level layout RAM where background is stored
+		movea.l	(v_lvllayoutbg_rom).w,a4		; get background layout pointer from ROM
+		addq.l	#2,a4					; skip the width and height header bytes
 
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)
 		bsr.w	DrawChunks				; draw initial background layer
