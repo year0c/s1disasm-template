@@ -103,7 +103,6 @@ Sonic_Control:	; Routine 2
 		bmi.s	.ignoreobjcoll				; if yes, branch
 		jsr	(ReactToItem).l				; handle object interaction with Sonic
 .ignoreobjcoll:
-		bsr.w	Sonic_Loops				; handle Sonic running through loops
 		bsr.w	Sonic_LoadGfx				; update Sonic's graphics if necessary
 		rts						; return
 ; End of function Sonic_Control
@@ -353,7 +352,11 @@ Sonic_MdJump:	; While Sonic is in the air but not rolling
 
 ; Obj01_MdRoll:
 Sonic_MdRoll:	; While Sonic is on the ground and rolling
+		tst.b	(f_forcespin).w				; is Sonic in forced spin mode?
+		bne.s	.skip_jump				; if so, branch
 		bsr.w	Sonic_Jump				; check if we need to jump
+
+	.skip_jump:
 		bsr.w	Sonic_SlopeResistRoll			; handle resistance from rolling up slopes
 		bsr.w	Sonic_RollSpeed				; update speed as Sonic rolls
 		bsr.w	Sonic_LevelBound			; make sure Sonic stays within level bounds and handle bottomless pits
@@ -865,8 +868,7 @@ Sonic_RollSpeed:
 		asl.w	#1,d6					; ...doubled while rolling
 		move.w	(v_sonspeedacc).w,d5			; get Sonic's current acceleration...
 		asr.w	#1,d5					; ...halved while rolling
-		move.w	(v_sonspeeddec).w,d4			; get Sonic's current deceleration...
-		asr.w	#2,d4					; ...divided by 4 while rolling
+		move.w	#$20,d4					; set Sonic's rolling deceleration...
 
 		tst.b	(f_slidemode).w				; is Sonic on a water slide? (LZ only)
 		bne.w	Sonic_AngledRollSpeed			; if yes, branch (no rolling)
@@ -914,11 +916,22 @@ Sonic_RollSlowdownDone:
 		tst.w	obInertia(a0)				; is Sonic standing still?
 		bne.s	Sonic_AngledRollSpeed			; if not, branch
 
+		tst.b	(f_forcespin).w				; is Sonic in forced spin mode?
+		bne.s	Sonic_KeepRolling			; if so, branch
+
 		bclr	#status_rolling_bit,obStatus(a0)	; clear rolling flag
 		move.b	#sonic_height,obHeight(a0)		; reset Sonic's hitbox height to default
 		move.b	#sonic_width,obWidth(a0)		; reset Sonic's hitbox width to default
 		move.b	#id_Wait,obAnim(a0)			; use "standing" animation
 		subq.w	#sonic_height-sonic_roll_height,obY(a0)	; adjust Y-position for standing
+		bra.s	Sonic_AngledRollSpeed
+; ---------------------------------------------------------------------------
+
+Sonic_KeepRolling:
+		move.w	#$400,obInertia(a0)			; give Sonic a bit more speed
+		btst	#status_xflip_bit,obStatus(a0)		; is Sonic facing left?
+		beq.s	Sonic_AngledRollSpeed			; if not, branch
+		neg.w	obInertia(a0)				; invert speed to go left
 ; ---------------------------------------------------------------------------
 
 ; loc_131CC:
@@ -1389,6 +1402,8 @@ Sonic_JumpHeight:
 
 ; loc_134C4:
 .capyvel:
+		tst.b	(f_forcespin).w				; is Sonic in forced spin mode?
+		bne.s	.return3				; if so, don't apply speed cap
 		cmpi.w	#-$FC0,obVelY(a0)			; is Sonic moving up just below the maximum screen scroll speed? (-$1000)
 		bge.s	.return2				; if not, branch
 		move.w	#-$FC0,obVelY(a0)			; force Sonic to stay below maximum screen scroll speed
@@ -1400,8 +1415,8 @@ Sonic_JumpHeight:
 		cmpi.w	#$FC0,obVelY(a0)			; is Sonic moving down just below the maximum screen scroll speed? ($1000)
 		ble.s	.return3				; if not, branch
 		move.w	#$FC0,obVelY(a0)			; force Sonic to stay below maximum screen scroll speed
-.return3:
 	endif
+.return3:
 		rts						; return
 ; End of function Sonic_JumpHeight
 
@@ -1653,7 +1668,6 @@ Sonic_FloorDown:
 		add.w	d1,obY(a0)				; fix Sonic to floor
 		move.b	d3,obAngle(a0)				; update Sonic's angle for the landed-on floor
 		bsr.w	Sonic_ResetOnFloor			; reset various flags and states back to standing state
-		move.b	#id_Walk,obAnim(a0)			; set to "walking" animation
 
 	if FixBugs
 		; Fix angle inconsistencies on sloped surfaces
@@ -1774,7 +1788,6 @@ Sonic_FloorLeft:
 		add.w	d1,obY(a0)				; align Sonic with floor
 		move.b	d3,obAngle(a0)				; update Sonic's angle for the landed-on floor
 		bsr.w	Sonic_ResetOnFloor			; reset various flags and states back to standing state
-		move.b	#id_Walk,obAnim(a0)			; set to "walking" animation
 		move.w	#0,obVelY(a0)				; completely clear Sonic's vertical speed when landing on a flat surface
 		move.w	obVelX(a0),obInertia(a0)		; convert in-air horizontal speed to ground speed when landing
 
@@ -1890,7 +1903,6 @@ Sonic_FloorRight:
 		add.w	d1,obY(a0)				; align Sonic with floor
 		move.b	d3,obAngle(a0)				; update Sonic's angle for the landed-on floor
 		bsr.w	Sonic_ResetOnFloor			; reset various flags and states back to standing state
-		move.b	#id_Walk,obAnim(a0)			; set to "walking" animation
 		move.w	#0,obVelY(a0)				; completely clear Sonic's vertical speed when landing on a flat surface
 		move.w	obVelX(a0),obInertia(a0)		; convert in-air horizontal speed to ground speed when landing
 
@@ -1907,18 +1919,24 @@ Sonic_FloorRight:
 ; ---------------------------------------------------------------------------
 
 Sonic_ResetOnFloor:
-		bclr	#status_pushing_bit,obStatus(a0)	; clear push flag
-		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
+		tst.b	(f_forcespin).w				; is Sonic in force spin mode?
+		bne.s	Sonic_ResetOnFloor_Part3		; if so, branch
 		move.b	#id_Walk,obAnim(a0)			; use running/walking animation (set before the ball check to avoid sliding)
 
+Sonic_ResetOnFloor_Part2:
 		btst	#status_rolling_bit,obStatus(a0)	; is Sonic in a ball state?
-		beq.s	.notball				; if not, skip
+	    beq.s	Sonic_ResetOnFloor_Part3		; if not, skip
+
 		bclr	#status_rolling_bit,obStatus(a0)	; clear ball flag
 		move.b	#sonic_height,obHeight(a0)		; set hitbox height to standing
 		move.b	#sonic_width,obWidth(a0)		; set hitbox width to standing
+		move.b	#id_Walk,obAnim(a0)			; use running/walking animation
 		subq.w	#sonic_height-sonic_roll_height,obY(a0)	; raise Sonic so he's not inside the ground
 
-.notball:
+Sonic_ResetOnFloor_Part3:
+		bclr	#status_pushing_bit,obStatus(a0)	; clear push flag
+		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
+		bclr	#status_rolljumping_bit,obStatus(a0)	; clear roll-jump flag
 		clr.b	jumping(a0)				; clear jump flag
 
 		tst.b	flip_angle(a0)				; is a flip still in progress?
@@ -2019,6 +2037,7 @@ Sonic_HurtStop:
 		move.b	#id_Walk,obAnim(a0)			; set to walking animation
 		subq.b	#2,obRoutine(a0)			; set routine back to Sonic_Control
 		move.w	#2*60,flashtime(a0)			; set flash time to 2 seconds of invulnerability frames
+		sf.b	(f_forcespin).w				; disable force spin mode
 
 ; locret_13860:
 .continuehurt:
@@ -2062,6 +2081,7 @@ Sonic_Death:	; Routine 6
 
 ; GameOver: <-- old misnomer (this routine ALSO handles game overs, but not just)
 Sonic_HandleDeath:
+		sf.b	(f_forcespin).w				; disable force spin mode
 	if FixBugs
 		; Fix the death boundary bug
 		; https://info.sonicretro.org/SCHG_How-to:Fix_the_death_boundary_bug
@@ -2142,45 +2162,6 @@ Sonic_ResetLevel: ; Routine 8
 		rts						; return
 ; End of function Sonic_ResetLevel
 
-
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; (Adjusted for ProjectSonic1TwoEight)
-; The name's a misnomer: loops are no longer handled here, only the S-tunnels.
-; Loops are dealt with by pathswappers with the 128x128 system.
-; ---------------------------------------------------------------------------
-
-Sonic_Loops:
-		tst.b	(v_zone).w				; is level GHZ?
-		bne.w	.return					; if not, branch
-
-		move.w	obY(a0),d0		; MJ: Load Y position
-		move.w	obX(a0),d1		; MJ: Load X position
-		andi.w	#$780,d0		; MJ: keep Y position within 800 pixels (in multiples of 80)
-		add.w	d0,d0			; MJ: multiply by 2 (Because every 80 bytes switch from FG to BG..)
-		lsr.w	#7,d1			; MJ: divide X position by 80 (00 = 0, 80 = 1, etc)
-		andi.w	#$7F,d1			; MJ: keep within 4000 pixels (4000 / 80 = 80)
-		add.w	d1,d0			; MJ: add together
-		lea	(v_lvllayout).w,a1	; MJ: Load address of layout
-		move.b	(a1,d0.w),d1		; MJ: collect correct 128x128 chunk ID based on the position of Sonic
-
-		lea	STunnel_Chunks_End(pc),a2			; MJ: lead list of S-Tunnel chunks
-		moveq	#(STunnel_Chunks_End-STunnel_Chunks)-1,d2	; MJ: get size of list
-
-.loop:
-		cmp.b	-(a2),d1	; MJ: is the chunk an S-Tunnel chunk?
-		dbeq	d2,.loop	; MJ: check for each listed S-Tunnel chunk
-		beq.w	Sonic_ChkRoll	; MJ: if so, branch
-
-.return:
-		rts	
-; End of function Sonic_Loops
-
-; ===========================================================================
-STunnel_Chunks:		; MJ: list of S-Tunnel chunks
-		dc.b	$75,$76,$77,$78
-		dc.b	$79,$7A,$7B,$7C
-STunnel_Chunks_End
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
