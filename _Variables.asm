@@ -24,11 +24,13 @@ v_lvllayout:		equ	Level_Layout
 v_lvllayout_end:	equ	Level_Layout_End
 
 v_lvllayoutbg_rom:	ds.l	1			; pointer to background layout in ROM
+v_lvllayoutbg_w:	ds.w	1			; background layout width (in chunks)
+v_lvllayoutbg_h:	ds.w	1			; background layout height (in chunks)
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
 
-            ds.b	$600-$C				;   unused
+            ds.b	$600-$10			;   unused
 
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)

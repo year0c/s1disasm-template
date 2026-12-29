@@ -1557,6 +1557,7 @@ Tit_LoadText:
 		bsr.w	DeformLayers				; initialize background deformation before fade-in (redundant here)
 
 		move.l	#Blk16_Title,(v_rom_blocks).w		; set Blk16 pointer to use GHZ blocks
+		move.l	#Level_TitleBg,(v_lvllayoutbg_rom).w	; title background layout, read from ROM
 
 		lea	(Blk128_Title).l,a0			; load GHZ 128x128 mappings
 		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
@@ -1582,7 +1583,7 @@ Tit_LoadText:
 		addq.l	#2,a4					; skip the width and height header bytes
 
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)
-		bsr.w	DrawChunks				; draw initial background layer
+		bsr.w	DrawChunks_BG				; draw initial background layer from ROM layout (real width and height)
 
 		lea	(v_ram_start+$6000).l,a1		; set middle of RAM to be used as decompression buffer (this overwrites unused chunk RAM)
 		lea	(Eni_Title).l,a0			; load title screen emblem mappings

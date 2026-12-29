@@ -150,7 +150,7 @@ DrawBG_Top:
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		moveq	#-16,d4					; set X and Y positions to top left of screen
 		moveq	#-16,d5					; ''
-		bsr.w	DrawBlocks_LR				; draw a horizontal line of blocks above the screen
+		bsr.w	DrawBlocks_LR_BG				; draw a horizontal line of blocks above the screen
 
 	; --- BG Bottom ---
 
@@ -165,7 +165,7 @@ DrawBG_Top:
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		move.w	#224,d4					; set X and Y positions to bottom left of screen
 		moveq	#-16,d5					; ''
-		bsr.w	DrawBlocks_LR				; draw a horizontal line of blocks below the screen
+		bsr.w	DrawBlocks_LR_BG				; draw a horizontal line of blocks below the screen
 
 	; --- BG Left (Top Section) ---
 
@@ -180,7 +180,7 @@ DrawBG_Top:
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		moveq	#-16,d4					; set X and Y positions to top left of screen
 		moveq	#-16,d5					; ''
-		bsr.w	DrawBlocks_TB				; draw a vertical line of blocks to the left of the screen
+		bsr.w	DrawBlocks_TB_BG				; draw a vertical line of blocks to the left of the screen
 
 	; --- BG Right (Top Section) ---
 
@@ -195,7 +195,7 @@ DrawBG_Top:
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		moveq	#-16,d4					; set X and Y positions to top right of screen
 		move.w	#320,d5					; ''
-		bsr.w	DrawBlocks_TB				; draw a vertical line of blocks to the right of the screen
+		bsr.w	DrawBlocks_TB_BG				; draw a vertical line of blocks to the right of the screen
 
 	; locj_6D70:
 	.checkTopAll:
@@ -209,7 +209,7 @@ DrawBG_Top:
 		moveq	#-16,d4					; set Y position to top of screen
 		moveq	#0,d5					; clear X position (start at very left of screen)
 		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
-		bsr.w	DrawBlocks_LR_3				; draw a horizontal line of blocks above the screen
+		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks above the screen
 
 	; locj_6D88:
 	.checkBottomAll:
@@ -223,7 +223,7 @@ DrawBG_Top:
 		move.w	#224,d4					; set Y position to bottom of screen
 		moveq	#0,d5					; clear X position (start at very left of screen)
 		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
-		bsr.w	DrawBlocks_LR_3				; draw a horizontal line of blocks below the screen
+		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks below the screen
 
 ; locret_69F2:
 .return:
@@ -254,7 +254,7 @@ DrawBG_Bottom:
 		move.w	#224/2,d4				; draw the bottom half of the screen
 		moveq	#-16,d5					; x coordinate - left of screen
 		moveq	#3-1,d6					; draw three rows... could this be a repurposed version of the above unused code?
-		bsr.w	DrawBlocks_TB_2				; draw three blocks vertically to the left of the screen
+		bsr.w	DrawBlocks_TB_BG_2				; draw three blocks vertically to the left of the screen
 
 ; locj_6DD2:
 .checkRight:
@@ -268,7 +268,7 @@ DrawBG_Bottom:
 		move.w	#224/2,d4				; draw the bottom half of the screen
 		move.w	#320,d5					; x coordinate - right of screen
 		moveq	#3-1,d6					; draw three Blocks
-		bsr.w	DrawBlocks_TB_2				; draw three blocks vertically to the right of the screen
+		bsr.w	DrawBlocks_TB_BG_2				; draw three blocks vertically to the right of the screen
 
 ; locj_6DF2:
 .return:
@@ -312,7 +312,7 @@ Draw_SBZ:
 		movem.l	d4-d5,-(sp)				; store X and Y positions
 		bsr.w	Calc_VRAM_Pos				; d0 = VDP command for bg nametable
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
-		bsr.w	DrawBlocks_LR				; draw full row on top or bottom of screen
+		bsr.w	DrawBlocks_LR_BG				; draw full row on top or bottom of screen
 		bra.s	.checkMore				; check for more work to do
 
 	; locj_6E5E:
@@ -322,7 +322,7 @@ Draw_SBZ:
 		bsr.w	Calc_VRAM_Pos_2				; get the plane position (ignore d5 = X width)
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
 		moveq	#(512/16)-1,d6				; draw entire row
-		bsr.w	DrawBlocks_LR_3				; draw a horizontal line of blocks above or below the screen
+		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks above or below the screen
 ; ---------------------------------------------------------------------------
 
 ; locj_6E72:
@@ -370,7 +370,7 @@ DrawBG_Block3:
 		move.w	#64,d4					; y coordinate - fourth line from top of screen
 		moveq	#-16,d5					; x coordinate - left of screen
 		moveq	#3-1,d6					; draw three blocks
-		bsr.w	DrawBlocks_TB_2				; draw three blocks vertically to the left of the screen
+		bsr.w	DrawBlocks_TB_BG_2				; draw three blocks vertically to the left of the screen
 
 ; locj_6ED0:
 .checkRight:
@@ -384,7 +384,7 @@ DrawBG_Block3:
 		move.w	#64,d4					; y coordinate - fourth line from top of screen
 		move.w	#320,d5					; x coordinate - right of screen
 		moveq	#3-1,d6					; draw three blocks
-		bsr.w	DrawBlocks_TB_2				; draw three blocks vertically to the right of the screen
+		bsr.w	DrawBlocks_TB_BG_2				; draw three blocks vertically to the right of the screen
 
 ; locj_6EF0:
 .return:
@@ -432,7 +432,7 @@ Draw_MZ:
 		movem.l	d4-d5,-(sp)				; store X and Y positions
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
-		bsr.w	DrawBlocks_LR				; draw full row on top or bottom of screen
+		bsr.w	DrawBlocks_LR_BG				; draw full row on top or bottom of screen
 		bra.s	.checkMore				; check for more work to do
 
 	; locj_6F9A:
@@ -442,7 +442,7 @@ Draw_MZ:
 		bsr.w	Calc_VRAM_Pos_2				; get the plane position (ignore d5 = X width)
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
 		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
-		bsr.w	DrawBlocks_LR_3				; draw a horizontal line of blocks above or below the screen
+		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks above or below the screen
 ; ---------------------------------------------------------------------------
 
 ; locj_6FAE:
@@ -507,7 +507,9 @@ DrawBG_ColumnForBGIndex:
 		movea.w	DrawBG_XPosCopy_Ptrs(pc,d0.w),a3	; use that value to retrieve relevant BG screen position data
 		movem.l	d4-d5/a0,-(sp)				; store X and Y positions, and BG_ScrollBlockMap pointer
 		movem.l	d4-d5,-(sp)				; store X and Y positions
-		bsr.w	GetBlockData				; load block
+		movea.l	(v_lvllayoutbg_rom).w,a4		; a4 = background layout in ROM
+		addq.l	#2,a4					; skip width and height header bytes
+		bsr.w	GetBlockData_BG				; load block from ROM layout
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		bsr.w	DrawBlock				; draw the tiles from the block correctly
@@ -564,6 +566,47 @@ DrawBlocks_LR_2:
 ; End of function DrawBlocks_LR
 
 
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Subroutine to draw a horizontal row of background blocks (ROM layout)
+;
+; input:
+; 	d0.l = VDP control port address of plane position (words swapped for convenience)
+; 	d2.w = VRAM address of plane to use (usually $C000 or $E000)
+; 	d4.w = Screen Y draw position
+; 	d5.w = Screen X draw position
+; 	d6.w = Blocks to draw (DrawBlocks_LR_BG_2 only)
+; 	a3.l = Screen position data
+; 	a5.l = VDP control port
+; 	a6.l = VDP data port
+; ---------------------------------------------------------------------------
+
+; Drawn from left to right when the camera is moving up or down.
+; Reads the background layout directly from ROM via v_lvllayoutbg_rom.
+
+DrawBlocks_LR_BG:
+		moveq	#((320+16+16)/16)-1,d6			; prepare number of blocks (entire width of the screen + two extra columns)
+
+DrawBlocks_LR_BG_2:
+		move.l	#$800000,d7				; prepare plane row advance rate ($80 bytes per row for *512 plane width)
+		move.l	d0,d1					; store VDP plane address
+
+	.nextBlock:
+		movem.l	d4-d5,-(sp)				; store X and Y positions
+		movea.l	(v_lvllayoutbg_rom).w,a4		; a4 = background layout in ROM
+		addq.l	#2,a4					; skip width and height header bytes
+		bsr.w	GetBlockData_BG				; load block from ROM layout
+		move.l	d1,d0					; load VDP plane address
+		bsr.w	DrawBlock				; draw the tiles from the block correctly
+		addq.b	#4,d1					; increase VDP plane address to the right by 2 tiles (1 block)
+		andi.b	#$7F,d1					; wrap if necessary
+		movem.l	(sp)+,d4-d5				; restore X and Y positions
+		addi.w	#16,d5					; advance X position right by 1 block
+		dbf	d6,.nextBlock				; repeat for number of blocks in the strip
+		rts						; return
+; End of function DrawBlocks_LR_BG
+
+
 ; ---------------------------------------------------------------------------
 ; Alternate version of DrawBlocks_LR_2 introduced in REV01,
 ; calling GetBlockData_2 instead (ignore d5 = screen X draw offset)
@@ -586,6 +629,31 @@ DrawBlocks_LR_3:
 		dbf	d6,.nextBlock				; repeat for number of blocks in the strip
 		rts						; return
 ; End of function DrawBlocks_LR_3
+
+; ---------------------------------------------------------------------------
+; Alternate version of DrawBlocks_LR_BG_2, calling GetBlockData_BG_2 instead
+; (ignores d5 = screen X draw offset). Reads the background layout from ROM.
+; ---------------------------------------------------------------------------
+
+; DrawTiles_LR_3_BG: DrawRow_IgnoreX_BG:
+DrawBlocks_LR_BG_3:
+		move.l	#$800000,d7				; prepare plane row advance rate ($80 bytes per row for *512 plane width)
+		move.l	d0,d1					; store VDP plane address
+
+	.nextBlock:
+		movem.l	d4-d5,-(sp)				; store X and Y positions
+		movea.l	(v_lvllayoutbg_rom).w,a4		; a4 = background layout in ROM
+		addq.l	#2,a4					; skip width and height header bytes
+		bsr.w	GetBlockData_BG_2			; load block from ROM layout (skip d5 = X draw offset)
+		move.l	d1,d0					; load VDP plane address
+		bsr.w	DrawBlock				; draw the tiles from the block correctly
+		addq.b	#4,d1					; increase VDP plane address to the right by 2 tiles (1 block)
+		andi.b	#$7F,d1					; wrap if necessary
+		movem.l	(sp)+,d4-d5				; restore X and Y positions
+		addi.w	#16,d5					; advance X position right by 1 block
+		dbf	d6,.nextBlock				; repeat for number of blocks in the strip
+		rts						; return
+; End of function DrawBlocks_LR_BG_3
 
 
 ; ===========================================================================
@@ -628,6 +696,45 @@ DrawBlocks_TB_2:
 		dbf	d6,.nextBlock				; repeat for number of blocks in the strip
 		rts						; return
 ; End of function DrawBlocks_TB
+
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Subroutine to draw a vertical column of background blocks from ROM
+;
+; input:
+; 	d0.l = VDP control port address of plane position (words swapped for convenience)
+; 	d2.w = VRAM address of plane to use (usually $C000 or $E000)
+; 	d4.w = Screen Y draw position
+; 	d5.w = Screen X draw position
+; 	d6.w = Blocks to draw (DrawBlocks_TB_BG_2 only)
+; 	a3.l = Screen position data
+; 	a4.l = ROM layout address (v_lvllayoutbg_rom + 2)
+; 	a5.l = VDP control port
+; 	a6.l = VDP data port
+; ---------------------------------------------------------------------------
+
+; DrawBlocks_TB_BG: DrawColumn_BG:
+DrawBlocks_TB_BG:
+		moveq	#((224+16+16)/16)-1,d6			; prepare number of blocks (entire height of the screen + two extra rows)
+
+; DrawBlocks_TB_BG_2: DrawColumn_Partial_BG:
+DrawBlocks_TB_BG_2:
+		move.l	#$800000,d7				; prepare plane row advance rate ($80 bytes per row for *512 plane width)
+		move.l	d0,d1					; store VDP plane address
+
+	.nextBlock:
+		movem.l	d4-d5,-(sp)				; store X and Y positions
+		bsr.w	GetBlockData_BG				; load block from ROM (handles wrapping by real width/height)
+		move.l	d1,d0					; load VDP plane address
+		bsr.w	DrawBlock				; draw the tiles from the block correctly
+		addi.w	#$100,d1				; increase VDP plane address down by 2 rows (1 block)
+		andi.w	#$FFF,d1				; wrap if necessary
+		movem.l	(sp)+,d4-d5				; restore X and Y positions
+		addi.w	#16,d4					; advance Y position down by 1 block
+		dbf	d6,.nextBlock				; repeat for number of blocks in the strip
+		rts						; return
+; End of function DrawBlocks_TB_BG
 
 
 ; ===========================================================================
@@ -789,6 +896,74 @@ GetBlockData_2:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
+; Subroutine to obtain the background block data and address (ROM layout)
+;
+; input:
+; 	d4.w = Screen Y draw position
+; 	d5.w = Screen X draw position (skipped for GetBlockData_BG_2)
+; 	a3.l = Screen position data
+; 	a4.l = Background layout data in ROM (after the 2-byte header)
+; 	v_lvllayoutbg_w = layout width in chunks
+; 	v_lvllayoutbg_h = layout height in chunks
+;
+; output:
+; 	a0.l = Address of block ID in chunk RAM
+; 	a1.l = Address of block
+; ---------------------------------------------------------------------------
+
+GetBlockData_BG:
+		add.w	(a3),d5					; add Screen X position
+
+GetBlockData_BG_2:
+		add.w	4(a3),d4				; add Screen Y position
+		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
+
+		; Chunk row = (Y / 128) mod height
+		moveq	#0,d3					; clear upper word before the divide
+		move.w	d4,d3
+		lsr.w	#7,d3					; d3.w = Y / 128
+		divu.w	(v_lvllayoutbg_h).w,d3
+		swap	d3
+		mulu.w	(v_lvllayoutbg_w).w,d3
+
+		; Chunk column = (X / 128) mod width
+		moveq	#0,d0
+		move.w	d5,d0
+		lsr.w	#7,d0					; d0.w = X / 128
+		divu.w	(v_lvllayoutbg_w).w,d0			; quotient in low word, remainder in high word
+		swap	d0					; d0.w = col mod width
+		add.w	d0,d3					; d3.w = row*width + col
+
+		; Get chunk ID from ROM layout
+		move.w	d3,d0					; index into layout
+		moveq	#$FFFFFFFF,d3				; prepare RAM address ($FFFF???? for chunk table)
+		move.b	(a4,d0.w),d3				; load chunk ID from layout
+		andi.w	#$FF,d3					; keep within FF
+		lsl.w	#7,d3					; 128 bytes per chunk
+
+		; Turn Y coordinate into index into chunk
+		andi.w	#$70,d4					; keep Y pos within 80 pixels
+
+		; Turn X coordinate into index into chunk
+		lsr.w	#3,d5					; divide X by 8
+		andi.w	#$E,d5					; keep X pos within 10
+
+		; Get block metadata from chunk
+		add.w	d4,d3					; add block's Y position to the chunk address
+		add.w	d5,d3					; add block's X position to the chunk address
+		movea.l	d3,a0					; copy chunk/block address to a0
+		move.w	(a0),d3					; load block ID from chunk
+
+		; Turn block ID into address
+		andi.w	#$3FF,d3				; get only block ID
+		lsl.w	#3,d3					; 8 bytes per block
+		adda.w	d3,a1					; advance block RAM to correct block location
+		rts
+; End of function GetBlockData_BG
+
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
 ; Subroutine to calculate the plane position for VRAM $C000 - $FFFF
 ;
 ; input:
@@ -895,8 +1070,7 @@ LoadTilesFromStart:
 		beq.w	Draw_SBZ_act1_BG			; if yes, branch
 		cmpi.b	#id_EndZ,(v_zone).w			; is current zone the ending sequenc?
 		beq.w	Draw_GHZ_BG				; if yes, branch (use GHZ)
-
-		; fall-through to DrawChunks to draw level data to BG plane ($E000)...
+		bra.w	DrawChunks_BG				; draw level data to BG plane ($E000) from the ROM layout
 
 ; End of function LoadTilesFromStart
 
@@ -924,6 +1098,30 @@ DrawChunks:
 		dbf	d6,.nextRow				; repeat for all horizontal row strips
 		rts						; return
 ; End of function DrawChunks
+
+
+; ---------------------------------------------------------------------------
+; Drawing an entire background plane's worth of level graphics from ROM
+; ---------------------------------------------------------------------------
+
+DrawChunks_BG:
+		moveq	#-16,d4					; start Y position at -16 (outside of screen)
+		moveq	#((224+16+16)/16)-1,d6			; prepare number of blocks (entire height of the screen + two extra rows)
+
+	.nextRow:
+		movem.l	d4-d6,-(sp)				; store X position and "strip counter" data
+		moveq	#0,d5					; clear X position (start at very left of screen)
+		move.w	d4,d1					; store Y position in d1
+		bsr.w	Calc_VRAM_Pos				; get plane/VRAM address
+		move.w	d1,d4					; reload Y position back to d4
+		moveq	#0,d5					; reclear X position (start at very left of screen)
+		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
+		bsr.w	DrawBlocks_LR_BG_2			; draw the horizontal strip from ROM
+		movem.l	(sp)+,d4-d6				; restore X position and "strip counter" data
+		addi.w	#16,d4					; advance down to next row
+		dbf	d6,.nextRow				; repeat for all horizontal row strips
+		rts						; return
+; End of function DrawChunks_BG
 
 
 ; ===========================================================================
@@ -1035,7 +1233,7 @@ DrawBG_RowForBGIndex:
 		movem.l	d4-d5,-(sp)				; store X and Y positions
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
-		bsr.w	DrawBlocks_LR				; draw full row on top or bottom of screen
+		bsr.w	DrawBlocks_LR_BG				; draw full row on top or bottom of screen
 		bra.s	.return					; return
 
 	; locj_72da:
@@ -1045,7 +1243,7 @@ DrawBG_RowForBGIndex:
 		bsr.w	Calc_VRAM_Pos_2				; get the plane position (ignore d5 = X width)
 		movem.l	(sp)+,d4-d5				; restore X and Y positions
 		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
-		bsr.w	DrawBlocks_LR_3				; draw a horizontal line of blocks above or below the screen
+		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks above or below the screen
 
 ; locj_72EE:
 .return:

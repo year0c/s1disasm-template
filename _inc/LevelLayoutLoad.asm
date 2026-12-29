@@ -95,6 +95,14 @@ LevelLayoutLoad2:
 		tst.w	d1					; is this the background plane?
 		beq.s	.fg					; if not, branch
 		move.l	a1,(v_lvllayoutbg_rom).w		; store ROM pointer to BG layout header
+		moveq	#0,d0
+		move.b	(a1)+,d0				; width-1 (in chunks)
+		addq.w	#1,d0
+		move.w	d0,(v_lvllayoutbg_w).w			; store width
+		moveq	#0,d0
+		move.b	(a1)+,d0				; height-1 (in chunks)
+		addq.w	#1,d0
+		move.w	d0,(v_lvllayoutbg_h).w			; store height
 		rts
 
 	.fg:
