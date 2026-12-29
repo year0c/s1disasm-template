@@ -918,10 +918,12 @@ GetBlockData_BG_2:
 		add.w	4(a3),d4				; add Screen Y position
 		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
 
-		; Chunk row = (Y / 128) mod height
-		moveq	#0,d3					; clear upper word before the divide
-		move.w	d4,d3
-		lsr.w	#7,d3					; d3.w = Y / 128
+		; Chunk row = ((Y + height*128) / 128) mod height
+		moveq	#0,d3
+		move.w	(v_lvllayoutbg_h).w,d3
+		lsl.w	#7,d3					; height in pixels
+		add.w	d4,d3					; shift negative Y into positive range
+		lsr.w	#7,d3					; d3.w = shifted Y / 128
 		divu.w	(v_lvllayoutbg_h).w,d3
 		swap	d3
 		mulu.w	(v_lvllayoutbg_w).w,d3
