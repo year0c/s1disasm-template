@@ -16,12 +16,8 @@ v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-		    even
-Level_Layout:		ds.b	$1000				; level layout buffer ($1000 bytes)
-Level_Layout_End:
-
-v_lvllayout:		equ	Level_Layout
-v_lvllayout_end:	equ	Level_Layout_End
+v_lvllayout:		ds.b	$1000				; level layout buffer ($1000 bytes)
+v_lvllayout_end:    equ  	*
 
 v_lvllayoutbg_rom:	ds.l	1			; pointer to background layout in ROM
 v_lvllayoutbg_w:	ds.w	1			; background layout width (in chunks)
