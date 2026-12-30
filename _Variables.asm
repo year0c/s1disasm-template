@@ -18,13 +18,13 @@ v_128x128_end:
 
             ds.b    $FFC
 
-v_lvllayout_rom:	ds.l	1				; pointer to foreground layout in ROM
-v_lvllayout_w:	    ds.w	1				; foreground layout width (in blocks)
-v_lvllayout_h:	    ds.w	1				; foreground layout height (in blocks)
-v_lvllayoutbg_rom:	ds.l	1			; pointer to background layout in ROM
-v_lvllayoutbg_w:	ds.w	1			; background layout width (in chunks)
-v_lvllayoutbg_h:	ds.w	1			; background layout height (in chunks)
-v_lvllayout_cols:   ds.w    1
+v_lvllayout_fg:	        ds.l	1		; pointer to foreground layout in ROM
+v_lvllayout_fg_width:	    ds.w	1		; foreground layout width (in blocks)
+v_lvllayout_fg_height:	    ds.w	1		; foreground layout height (in blocks)
+v_lvllayout_bg:	        ds.l	1		; pointer to background layout in ROM
+v_lvllayout_bg_width:	    ds.w	1		; background layout width (in chunks)
+v_lvllayout_bg_height:	    ds.w	1		; background layout height (in chunks)
+v_lvllayout_columns:    ds.w    1
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM

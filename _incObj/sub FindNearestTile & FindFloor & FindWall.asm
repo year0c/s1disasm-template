@@ -17,21 +17,21 @@ FindNearestTile:
 		bmi.s	.gotChunk
 		move.w	d2,d0
 		lsr.w	#7,d0					; d0 = row (Y / 128)
-		cmp.w	(v_lvllayout_h).w,d0
+		cmp.w	(v_lvllayout_fg_height).w,d0
 		bhs.s	.gotChunk				; below layout
-		mulu.w	(v_lvllayout_w).w,d0			; d0 = row * width
+		mulu.w	(v_lvllayout_fg_width).w,d0			; d0 = row * width
 
 		move.w	d3,d1
 		asr.w	#7,d1					; d1 = X / 128 (signed)
 		andi.w	#$7F,d1					; wrap to 128-column grid
-		cmp.w	(v_lvllayout_cols).w,d1
+		cmp.w	(v_lvllayout_columns).w,d1
 		bhs.s	.gotChunk				; beyond repeated span
 		andi.l	#$FFFF,d1				; clear upper word before divu.w
-		divu.w	(v_lvllayout_w).w,d1			; remainder in high word
+		divu.w	(v_lvllayout_fg_width).w,d1			; remainder in high word
 		swap	d1					; d1.w = col mod width
 		add.w	d1,d0					; d0 = cell index
 
-		movea.l	(v_lvllayout_rom).w,a1			; FG layout cells (after header)
+		movea.l	(v_lvllayout_fg).w,a1			; FG layout cells (after header)
 		moveq	#0,d1
 		move.b	(a1,d0.w),d1				; d1 = chunk number
 		lsl.w	#7,d1					; 128 bytes per chunk

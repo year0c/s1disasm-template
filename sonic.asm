@@ -1557,7 +1557,7 @@ Tit_LoadText:
 		bsr.w	DeformLayers				; initialize background deformation before fade-in (redundant here)
 
 		move.l	#Blk16_Title,(v_rom_blocks).w		; set Blk16 pointer to use GHZ blocks
-		move.l	#Level_TitleBg,(v_lvllayoutbg_rom).w	; title background layout, read from ROM
+		move.l	#Level_TitleBg,(v_lvllayout_bg).w	; title background layout, read from ROM
 
 		lea	(Blk128_Title).l,a0			; load GHZ 128x128 mappings
 		lea	(v_128x128).l,a1			; set target buffer for chunks mappings
@@ -1579,7 +1579,7 @@ Tit_LoadText:
 		lea	(vdp_control_port).l,a5			; set VDP control port
 		lea	(vdp_data_port).l,a6			; set VDP data port
 		lea	(v_bgscreenposx).w,a3			; get current background X position
-		movea.l	(v_lvllayoutbg_rom).w,a4		; get background layout pointer from ROM
+		movea.l	(v_lvllayout_bg).w,a4		; get background layout pointer from ROM
 		addq.l	#2,a4					; skip the width and height header bytes
 
 		move.w	#$4000+(vram_bg-vram_fg),d2		; =$6000 (VRAM write command $4000 + nametable start address relative to vram_fg)

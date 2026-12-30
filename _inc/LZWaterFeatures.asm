@@ -477,7 +477,7 @@ LZWaterSlides:
 		lsr.w	#7,d1					; MJ: divide X position by 80 (00 = 0, 80 = 1, etc)
 		andi.w	#$7F,d1					; keep in range of $80 chunks horizontally
 		add.w	d1,d0					; fuse with layout Y-position
-		movea.l	(v_lvllayout_rom).w,a2			; FG layout in ROM
+		movea.l	(v_lvllayout_fg).w,a2			; FG layout in ROM
 		move.b	(a2,d0.w),d0				; d0 = chunk ID Sonic is located in
 		lea	Slide_Chunks_End(pc),a2			; start checking at end of chunk ID list
 		moveq	#Slide_Chunks_End-Slide_Chunks-1,d1	; check all chunk IDs
