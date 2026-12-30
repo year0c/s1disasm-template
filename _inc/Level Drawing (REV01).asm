@@ -28,7 +28,6 @@ LoadTilesAsYouMove_BGOnly:
 ; Foreground and background - used by levels.
 ; ---------------------------------------------------------------------------
 
-; DrawLevel_Strips: DrawTilesWhenMoving:
 LoadTilesAsYouMove:
 		lea	(vdp_control_port).l,a5			; load VDP control port
 		lea	(vdp_data_port).l,a6			; load VDP data port
@@ -54,7 +53,7 @@ LoadTilesAsYouMove:
 		; Then, update the foreground
 		lea	(v_fg_scroll_flags_dup).w,a2		; load foreground draw flags
 		lea	(v_screenposx_dup).w,a3			; load foreground position data
-		lea	(v_lvllayout).w,a4			; load foreground layout
+		movea.l	(v_lvllayout_rom).w,a4			; load foreground layout pointer from ROM
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 
 ; ---------------------------------------------------------------------------
@@ -206,10 +205,10 @@ DrawBG_Top:
 		moveq	#-16,d4					; Y coordinate = 16px (size of block) above top
 		moveq	#0,d5					; clear X position (start at very left of screen)
 		bsr.w	Calc_VRAM_Pos_2				; get the plane position (ignore d5 = X width)
-		moveq	#-16,d4					; set Y position to top of screen
-		moveq	#0,d5					; clear X position (start at very left of screen)
-		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
-		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks above the screen
+		move.w	(a3),d5					; camera X (BG position)
+		andi.w	#$FE00,d5				; round down to the 512-px plane width
+		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally
+		bsr.w	DrawBlocks_LR_BG_3			; draw a horizontal line of blocks above the screen
 
 	; locj_6D88:
 	.checkBottomAll:
@@ -220,10 +219,10 @@ DrawBG_Top:
 		move.w	#224,d4					; y coordinate - bottom of screen
 		moveq	#0,d5					; clear X position (start at very left of screen)
 		bsr.w	Calc_VRAM_Pos_2				; get the plane position (ignore d5 = X width)
-		move.w	#224,d4					; set Y position to bottom of screen
-		moveq	#0,d5					; clear X position (start at very left of screen)
-		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally (entire plane's width)
-		bsr.w	DrawBlocks_LR_BG_3				; draw a horizontal line of blocks below the screen
+		move.w	(a3),d5					; camera X (BG position)
+		andi.w	#$FE00,d5				; round down to the 512-px plane width
+		moveq	#(512/16)-1,d6				; set number of blocks to draw horizontally
+		bsr.w	DrawBlocks_LR_BG_3			; draw a horizontal line of blocks above the screen
 
 ; locret_69F2:
 .return:
@@ -590,11 +589,11 @@ DrawBlocks_LR_BG:
 DrawBlocks_LR_BG_2:
 		move.l	#$800000,d7				; prepare plane row advance rate ($80 bytes per row for *512 plane width)
 		move.l	d0,d1					; store VDP plane address
+		movea.l	(v_lvllayoutbg_rom).w,a4		; a4 = background layout in ROM
+		addq.l	#2,a4					; skip width and height header bytes
 
 	.nextBlock:
 		movem.l	d4-d5,-(sp)				; store X and Y positions
-		movea.l	(v_lvllayoutbg_rom).w,a4		; a4 = background layout in ROM
-		addq.l	#2,a4					; skip width and height header bytes
 		bsr.w	GetBlockData_BG				; load block from ROM layout
 		move.l	d1,d0					; load VDP plane address
 		bsr.w	DrawBlock				; draw the tiles from the block correctly
@@ -720,8 +719,10 @@ DrawBlocks_TB_BG:
 
 ; DrawBlocks_TB_BG_2: DrawColumn_Partial_BG:
 DrawBlocks_TB_BG_2:
-		move.l	#$800000,d7				; prepare plane row advance rate ($80 bytes per row for *512 plane width)
+		move.l	#$800000,d7				; prepare plane row advance rate
 		move.l	d0,d1					; store VDP plane address
+		movea.l	(v_lvllayoutbg_rom).w,a4		; a4 = background layout in ROM
+		addq.l	#2,a4					; skip width and height header bytes
 
 	.nextBlock:
 		movem.l	d4-d5,-(sp)				; store X and Y positions
@@ -842,55 +843,65 @@ DrawBlock:
 ; 	a1.l = Address of block
 ; ---------------------------------------------------------------------------
 
-; DrawBlocks:
 GetBlockData:
 		add.w	(a3),d5					; add Screen X position
 
 GetBlockData_2:
+		movem.l	d1-d2,-(sp)				; preserve plane address and plane VRAM setting
 		add.w	4(a3),d4				; add Screen Y position
 		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
+		moveq	#0,d3					; default: chunk 0 (empty)
 
-		; Turn Y coordinate into index into level layout
-		move.w	d4,d3					; copy X position to d3
-		andi.w	#$780,d3				; MJ: get within 780 (Not 380) (E00 pixels (not 700)) in multiples of 80
+		; Row index. Negative Y is above the top edge: empty.
+		tst.w	d4
+		bmi.s	.gotChunk
+		move.w	d4,d1
+		lsr.w	#7,d1					; d1 = row (Y / 128)
+		cmp.w	(v_lvllayout_h).w,d1
+		bhs.s	.gotChunk				; below layout: empty
+		move.w	d1,d2
+		mulu.w	(v_lvllayout_w).w,d2			; d2 = row * width
 
-		; Turn X coordinate into index into level layout
-		lsr.w	#3,d5					; divide X by 8
-		move.w	d5,d0					; copy to d0
-		lsr.w	#4,d0					; MJ: divide by 10 (Not 20)
-		andi.w	#$7F,d0					; keep in range of layout's X size ($80 per row, $40 per plane)
+		; Column index. Wrap to the 128-column grid, then check the repeated span.
+		move.w	d5,d0
+		asr.w	#7,d0					; d0 = X / 128 (signed)
+		andi.w	#$7F,d0					; wrap (works for negative X)
+		cmp.w	(v_lvllayout_cols).w,d0
+		bhs.s	.gotChunk				; beyond repeated span: empty
+		andi.l	#$FFFF,d0				; clear upper word before divu.w
+		move.w	(v_lvllayout_w).w,d1
+		divu.w	d1,d0					; d0.l = quotient (low) : remainder (high)
+		swap	d0					; d0.w = col mod width
+		add.w	d0,d2					; d2 = cell index
 
-		; Get chunk from level layout
-		lsl.w	#1,d3					; MJ: multiply by 2 (So it skips the BG)
-		add.w	d3,d0					; fuse Y and X together (d0 = layout position of chunk)
-		moveq	#$FFFFFFFF,d3				; prepare RAM address ($FFFF???? for layout)
-		move.b	(a4,d0.w),d3				; load correct chunk ID from layout
+		; Chunk ID from ROM layout (a4 = layout cells after the header)
+		move.b	(a4,d2.w),d3
 
-		; Turn chunk ID into index into chunk table
-		andi.w	#$FF,d3					; MJ: keep within FF
-		lsl.w	#7,d3					; MJ: multiply by 80
+	.gotChunk:
+		andi.w	#$FF,d3
+		lsl.w	#7,d3					; 128 bytes per chunk
 
+		; Index into chunk: Y bits 4-6 (row), X bits 1-3 of X/8 (column)
+		andi.w	#$70,d4
+		lsr.w	#3,d5
+		andi.w	#$E,d5
 
-		; Turn Y coordinate into index into chunk
-		andi.w	#$70,d4					; MJ: keep Y pos within 80 pixels
+		add.w	d4,d3
+		add.w	d5,d3
 
-		; Turn X coordinate into index into chunk
-		andi.w	#$E,d5					; MJ: keep X pos within 10
-
-		; Get block metadata from chunk
-		add.w	d4,d3					; add block's Y position to the chunk address in d3
-		add.w	d5,d3					; add block's X position to the chunk address in d3
-		movea.l	d3,a0					; copy chunk/block address to a0
-		move.w	(a0),d3					; load block ID from chunk
+		; Chunk RAM base (24-bit address)
+		movea.l	#v_128x128,a0
+		adda.w	d3,a0
+		move.w	(a0),d3					; block metadata
 
 		; Turn block ID into address
-		andi.w	#$3FF,d3				; get only block ID
-		lsl.w	#3,d3					; multiply by 8 (8 bytes per block)
-		adda.w	d3,a1					; advance block RAM to correct block location
+		andi.w	#$3FF,d3
+		lsl.w	#3,d3
+		adda.w	d3,a1
 
-	; locret_6C1E:
 	.return:
-		rts						; return
+		movem.l	(sp)+,d1-d2				; restore plane address and plane VRAM setting
+		rts
 ; End of function GetBlockData
 
 
@@ -925,41 +936,46 @@ GetBlockData_BG_2:
 		add.w	d4,d3					; shift negative Y into positive range
 		lsr.w	#7,d3					; d3.w = shifted Y / 128
 		divu.w	(v_lvllayoutbg_h).w,d3
-		swap	d3
-		mulu.w	(v_lvllayoutbg_w).w,d3
+		swap	d3					; d3.w = row mod height
+		andi.l	#$FFFF,d3
+		mulu.w	(v_lvllayoutbg_w).w,d3			; d3 = row * width
 
-		; Chunk column = (X / 128) mod width
-		moveq	#0,d0
+		; Chunk column = (signed X / 128) mod width
 		move.w	d5,d0
-		lsr.w	#7,d0					; d0.w = X / 128
-		divu.w	(v_lvllayoutbg_w).w,d0			; quotient in low word, remainder in high word
-		swap	d0					; d0.w = col mod width
+		ext.l	d0					; sign-extend X
+		asr.l	#7,d0					; signed X / 128
+		divs.w	(v_lvllayoutbg_w).w,d0			; quotient in low word, remainder in high word
+		swap	d0					; d0.w = remainder, sign follows X
+		tst.w	d0
+		bpl.s	.colOk
+		add.w	(v_lvllayoutbg_w).w,d0			; negative remainder to 0..width-1
+	.colOk:
 		add.w	d0,d3					; d3.w = row*width + col
 
 		; Get chunk ID from ROM layout
 		move.w	d3,d0					; index into layout
-		moveq	#$FFFFFFFF,d3				; prepare RAM address ($FFFF???? for chunk table)
+		moveq	#0,d3
 		move.b	(a4,d0.w),d3				; load chunk ID from layout
-		andi.w	#$FF,d3					; keep within FF
 		lsl.w	#7,d3					; 128 bytes per chunk
 
 		; Turn Y coordinate into index into chunk
-		andi.w	#$70,d4					; keep Y pos within 80 pixels
+		andi.w	#$70,d4
 
 		; Turn X coordinate into index into chunk
-		lsr.w	#3,d5					; divide X by 8
-		andi.w	#$E,d5					; keep X pos within 10
+		lsr.w	#3,d5
+		andi.w	#$E,d5
 
 		; Get block metadata from chunk
-		add.w	d4,d3					; add block's Y position to the chunk address
-		add.w	d5,d3					; add block's X position to the chunk address
-		movea.l	d3,a0					; copy chunk/block address to a0
+		add.w	d4,d3
+		add.w	d5,d3
+		movea.l	#v_128x128,a0				; chunk RAM base (24-bit)
+		adda.w	d3,a0
 		move.w	(a0),d3					; load block ID from chunk
 
 		; Turn block ID into address
-		andi.w	#$3FF,d3				; get only block ID
-		lsl.w	#3,d3					; 8 bytes per block
-		adda.w	d3,a1					; advance block RAM to correct block location
+		andi.w	#$3FF,d3
+		lsl.w	#3,d3
+		adda.w	d3,a1
 		rts
 ; End of function GetBlockData_BG
 
@@ -1053,7 +1069,7 @@ LoadTilesFromStart:
 	; --- Foreground ---
 
 		lea	(v_screenposx).w,a3			; load foreground position data
-		lea	(v_lvllayout).w,a4			; load foreground layout
+		movea.l	(v_lvllayout_rom).w,a4			; load foreground layout pointer from ROM
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
 		bsr.s	DrawChunks				; draw level data to FG plane ($C000)
 

@@ -3394,15 +3394,10 @@ End_SlowFade:
 
 		; screen is fully white and emeralds are gone, update level layout with extra flowers and fade back in
 		clr.w	(f_restart).w				; clear level restart flag
-		move.l	#$AAABAE9A,(v_lvllayout+layout_row*2).w	; MJ: modify level layout
-		move.l	#$ACADAFB0,(v_lvllayout+layout_row*3).w
 
-		lea	(vdp_control_port).l,a5			; set VDP control port
-		lea	(vdp_data_port).l,a6			; set VDP data port
-		lea	(v_screenposx).w,a3			; get current foreground X position
-		lea	(v_lvllayout).w,a4			; get location in level layout RAM where foreground is stored
-		move.w	#$4000,d2				; set VRAM write command to vram_fg nametable start address
-		bsr.w	DrawChunks				; update drawn chunks to show the new flowers
+		; TODO: extra flowers were written to v_lvllayout, which no longer exists.
+		; Foreground layout is read from ROM now, so this needs a different approach
+		; (e.g. a separate ROM layout for the ending, or a RAM override for these cells).
 
 		moveq	#palid_Ending,d0			; reload ending palette...
 		bsr.w	PalLoad_Fade				; ...to fade-in buffer
