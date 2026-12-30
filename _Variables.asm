@@ -12,21 +12,24 @@ ramaddr function x,(-(x&$80000000)<<1)|x
 v_ram_start_def:
 v_ram_start:		equ	v_ram_start_def&$FFFFFF		; 24-bit addressing
 
-v_128x128_def:		ds.b	chunk_size_128*$100		; 128x128 tile mappings ($100 chunks)
+v_128x128_def:		ds.b $100*$80			    ; chunk (128x128) definitions, $80 bytes per definition
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
 
-v_lvllayout:		ds.b	$1000				; level layout buffer ($1000 bytes)
-v_lvllayout_end:    equ  	*
+            ds.b    $FFC
 
-v_lvllayoutbg_rom:	ds.l	1			; pointer to background layout in ROM
-v_lvllayoutbg_w:	ds.w	1			; background layout width (in chunks)
-v_lvllayoutbg_h:	ds.w	1			; background layout height (in chunks)
+v_lvllayout_fg:	        ds.l	1		; pointer to foreground layout in ROM
+v_lvllayout_fg_width:	    ds.w	1		; foreground layout width (in blocks)
+v_lvllayout_fg_height:	    ds.w	1		; foreground layout height (in blocks)
+v_lvllayout_bg:	        ds.l	1		; pointer to background layout in ROM
+v_lvllayout_bg_width:	    ds.w	1		; background layout width (in chunks)
+v_lvllayout_bg_height:	    ds.w	1		; background layout height (in chunks)
+v_lvllayout_columns:    ds.w    1
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
 
-            ds.b	$600-$10			;   unused
+            ds.b	$600-$16			;   unused
 
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)

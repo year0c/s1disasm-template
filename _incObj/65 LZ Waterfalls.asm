@@ -66,9 +66,11 @@ WFall_OnWater:	; Routine 6
 ; loc_12B36:
 WFall_Priority:	; Routine 8
 		bclr	#7,obGfx(a0)				; render splash object on low-plane (hide behind level chunk)
-		cmpi.w	#$1718,(v_lvllayout+((layout_row*5)+12)).w ; MJ: is water slide layout currently altered? (P128)
-		bne.s	.animate				; if not, branch
-		bset	#7,obGfx(a0)				; render splash object on high-plane (make visible)
+
+		; TODO: previously checked v_lvllayout+((layout_row*5)+12) for $1718 (altered water slide wall)
+		; and moved the splash to the high plane when set. v_lvllayout no longer exists and the
+		; wall is no longer altered at runtime, so the splash stays on the low plane for now.
+		; Revisit together with the DLE_LZ3 and DynWater_LZ3 TODOs.
 
 	.animate:
 		bra.s	WFall_Animate				; animate and display

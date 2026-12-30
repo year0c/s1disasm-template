@@ -223,16 +223,11 @@ DLE_LZ12:
 ; Labyrinth Zone - Act 3
 
 DLE_LZ3:
-		tst.b	(f_switch+$F).w				; has switch $F	been pressed?
-		beq.s	.skip_layout				; if not, branch
-		lea	(v_lvllayout+((layout_row*5)+12)).w,a1	; wall cells at row 5, columns 12 and 13 (zero-based)
-		cmpi.w	#$1718,(a1)
-		beq.s	.skip_layout				; branch if already modified
-		move.w	#$1718,(a1)				; overwrite both wall chunks in the RAM layout
-		move.w	#sfx_Rumbling,d0
-		bsr.w	QueueSound2				; play rumbling sound
+		; TODO: switch $F used to overwrite wall chunks at row 5, columns 12 and 13 in v_lvllayout.
+		; That RAM buffer no longer exists and the foreground is read from ROM, so this needs
+		; a different approach (e.g. a ROM layout variant, or a RAM override for these cells).
+		; The rumbling sound was played only on that change, so it is removed with it.
 
-	.skip_layout:
 		tst.b	(v_dle_routine).w
 		bne.s	.skip_boss				; branch if boss is already loaded
 	if FixBugs

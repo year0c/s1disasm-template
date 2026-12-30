@@ -61,22 +61,13 @@ LevelDataLoad:
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad:
-		lea	(v_lvllayout).w,a3			; clear the foreground buffer only
-		move.w	#(v_lvllayout_end-v_lvllayout)/4-1,d1
-		moveq	#0,d0
-	.clear:
-		move.l	d0,(a3)+
-		dbf	d1,.clear
-
-		lea	(v_lvllayout).w,a3			; load foreground into RAM
 		moveq	#0,d1					; FG is the first long of each act
 		bsr.w	LevelLayoutLoad2
-		moveq	#4,d1					; BG is the second long of each act (stored as ROM pointer)
+		moveq	#4,d1					; BG is the second long of each act
 		bra.w	LevelLayoutLoad2
 
 ; ---------------------------------------------------------------------------
 ; d1 = plane offset in Level_Index (0 = FG, 4 = BG)
-; a3 = destination RAM buffer (FG only)
 ; ---------------------------------------------------------------------------
 
 LevelLayoutLoad2:
@@ -90,46 +81,43 @@ LevelLayoutLoad2:
 		add.w	d1,d0					; select FG or BG entry
 		lea	(Level_Index).l,a1
 		move.l	(a1,d0.w),d0				; 4-byte offset relative to Level_Index
-		lea	(a1,d0.l),a1				; a1 = this plane's layout header in ROM
+		lea	(a1,d0.l),a1				; a1 = this plane's layout in ROM
 
 		tst.w	d1					; is this the background plane?
 		beq.s	.fg					; if not, branch
-		move.l	a1,(v_lvllayoutbg_rom).w		; store ROM pointer to BG layout header
+		move.l	a1,(v_lvllayout_bg).w		; store ROM pointer to BG layout header
 		moveq	#0,d0
 		move.b	(a1)+,d0				; width-1 (in chunks)
 		addq.w	#1,d0
-		move.w	d0,(v_lvllayoutbg_w).w			; store width
+		move.w	d0,(v_lvllayout_bg_width).w			; store width
 		moveq	#0,d0
 		move.b	(a1)+,d0				; height-1 (in chunks)
 		addq.w	#1,d0
-		move.w	d0,(v_lvllayoutbg_h).w			; store height
+		move.w	d0,(v_lvllayout_bg_height).w			; store height
 		rts
 
 	.fg:
 		moveq	#0,d1
-		moveq	#0,d2
 		move.b	(a1)+,d1				; width-1 (in tiles)
-		move.b	(a1)+,d2				; height-1 (in rows)
-		move.l	d1,d5
-		addq.l	#1,d5					; d5 = width in tiles
-		moveq	#0,d3
-		move.w	#$80,d3
-		divu.w	d5,d3					; repeat count = $80 / width
-		subq.w	#1,d3
+		addq.w	#1,d1
+		move.w	d1,(v_lvllayout_fg_width).w			; store FG width
+		moveq	#0,d1
+		move.b	(a1)+,d1				; height-1 (in tiles)
+		addq.w	#1,d1
+		move.w	d1,(v_lvllayout_fg_height).w			; store FG height
+		move.l	a1,(v_lvllayout_fg).w			; pointer now at first cell
 
-	.row:
-		movea.l	a3,a0
-		move.w	d3,d4
-	.repeat:
-		move.l	a1,-(sp)
-		move.w	d1,d0
-	.tile:
-		move.b	(a1)+,(a0)+
-		dbf	d0,.tile
-		movea.l	(sp)+,a1				; repeat the row across the $80 columns
-		dbf	d4,.repeat
-		lea	(a1,d5.w),a1				; advance to next source row
-		lea	layout_row(a3),a3			; next RAM row ($100 bytes)
-		dbf	d2,.row
+		move.w	(v_lvllayout_fg_width).w,d1			; d1 = FG width
+		moveq	#0,d0
+		move.w	#128,d0
+		divu.w	d1,d0					; d0.w = 128 / width
+		andi.l	#$FFFF,d0				; keep quotient only
+		beq.s	.wideLayout				; width > 128: one span covers all 128 columns
+		mulu.w	d1,d0					; d0 = (128 / width) * width
+		bra.s	.storeCols
+	.wideLayout:
+		move.w	#128,d0
+	.storeCols:
+		move.w	d0,(v_lvllayout_columns).w			; columns covered by the repeated row
 		rts
 ; End of function LevelLayoutLoad2
