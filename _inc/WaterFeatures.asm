@@ -69,12 +69,12 @@ WaterFeatures:
 ; 4 words per zone (acts 0-3), $FFFF = no water for that act
 ; ---------------------------------------------------------------------------
 WaterHeight:
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 0: GHZ (no water)
-		dc.w $B8,$328,$900,$228		; zone 1: LZ (acts 0-3; SBZ3 = act 3)
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 2: MZ (no water)
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 3: SLZ (no water)
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 4: SYZ (no water)
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 5: SBZ (no water)
+		dc.w $400,$FFFF,$FFFF,$FFFF	    ; zone 0: GHZ (act 1 has water; acts 2-3 dry)
+		dc.w $B8,$328,$900,$228		; zone 1: LZ
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 2: MZ
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 3: SLZ
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 4: SYZ
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 5: SBZ
 		even
 
 ; ===========================================================================
@@ -135,20 +135,40 @@ DynamicWater:
 
 ; ===========================================================================
 DynWater_ZonePtrs:
-		dc.l	0					; zone 0: no dynamic water
-		dc.l	DynWater_LZActs				; zone 1 (LZ): acts 0-3 (SBZ3 = act 3)
-		dc.l	0					; zone 2: no dynamic water
-		dc.l	0					; zone 3: no dynamic water
-		dc.l	0					; zone 4: no dynamic water
-		dc.l	0					; zone 5: no dynamic water
+		dc.l	DynWater_GHZActs			; zone 0: GHZ
+		dc.l	DynWater_LZActs				; zone 1: LZ
+		dc.l	0					; zone 2: MZ
+		dc.l	0					; zone 3: SLZ
+		dc.l	0					; zone 4: SYZ
+		dc.l	0					; zone 5: SBZ
+		dc.l	0					; Ending
+		dc.l	0					; Title
+	if (*-DynWater_ZonePtrs)<>(8*4)
+		error "DynWater_ZonePtrs must have one entry per zone"
+	endif
+
+DynWater_GHZActs:
+		dc.l	DynWater_GHZ1				; act 0: GHZ Act 1
+		dc.l	DynWater_None				; act 1: no water
+		dc.l	DynWater_None				; act 2: no water
+		dc.l	DynWater_None				; act 3: unused
 
 DynWater_LZActs:
 		dc.l	DynWater_LZ1				; act 0: Labyrinth Zone Act 1
 		dc.l	DynWater_LZ2				; act 1: Labyrinth Zone Act 2
 		dc.l	DynWater_LZ3				; act 2: Labyrinth Zone Act 3
 		dc.l	DynWater_SBZ3				; act 3: Scrap Brain Zone Act 3 (LZ act 4)
-; ===========================================================================
 
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Dynamic Water Heights - Green Hill Zone Act 1
+; ---------------------------------------------------------------------------
+
+DynWater_GHZ1:
+		move.w	#$400,(v_waterpos3).w			; target height for GHZ1 (matches WaterHeight)
+		rts
+
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 1
 ; ---------------------------------------------------------------------------
@@ -220,8 +240,8 @@ DynWater_LZ1_Routine1:
 
 	.return:
 		rts						; return
+        
 ; ===========================================================================
-
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 2
 ; ---------------------------------------------------------------------------
@@ -242,8 +262,8 @@ DynWater_LZ2:
 	.setWaterTarget:
 		move.w	d1,(v_waterpos3).w			; set target water height
 		rts						; return
-; ===========================================================================
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 3
 ; ---------------------------------------------------------------------------
@@ -372,8 +392,8 @@ DynWater_LZ3_Routine4:
 
 	.return:
 		rts						; return
-; ===========================================================================
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Scrap Brain Zone Act 3 (Labyrinth Zone Act 4)
 ; ---------------------------------------------------------------------------
@@ -387,6 +407,15 @@ DynWater_SBZ3:
 	.setWaterTarget:
 		move.w	d1,(v_waterpos3).w			; set target water height
 		rts						; return
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Dynamic Water Heights - None
+; ---------------------------------------------------------------------------
+
+DynWater_None:
+		rts
+
 ; End of function DynamicWater
 
     include	"_incObj/sub Waterslides.asm"

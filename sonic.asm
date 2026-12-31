@@ -1334,7 +1334,7 @@ PalLoad_Water:
 		adda.w	d0,a1					; add to palette index pointer to get relevant palette entry
 		movea.l	(a1)+,a2				; get palette data address
 		movea.w	(a1)+,a3				; get target RAM address
-		suba.w	#v_palette-v_palette_water_fading,a3	; load to active (water) palette buffer instead of main active palette buffer
+		suba.w	#v_palette-v_palette_water,a3	; load to active (water) palette buffer
 		move.w	(a1)+,d7				; get length of palette data
 
 .loop:
