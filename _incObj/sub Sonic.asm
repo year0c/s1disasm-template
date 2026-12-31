@@ -301,6 +301,7 @@ Sonic_Water:
 		asl.w	obVelY(a0)				; double Y-speed while exiting water
 		beq.w	.return					; if Sonic's new Y-speed is 0, don't load splash object
 		move.b	#id_Splash,(v_splash).w			; load splash object
+		clr.b	(v_splash+obRoutine).w			; always start at Spla_Main
 		cmpi.w	#-$1000,obVelY(a0)			; is Sonic's new upwards speed too fast for collision detection to handle? (red springs probably cause this)
 		bgt.s	.belowmaxspeed				; if not, branch
 		move.w	#-$1000,obVelY(a0)			; set maximum speed on leaving water

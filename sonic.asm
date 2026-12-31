@@ -3910,8 +3910,6 @@ Map_Invincibility:	include	"_maps/Invincibility Stars.asm"
 		include	"_anim/Special Stage Entry (Unused).asm"
 Map_Vanish:	include	"_maps/Special Stage Entry (Unused).asm"
 Map_PathSwapper: include "_maps/Collision Switcher.asm"
-		include	"_anim/Water Splash.asm"
-Map_Splash:	include	"_maps/Water Splash.asm"
 
 
 ; ===========================================================================
@@ -4178,10 +4176,6 @@ KosPM_GhzWall2:	binclude	"artkospm/GHZ Edge Wall.kospm"
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - LZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_Water:	binclude	"artkospm/LZ Water Surface.kospm"
-		even
-KosPM_Splash:	binclude	"artkospm/LZ Water & Splashes.kospm"
-		even
 KosPM_LzSpikeBall:binclude	"artkospm/LZ Spiked Ball & Chain.kospm"
 		even
 KosPM_FlapDoor:	binclude	"artkospm/LZ Flapping Door.kospm"

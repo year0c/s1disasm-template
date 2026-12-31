@@ -440,6 +440,8 @@ Tile_Pal4:		equ	3<<13
 ArtTile_GHZ_MZ_Swing:		equ $380
 ArtTile_MZ_SYZ_Caterkiller:	equ $4FF
 ArtTile_GHZ_SLZ_Smashable_Wall:	equ $50F
+ArtTile_Water_Splash:	equ $F400/tile_size
+ArtTile_Water_Surface:	equ $300
 
 ; Green Hill Zone
 ArtTile_GHZ_Flower_4:		equ ArtTile_Level+$340
@@ -473,9 +475,7 @@ ArtTile_SYZ_Spikeball_Chain:	equ $3BA
 ; Labyrinth Zone
 ArtTile_LZ_Block_1:		equ $1E0
 ArtTile_LZ_Block_2:		equ $1F0
-ArtTile_LZ_Splash:		equ $259
 ArtTile_LZ_Gargoyle:		equ $2E9
-ArtTile_LZ_Water_Surface:	equ $300
 ArtTile_LZ_Spikeball_Chain:	equ $310
 ArtTile_LZ_Flapping_Door:	equ $328
 ArtTile_LZ_Bubbles:		equ $348
@@ -566,7 +566,7 @@ ArtTile_HUDRings:		equ ArtTile_HUD+$30
 
 ArtTile_Sonic:			equ $780
 ArtTile_Points:			equ $79E
-ArtTile_Lamppost:		equ $7A0
+ArtTile_Lamppost:		equ $D800/tile_size
 ArtTile_Ring:			equ $7B2
 ArtTile_Ring_Loss:		equ ArtTile_Ring+4
 ArtTile_Sparkles:		equ ArtTile_Ring+$A

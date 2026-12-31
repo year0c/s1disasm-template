@@ -1,57 +1,55 @@
-; ---------------------------------------------------------------------------
-; Sprite mappings - water surface (LZ)
-; ---------------------------------------------------------------------------
-Map_Surf_internal:	mappingsTable
-	mappingsTableEntry.w	.normal1
-	mappingsTableEntry.w	.normal2
-	mappingsTableEntry.w	.normal3
-	mappingsTableEntry.w	.paused1
-	mappingsTableEntry.w	.paused2
-	mappingsTableEntry.w	.paused3
+Map_4631: mappingsTable
+	mappingsTableEntry.w	word_1F2DC
+	mappingsTableEntry.w	word_1F2DC
+	mappingsTableEntry.w	word_1F2F0
+	mappingsTableEntry.w	word_1F304
+	mappingsTableEntry.w	word_1F318
+	mappingsTableEntry.w	word_1F33E
+	mappingsTableEntry.w	word_1F364
 
-.normal1:	spriteHeader
-	spritePiece	-$60, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	-$20, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	$20, -3, 4, 2, 0, 0, 0, 0, 0
-.normal1_End
+word_1F2DC:	spriteHeader
+ spritePiece -$60, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece -$20, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece $20, -3, 4, 2, 0, 0, 0, 0, 0
+word_1F2DC_End
 
-.normal2:	spriteHeader
-	spritePiece	-$60, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	-$20, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	$20, -3, 4, 2, 8, 0, 0, 0, 0
-.normal2_End
+word_1F2F0:	spriteHeader
+ spritePiece -$60, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece -$20, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece $20, -3, 4, 2, 8, 0, 0, 0, 0
+word_1F2F0_End
 
-.normal3:	spriteHeader
-	spritePiece	-$60, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	-$20, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	$20, -3, 4, 2, 0, 1, 0, 0, 0
-.normal3_End
+word_1F304:	spriteHeader
+ spritePiece -$60, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece -$20, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece $20, -3, 4, 2, 0, 1, 0, 0, 0
+word_1F304_End
 
-.paused1:	spriteHeader
-	spritePiece	-$60, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	-$40, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	-$20, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	0, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	$20, -3, 4, 2, 0, 0, 0, 0, 0
-	spritePiece	$40, -3, 4, 2, 0, 0, 0, 0, 0
-.paused1_End
+word_1F318:	spriteHeader
+ spritePiece -$60, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece -$40, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece -$20, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece 0, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece $20, -3, 4, 2, 0, 0, 0, 0, 0
+ spritePiece $40, -3, 4, 2, 0, 0, 0, 0, 0
+word_1F318_End
 
-.paused2:	spriteHeader
-	spritePiece	-$60, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	-$40, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	-$20, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	0, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	$20, -3, 4, 2, 8, 0, 0, 0, 0
-	spritePiece	$40, -3, 4, 2, 8, 0, 0, 0, 0
-.paused2_End
+word_1F33E:	spriteHeader
+ spritePiece -$60, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece -$40, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece -$20, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece 0, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece $20, -3, 4, 2, 8, 0, 0, 0, 0
+ spritePiece $40, -3, 4, 2, 8, 0, 0, 0, 0
+word_1F33E_End
 
-.paused3:	spriteHeader
-	spritePiece	-$60, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	-$40, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	-$20, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	0, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	$20, -3, 4, 2, 0, 1, 0, 0, 0
-	spritePiece	$40, -3, 4, 2, 0, 1, 0, 0, 0
-.paused3_End
+word_1F364:	spriteHeader
+ spritePiece -$60, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece -$40, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece -$20, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece 0, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece $20, -3, 4, 2, 0, 1, 0, 0, 0
+ spritePiece $40, -3, 4, 2, 0, 1, 0, 0, 0
+word_1F364_End
 
 	even

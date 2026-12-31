@@ -51,6 +51,5 @@ Shi_Shield:	; Routine 2
 	.delete:
 		jmp	(DeleteObject).l			; delete shield object
 
-
 Ani_Shield:		include	"_anim/Shield.asm"
 ShieldDynPLC:	include "_maps/Shield - Dynamic Gfx Script.asm"

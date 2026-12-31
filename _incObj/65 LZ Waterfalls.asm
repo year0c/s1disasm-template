@@ -19,7 +19,7 @@ WFall_Index:	dc.w WFall_Main-WFall_Index	; 0
 WFall_Main:	; Routine 0
 		addq.b	#4,obRoutine(a0)			; advance to WFall_Display
 		move.l	#Map_WFall,obMap(a0)			; set mappings
-		move.w	#ArtTile_LZ_Splash|Tile_Pal3,obGfx(a0)	; set art tile and palette line (palette cycle)
+		move.w	#ArtTile_Water_Splash|Tile_Pal3,obGfx(a0)	; set art tile and palette line (palette cycle)
 		ori.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
 		move.b	#48/2,obActWid(a0)			; set sprite display width
 		move.w	#priority1,obPriority(a0)			; set sprite priority (above Sonic)

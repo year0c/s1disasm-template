@@ -437,8 +437,8 @@ __LABEL__:	label	*
 		dbug	Map_LConv,	id_LabyrinthConvey,	$7F,	0,	ArtTile_LZ_Conveyor_Belt
 		dbug	Map_Orb,	id_Orbinaut,		0,	0,	ArtTile_LZ_Orbinaut
 		dbug	Map_Bub,	id_Bubble,		$84,	$13,	ArtTile_LZ_Bubbles|Tile_Prio
-		dbug	Map_WFall,	id_Waterfall,		2,	2,	ArtTile_LZ_Splash|Tile_Pal3|Tile_Prio
-		dbug	Map_WFall,	id_Waterfall,		9,	9,	ArtTile_LZ_Splash|Tile_Pal3|Tile_Prio
+		dbug	Map_WFall,	id_Waterfall,		2,	2,	ArtTile_Water_Splash|Tile_Pal3|Tile_Prio
+		dbug	Map_WFall,	id_Waterfall,		9,	9,	ArtTile_Water_Splash|Tile_Pal3|Tile_Prio
 		dbug	Map_Pole,	id_Pole,		0,	0,	ArtTile_LZ_Pole|Tile_Pal3
 		dbug	Map_Flap,	id_FlapDoor,		2,	0,	ArtTile_LZ_Flapping_Door|Tile_Pal3
 		dbug	Map_Lamp,	id_Lamppost,		1,	0,	ArtTile_Lamppost
