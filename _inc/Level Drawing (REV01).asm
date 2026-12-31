@@ -858,7 +858,9 @@ GetBlockData_2:
 		move.w	d4,d1
 		lsr.w	#7,d1					; d1 = row (Y / 128)
 		cmp.w	(v_lvllayout_fg_height).w,d1
-		bhs.s	.gotChunk				; below layout: empty
+		bhs.s	.gotChunk				; below level bounds: empty
+		cmp.w	(v_lvllayout_fg_row_height).w,d1
+		bhs.s	.gotChunk				; no stored data for this row: empty
 		move.w	d1,d2
 		mulu.w	(v_lvllayout_fg_width).w,d2			; d2 = row * width
 
@@ -1093,6 +1095,7 @@ LoadTilesFromStart:
 ; End of function LoadTilesFromStart
 
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Drawing an entire plane's worth of level graphics
 ; ---------------------------------------------------------------------------
@@ -1118,6 +1121,7 @@ DrawChunks:
 ; End of function DrawChunks
 
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Drawing an entire background plane's worth of level graphics from ROM
 ; ---------------------------------------------------------------------------

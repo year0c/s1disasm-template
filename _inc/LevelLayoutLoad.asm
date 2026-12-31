@@ -98,16 +98,19 @@ LevelLayoutLoad2:
 
 	.fg:
 		moveq	#0,d1
-		move.b	(a1)+,d1				; width-1 (in tiles)
+		move.b	(a1)+,d1				; width-1 (in chunk columns)
 		addq.w	#1,d1
-		move.w	d1,(v_lvllayout_fg_width).w			; store FG width
+		move.w	d1,(v_lvllayout_fg_width).w		; store FG width in chunks
 		moveq	#0,d1
-		move.b	(a1)+,d1				; height-1 (in tiles)
+		move.b	(a1)+,d1				; height-1 (rows stored in ROM)
 		addq.w	#1,d1
-		move.w	d1,(v_lvllayout_fg_height).w			; store FG height
+		move.w	d1,(v_lvllayout_fg_row_height).w	; real rows in ROM
+		move.w	(v_lvlheight_px).w,d0
+		lsr.w	#7,d0					; px / 128 = chunk rows
+		move.w	d0,(v_lvllayout_fg_height).w		; effective FG height
 		move.l	a1,(v_lvllayout_fg).w			; pointer now at first cell
 
-		move.w	(v_lvllayout_fg_width).w,d1			; d1 = FG width
+		move.w	(v_lvllayout_fg_width).w,d1		; d1 = FG width
 		moveq	#0,d0
 		move.w	#128,d0
 		divu.w	d1,d0					; d0.w = 128 / width
@@ -118,6 +121,6 @@ LevelLayoutLoad2:
 	.wideLayout:
 		move.w	#128,d0
 	.storeCols:
-		move.w	d0,(v_lvllayout_columns).w			; columns covered by the repeated row
+		move.w	d0,(v_lvllayout_columns).w		; columns covered by the repeated row
 		rts
 ; End of function LevelLayoutLoad2

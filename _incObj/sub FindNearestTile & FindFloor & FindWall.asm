@@ -18,8 +18,10 @@ FindNearestTile:
 		move.w	d2,d0
 		lsr.w	#7,d0					; d0 = row (Y / 128)
 		cmp.w	(v_lvllayout_fg_height).w,d0
-		bhs.s	.gotChunk				; below layout
-		mulu.w	(v_lvllayout_fg_width).w,d0			; d0 = row * width
+		bhs.s	.gotChunk				; below level bounds
+		cmp.w	(v_lvllayout_fg_row_height).w,d0
+		bhs.s	.gotChunk				; no stored data: d1 is still 0
+		mulu.w	(v_lvllayout_fg_width).w,d0		; d0 = row * width
 
 		move.w	d3,d1
 		asr.w	#7,d1					; d1 = X / 128 (signed)

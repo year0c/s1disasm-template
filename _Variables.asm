@@ -21,6 +21,7 @@ v_128x128_end:
 v_lvllayout_fg:	        ds.l	1		; pointer to foreground layout in ROM
 v_lvllayout_fg_width:	    ds.w	1		; foreground layout width (in blocks)
 v_lvllayout_fg_height:	    ds.w	1		; foreground layout height (in blocks)
+v_lvllayout_fg_row_height:	    ds.w    1       ; FG rows actually stored in ROM
 v_lvllayout_bg:	        ds.l	1		; pointer to background layout in ROM
 v_lvllayout_bg_width:	    ds.w	1		; background layout width (in chunks)
 v_lvllayout_bg_height:	    ds.w	1		; background layout height (in chunks)
@@ -29,7 +30,7 @@ v_lvllayout_columns:    ds.w    1
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
 
-            ds.b	$600-$16			;   unused
+            ds.b	$600-$18			;   unused
 
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)
@@ -221,7 +222,7 @@ v_limitleft2:		ds.w	1				; left level boundary
 v_limitright2:		ds.w	1				; right level boundary
 v_limittop2:		ds.w	1				; top level boundary
 v_limitbtm2:		ds.w	1				; bottom level boundary
-v_unused11:		ds.w	1				; unused
+v_lvlheight_px:	    ds.w    1				; level height in px
 v_limitleft3:		ds.w	1				; left level boundary, at the end of an act
 			ds.b	6				; unused
 v_scrshiftx:		ds.w	1				; x-screen shift (new - last) * $100

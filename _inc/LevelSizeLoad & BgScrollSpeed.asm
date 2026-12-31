@@ -23,8 +23,13 @@ LevelSizeLoad:
 		add.w	d1,d0					; multiply to x3 (d0 = index in LevelSizeArray for current zone and act)
 		lea	LevelSizeArray(pc,d0.w),a0		; load level boundaries
 
-		move.w	(a0)+,d0				; (unused) load first entry in level size array
-		move.w	d0,(v_unused11).w			; write to unused variable (this is always $0004)
+		move.w	(a0)+,d0				; first entry: height override in px
+		cmpi.w	#4,d0					; $0004 = no override (existing tables)
+		bne.s	.heightSet
+		move.w	#layout_height,d0			; default 2048 px
+	.heightSet:
+		move.w	d0,(v_lvlheight_px).w
+
 
 		move.l	(a0)+,d0				; load left and right level boundaries (two words, read as long)
 		move.l	d0,(v_limitleft2).w			; set left and right boundaries (actual)

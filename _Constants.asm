@@ -130,6 +130,8 @@ plane_size_64x32:	equ 64*32*2				; size of plane in 512x256 mode
 layout_row_interlaced:	equ $80					; size of a single level layout row (FG/BG alternating)
 layout_row:		equ layout_row_interlaced*2		; size of a single level layout row (skipping over other plane)
 
+layout_height:	equ	2048			        ; px, used when the entry is $0004
+
 ; Levels (zones)
 ; (Note: id_SS is only used by the level select)
 id_GHZ:			equ 0
