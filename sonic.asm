@@ -2341,23 +2341,17 @@ Level_ClrRam:
 		move.w	#vreg_hintrate|223,(v_hblank_hreg).w	; set palette change position (for water)
 		move.w	(v_hblank_hreg).w,(a6)			; write to VDP
 
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_WaterOther			; if not, check the per-zone water table
-		moveq	#0,d0					; clear d0
-		move.b	(v_act).w,d0				; get current LZ act
-		add.w	d0,d0					; double for word-based indexing
-		lea	(WaterHeight).l,a1			; load water height array
-		move.w	(a1,d0.w),d0				; get water height entries for current LZ act
-		bra.s	Level_SetWater				; continue with the shared setup
-
-Level_WaterOther:
-		moveq	#0,d0					; clear d0
-		move.b	(v_zone).w,d0				; get current zone ID
-		add.w	d0,d0					; double for word-based indexing
-		lea	(WaterZoneHeight).l,a1			; load per-zone water height array
-		move.w	(a1,d0.w),d0				; get water height for this zone
-		cmpi.w	#$FFFF,d0				; is this zone without water?
-		beq.s	Level_LoadPal				; if yes, skip water setup
+		moveq	#0,d0
+		move.b	(v_zone).w,d0			; get current zone ID
+		lsl.w	#3,d0				; 4 words per zone = 8 bytes
+		moveq	#0,d1
+		move.b	(v_act).w,d1			; get current act
+		add.w	d1,d1				; 2 bytes per act
+		add.w	d1,d0				; combined byte offset
+		lea	(WaterHeight).l,a1		; load water height table
+		move.w	(a1,d0.w),d0			; get starting height for this zone and act
+		cmpi.w	#$FFFF,d0			; does this act have water?
+		beq.s	Level_LoadPal			; if not, skip water setup
 
 Level_SetWater:
 		move.w	#vreg_mode1|%010100,(a6)		; enable horizontal interrupts (HBlank) for the water palette
@@ -2372,17 +2366,18 @@ Level_LoadPal:
 		move.w	#30,(v_air).w				; set Sonic's air timer to 30 seconds
 		enable_ints					; enable interrupts
 
-		moveq	#palid_Sonic,d0				; load Sonic's palette...
-		bsr.w	PalLoad					; ...directly to active palette (for title cards)
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_GetBgm				; if not, branch
-		moveq	#palid_LZSonWater,d0			; palette number $F (LZ)
-		cmpi.b	#act4,(v_act).w				; check if on act 4 (for SBZ3/LZ4)?
-		bne.s	Level_WaterPal				; if not, branch
-		moveq	#palid_SBZ3SonWat,d0			; palette number $10 (SBZ3)
-
+		moveq	#palid_Sonic,d0
+		bsr.w	PalLoad
+		tst.b	(f_water).w				; does this level have water?
+		beq.s	Level_GetBgm				; if not, branch
+		moveq	#palid_LZSonWater,d0			; default underwater Sonic palette
+		cmpi.b	#id_LZ,(v_zone).w
+		bne.s	Level_WaterPal
+		cmpi.b	#act4,(v_act).w
+		bne.s	Level_WaterPal
+		moveq	#palid_SBZ3SonWat,d0
 Level_WaterPal:
-		bsr.w	PalLoad_Fade_Water			; load underwater palette
+		bsr.w	PalLoad_Fade_Water
 		tst.b	(v_lastlamp).w				; are we respawning from a checkpoint?
 		beq.s	Level_GetBgm				; if not, branch
 		move.b	(v_lamp_wtrstat).w,(f_wtr_state).w	; restore water state from checkpoint
@@ -2465,7 +2460,7 @@ Level_SkipTtlCard:
 		bsr.w	LoadTilesFromStart			; fully draw the foreground and background once before fade-in
 		jsr	(ConvertCollisionArray).l		; call a routine that immediately returns (this is a disabled development function)
 		bsr.w	ColIndexLoad				; set collision index for current zone
-		bsr.w	LZWaterFeatures				; initialize water features if zone is LZ
+		bsr.w	WaterFeatures				; initialize water features if zone is LZ
 
 		move.b	#id_SonicPlayer,(v_player).w		; load Sonic object
 
@@ -2604,7 +2599,7 @@ Level_MainLoop:
 		addq.w	#1,(v_framecount).w			; add 1 to level timer
 
 		bsr.w	MoveSonicInDemo				; simulate controls in demos (immediately returns outside demos)
-		bsr.w	LZWaterFeatures				; apply water features if in Labyrinth Zone
+		bsr.w	WaterFeatures				; apply water features if in Labyrinth Zone
 		jsr	(ExecuteObjects).l			; execute all objects in object RAM
 
 	if FixBugs
@@ -2694,7 +2689,7 @@ Level_FDLoop_NoDim:
 
 ; ===========================================================================
 ; >>> Misc level logic for specific circumstances
-	include	"_inc/LZWaterFeatures.asm"
+	include	"_inc/WaterFeatures.asm"
 	include	"_inc/MoveSonicInDemo.asm"
 
 

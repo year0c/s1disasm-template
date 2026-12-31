@@ -79,11 +79,11 @@ clearRAM:	macro startAddress,endAddress
 		move.l	d0,(a1)+
 		dbf	d1,.loop
 
-	if (endAddress-startAddress)&2
+	if .length&2
 		move.w	d0,(a1)+
 	endif
 
-	if (endAddress-startAddress)&1
+	if .length&1
 		move.b	d0,(a1)+
 	endif
 		endm
