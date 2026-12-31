@@ -4,11 +4,13 @@
 ; ---------------------------------------------------------------------------
 
 LZWaterFeatures:
-		cmpi.b	#id_LZ,(v_zone).w			; check if level is LZ
-		bne.s	.return					; if not, don't run any water effects at all
+		tst.b	(f_water).w				; does this level have water at all?
+		beq.w	.return					; if not, do nothing
+		cmpi.b	#id_LZ,(v_zone).w			; is this an LZ-zone level?
+		bne.s	.setWaterHeight				; if not, skip the LZ-only features
 
 	if Revision<>0
-		tst.b   (f_nobgscroll).w			; is Sonic drowning? (BG no-scroll flag)
+		tst.b	(f_nobgscroll).w			; is Sonic drowning?
 		bne.s	.setWaterHeight				; if yes, skip other effects
 	endif
 		cmpi.b	#6,(v_player+obRoutine).w		; has Sonic just died?
@@ -17,7 +19,6 @@ LZWaterFeatures:
 		bsr.w	LZWindTunnels				; run wind tunnels
 		bsr.w	LZWaterSlides				; run water slides
 		bsr.w	LZDynamicWater				; run dynamic water height
-; ---------------------------------------------------------------------------
 
 .setWaterHeight:
 		clr.b	(f_wtr_state).w				; clear "screen is completely underwater" flag
@@ -58,6 +59,14 @@ WaterHeight:	dc.w $B8	; Labyrinth act 1
 		dc.w $228	; Scrap Brain act 3
 		even
 
+WaterZoneHeight:
+		dc.w $FFFF	; zone 0: no water (replace with a height to enable)
+		dc.w $FFFF	; zone 1: LZ (unused here, handled by WaterHeight)
+		dc.w $FFFF	; zone 2: no water
+		dc.w $FFFF	; zone 3: no water
+		dc.w $FFFF	; zone 4: no water
+		dc.w $FFFF	; zone 5: no water
+		even
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

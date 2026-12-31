@@ -2342,13 +2342,25 @@ Level_ClrRam:
 		move.w	(v_hblank_hreg).w,(a6)			; write to VDP
 
 		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_LoadPal				; if not, branch
-		move.w	#vreg_mode1|%010100,(a6)		; enable horizontal interrupts (HBlank)
+		bne.s	Level_WaterOther			; if not, check the per-zone water table
 		moveq	#0,d0					; clear d0
 		move.b	(v_act).w,d0				; get current LZ act
 		add.w	d0,d0					; double for word-based indexing
 		lea	(WaterHeight).l,a1			; load water height array
 		move.w	(a1,d0.w),d0				; get water height entries for current LZ act
+		bra.s	Level_SetWater				; continue with the shared setup
+
+Level_WaterOther:
+		moveq	#0,d0					; clear d0
+		move.b	(v_zone).w,d0				; get current zone ID
+		add.w	d0,d0					; double for word-based indexing
+		lea	(WaterZoneHeight).l,a1			; load per-zone water height array
+		move.w	(a1,d0.w),d0				; get water height for this zone
+		cmpi.w	#$FFFF,d0				; is this zone without water?
+		beq.s	Level_LoadPal				; if yes, skip water setup
+
+Level_SetWater:
+		move.w	#vreg_mode1|%010100,(a6)		; enable horizontal interrupts (HBlank) for the water palette
 		move.w	d0,(v_waterpos1).w			; set water height (actual)
 		move.w	d0,(v_waterpos2).w			; set water height (ignoring surface sway)
 		move.w	d0,(v_waterpos3).w			; set water height (target)
@@ -2472,8 +2484,8 @@ Level_ChkWater:
 		move.w	#0,(v_jpadhold2).w			; clear button input states for Sonic player object
 		move.w	#0,(v_jpadhold1).w			; clear actual button input states for controller 1
 
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_LoadObj				; if not, branch
+		tst.b	(f_water).w				; does this level have water?
+		beq.s	Level_LoadObj				; if not, branch
 		move.b	#id_WaterSurface,(v_watersurface1).w	; load water surface object A
 		move.w	#$60,(v_watersurface1+obX).w		; set base X-position for surface A
 		move.b	#id_WaterSurface,(v_watersurface2).w	; load water surface object B
@@ -2539,11 +2551,13 @@ Level_Demo:
 		move.w	#510,(v_generictimer).w			; run this specific demo for 0.5 seconds less
 
 Level_ChkWaterPal:
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ/SBZ3?
-		bne.s	Level_Delay				; if not, branch
-		moveq	#palid_LZWater,d0			; palette $B (LZ underwater)
-		cmpi.b	#act4,(v_act).w				; check if on act 4 (for SBZ3/LZ4)
-		bne.s	Level_WtrNotSbz				; if not, branch
+		tst.b	(f_water).w				; does this level have water?
+		beq.s	Level_Delay				; if not, branch
+		moveq	#palid_LZWater,d0			; default underwater palette $B
+		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
+		bne.s	Level_WtrNotSbz				; if not, use the default underwater palette
+		cmpi.b	#act4,(v_act).w				; check if on act 4 (SBZ3, which uses the LZ zone ID)
+		bne.s	Level_WtrNotSbz				; if not, keep the LZ palette
 		moveq	#palid_SBZ3Water,d0			; palette $D (SBZ3 underwater)
 
 Level_WtrNotSbz:
