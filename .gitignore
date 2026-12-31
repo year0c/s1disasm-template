@@ -13,6 +13,7 @@ Utility Project Files/S1SSEdit.undo
 .idea/
 build/
 levellayoutbg_backup/
+*.bak
 
 # Misc. compiler output.
 sonic.lst

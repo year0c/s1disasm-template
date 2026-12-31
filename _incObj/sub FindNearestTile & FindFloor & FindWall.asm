@@ -35,11 +35,16 @@ FindNearestTile:
 		divu.w	(v_lvllayout_fg_width).w,d1
 		swap	d1					; d1.w = col mod width
 		add.w	d1,d0					; d0 = cell index
+		add.w	d0,d0					; word cells: byte offset = index * 2
 
 		movea.l	(v_lvllayout_fg).w,a1			; FG layout cells (after header)
 		moveq	#0,d1
-		move.b	(a1,d0.w),d1				; d1 = chunk number
-		lsl.w	#7,d1					; 128 bytes per chunk
+		move.w	(a1,d0.w),d1				; d1 = 16-bit chunk number
+		cmpi.w	#320,d1					; guard: chunk must be inside the buffer
+		blo.s	.chunkOK
+		moveq	#0,d1
+	.chunkOK:
+		lsl.l	#7,d1					; 128 bytes per chunk
 
 	.gotChunk:
 		move.w	d2,d0
@@ -50,8 +55,8 @@ FindNearestTile:
 		andi.w	#$E,d0					; X within chunk
 		add.w	d0,d1
 
-		movea.l	#v_128x128,a1				; chunk RAM base
-		adda.w	d1,a1
+		movea.l	#v_128x128,a1				; chunk RAM base (24-bit)
+		adda.l	d1,a1
 		rts
 ; End of function FindNearestTile
 

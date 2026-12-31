@@ -852,7 +852,17 @@ GetBlockData_2:
 		movea.l	(v_rom_blocks).w,a1			; load ROM Blk16 pointer
 		moveq	#0,d3					; default: chunk 0 (empty)
 
-		; Row index. Negative Y is above the top edge: empty.
+		; Column: wrap to 128 grid, then look up precomputed byte offset
+		move.w	d5,d0
+		asr.w	#7,d0					; X / 128 (signed)
+		andi.w	#$7F,d0					; wrap (works for negative X)
+		add.w	d0,d0					; table entries are words
+		lea	(v_lvllayout_columns_table).w,a0
+		move.w	(a0,d0.w),d0				; byte offset within row, or $FFFF if empty
+		cmpi.w	#$FFFF,d0
+		beq.s	.gotChunk				; beyond repeated span: empty
+
+		; Row: negative or beyond bounds is empty
 		tst.w	d4
 		bmi.s	.gotChunk
 		move.w	d4,d1
@@ -862,26 +872,18 @@ GetBlockData_2:
 		cmp.w	(v_lvllayout_fg_row_height).w,d1
 		bhs.s	.gotChunk				; no stored data for this row: empty
 		move.w	d1,d2
-		mulu.w	(v_lvllayout_fg_width).w,d2			; d2 = row * width
-
-		; Column index. Wrap to the 128-column grid, then check the repeated span.
-		move.w	d5,d0
-		asr.w	#7,d0					; d0 = X / 128 (signed)
-		andi.w	#$7F,d0					; wrap (works for negative X)
-		cmp.w	(v_lvllayout_columns).w,d0
-		bhs.s	.gotChunk				; beyond repeated span: empty
-		andi.l	#$FFFF,d0				; clear upper word before divu.w
-		move.w	(v_lvllayout_fg_width).w,d1
-		divu.w	d1,d0					; d0.l = quotient (low) : remainder (high)
-		swap	d0					; d0.w = col mod width
-		add.w	d0,d2					; d2 = cell index
-
-		; Chunk ID from ROM layout (a4 = layout cells after the header)
-		move.b	(a4,d2.w),d3
+		mulu.w	(v_lvllayout_fg_width).w,d2		; d2 = row * width (cells)
+		add.w	d2,d2					; row * width * 2 (bytes)
+		add.w	d0,d2					; + column byte offset
+		move.w	(a4,d2.w),d3				; d3 = 16-bit chunk number
 
 	.gotChunk:
-		andi.w	#$FF,d3
-		lsl.w	#7,d3					; 128 bytes per chunk
+		cmpi.w	#320,d3					; guard: chunk must be inside the buffer
+		blo.s	.chunkOK
+		moveq	#0,d3					; out of range: chunk 0
+	.chunkOK:
+		andi.l	#$FFFF,d3
+		lsl.l	#7,d3					; 128 bytes per chunk
 
 		; Index into chunk: Y bits 4-6 (row), X bits 1-3 of X/8 (column)
 		andi.w	#$70,d4
@@ -891,9 +893,9 @@ GetBlockData_2:
 		add.w	d4,d3
 		add.w	d5,d3
 
-		; Chunk RAM base (24-bit address)
+		; Chunk RAM base (24-bit address), long offset
 		movea.l	#v_128x128,a0
-		adda.w	d3,a0
+		adda.l	d3,a0
 		move.w	(a0),d3					; block metadata
 
 		; Turn block ID into address
@@ -940,25 +942,32 @@ GetBlockData_BG_2:
 		divu.w	(v_lvllayout_bg_height).w,d3
 		swap	d3					; d3.w = row mod height
 		andi.l	#$FFFF,d3
-		mulu.w	(v_lvllayout_bg_width).w,d3			; d3 = row * width
+		mulu.w	(v_lvllayout_bg_width).w,d3		; d3 = row * width
 
 		; Chunk column = (signed X / 128) mod width
 		move.w	d5,d0
 		ext.l	d0					; sign-extend X
 		asr.l	#7,d0					; signed X / 128
-		divs.w	(v_lvllayout_bg_width).w,d0			; quotient in low word, remainder in high word
+		divs.w	(v_lvllayout_bg_width).w,d0		; quotient in low word, remainder in high word
 		swap	d0					; d0.w = remainder, sign follows X
 		tst.w	d0
 		bpl.s	.colOk
-		add.w	(v_lvllayout_bg_width).w,d0			; negative remainder to 0..width-1
+		add.w	(v_lvllayout_bg_width).w,d0		; negative remainder to 0..width-1
 	.colOk:
 		add.w	d0,d3					; d3.w = row*width + col
 
-		; Get chunk ID from ROM layout
-		move.w	d3,d0					; index into layout
-		moveq	#0,d3
-		move.b	(a4,d0.w),d3				; load chunk ID from layout
-		lsl.w	#7,d3					; 128 bytes per chunk
+		; Get chunk ID from ROM layout: word cells, so double the index
+		add.w	d3,d3					; byte offset = index * 2
+		moveq	#0,d0
+		move.w	(a4,d3.w),d0				; d0 = 16-bit chunk number
+
+		; Guard: chunk must be inside the buffer
+		cmpi.w	#320,d0
+		blo.s	.chunkOK
+		moveq	#0,d0
+	.chunkOK:
+		move.l	d0,d3
+		lsl.l	#7,d3					; 128 bytes per chunk
 
 		; Turn Y coordinate into index into chunk
 		andi.w	#$70,d4
@@ -971,7 +980,7 @@ GetBlockData_BG_2:
 		add.w	d4,d3
 		add.w	d5,d3
 		movea.l	#v_128x128,a0				; chunk RAM base (24-bit)
-		adda.w	d3,a0
+		adda.l	d3,a0
 		move.w	(a0),d3					; load block ID from chunk
 
 		; Turn block ID into address

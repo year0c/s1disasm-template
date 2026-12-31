@@ -12,11 +12,9 @@ ramaddr function x,(-(x&$80000000)<<1)|x
 v_ram_start_def:
 v_ram_start:		equ	v_ram_start_def&$FFFFFF		; 24-bit addressing
 
-v_128x128_def:		ds.b $100*$80			    ; chunk (128x128) definitions, $80 bytes per definition
+v_128x128_def:		ds.b $50*$200			    ; chunk (128x128) definitions, 320 chunks x $80 bytes
 v_128x128:		equ	v_128x128_def&$FFFFFF		; 24-bit addressing
 v_128x128_end:
-
-            ds.b    $FFC
 
 v_lvllayout_fg:	        ds.l	1		; pointer to foreground layout in ROM
 v_lvllayout_fg_width:	    ds.w	1		; foreground layout width (in blocks)
@@ -26,11 +24,10 @@ v_lvllayout_bg:	        ds.l	1		; pointer to background layout in ROM
 v_lvllayout_bg_width:	    ds.w	1		; background layout width (in chunks)
 v_lvllayout_bg_height:	    ds.w	1		; background layout height (in chunks)
 v_lvllayout_columns:    ds.w    1
+v_lvllayout_columns_table:	    ds.w	128		; per screen column: byte offset within a row, or $FFFF if empty
 
 v_rom_col1:     ds.l    1               ; pointer to path A collision data in ROM
 v_rom_col2:     ds.l    1               ; pointer to path B collision data in ROM
-
-            ds.b	$600-$18			;   unused
 
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)
@@ -58,11 +55,10 @@ v_spritequeue:		ds.b	spritelayer_num*spritelayer_size ; sprite display queue, in
 
 Art_Buffer:		ds.b	$1000				; art decompression buffer used for PLCs
 Art_Buffer_End:							; end of decompression buffer
-			ds.b	$800				; unused
 
 VDP_Command_Buffer:	ds.w	7*$12				; stores 18 ($12) VDP commands to issue the next time ProcessDMAQueue is called
 VDP_Command_Buffer_Slot:ds.l	1				; stores the address of the next open slot for a queued VDP command
-			ds.b	$200-$80				; unused ($200 were freed up by the new DMA Queue)
+
 v_registeredcollision:	ds.b	$80				; collision response queue for ReactToItem
 v_tracksonic:		ds.b	$100				; position tracking data for Sonic
 v_hscrolltablebuffer:	ds.b	$380				; scrolling table data
@@ -145,7 +141,7 @@ Snd_driver_RAM:		ds.b $400				; sound driver state
 Snd_driver_RAM_end	= *
 SegaCD_Mode:		= Snd_driver_RAM+$3F0
 
-			ds.b	$200				; unused
+			ds.b	$200-$19C				; unused
 
 v_gamemode:		ds.b	1				; game mode (00=Sega; 04=Title; 08=Demo; 0C=Level; 10=SS; 14=Cont; 18=End; 1C=Credit; +8C=PreLevel)
 v_lz3_hole:		ds.b	1				; 1 = LZ3 wall hole is open

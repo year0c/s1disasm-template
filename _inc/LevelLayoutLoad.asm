@@ -121,6 +121,39 @@ LevelLayoutLoad2:
 	.wideLayout:
 		move.w	#128,d0
 	.storeCols:
-		move.w	d0,(v_lvllayout_columns).w		; columns covered by the repeated row
+		move.w	d0,(v_lvllayout_columns).w
+		bsr.w	BuildLayoutTables		; precompute column offsets
 		rts
 ; End of function LevelLayoutLoad2
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Build the per-column offset table for the FG layout
+; Call after v_lvllayout_fg_width and v_lvllayout_columns are set.
+; ---------------------------------------------------------------------------
+BuildLayoutTables:
+		move.w	(v_lvllayout_fg_width).w,d1	; d1 = width (chunks)
+		move.w	(v_lvllayout_columns).w,d5	; d5 = repeated span
+		lea	(v_lvllayout_columns_table).w,a0
+		moveq	#0,d3				; d3 = screen column (0-127)
+		moveq	#0,d4				; d4 = column mod width
+	.loop:
+		cmp.w	d5,d3
+		blo.s	.inSpan
+		move.w	#$FFFF,(a0)+			; beyond repeated span: empty
+		bra.s	.next
+	.inSpan:
+		move.w	d4,d6
+		add.w	d6,d6				; byte offset = (col mod width) * 2
+		move.w	d6,(a0)+
+	.next:
+		addq.w	#1,d4
+		cmp.w	d1,d4
+		blo.s	.noWrap
+		moveq	#0,d4
+	.noWrap:
+		addq.w	#1,d3
+		cmpi.w	#128,d3
+		blo.s	.loop
+		rts
+; End of function BuildLayoutTables
