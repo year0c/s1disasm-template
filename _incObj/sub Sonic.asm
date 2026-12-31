@@ -240,8 +240,8 @@ Sonic_RecordPosition:
 ; ---------------------------------------------------------------------------
 
 Sonic_Water:
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		beq.s	.islabyrinth				; if yes, branch
+		tst.b	(f_water).w				; does this level have water?
+		bne.s	.haswater				; if yes, branch
 
 ; locret_12D80:
 .return:
@@ -249,7 +249,7 @@ Sonic_Water:
 ; ===========================================================================
 
 ; Obj01_InWater:
-.islabyrinth:
+.haswater:
 		move.w	(v_waterpos1).w,d0			; get current water height
 		cmp.w	obY(a0),d0				; is Sonic above the water?
 		bge.s	.abovewater				; if yes, branch

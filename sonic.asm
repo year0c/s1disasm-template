@@ -585,15 +585,14 @@ VBlank_Lag:
 		bne.w	VBlank_Music				; if not, just update sound driver and resume operation
 
 .isLevel:
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.w	VBlank_Music				; if not, just update sound driver and resume operation
+		tst.b	(f_water).w				; does this level have water?
+		beq.w	VBlank_Music				; if not, just update sound driver and resume operation
 
-		; --- A lag frame has occurred while in Labyrinth Zone ---
+		; --- A lag frame has occurred in a level with water ---
 
 		move.w	(vdp_control_port).l,d0			; clear write-pending flag in VDP (prevents issues if 68k was reset while writing a command to VDP)
 
 		; Same as in the opening block of the VBlank routine, this time during a lag frame.
-		; This only happens if the level is LZ (note, Sonic 2/3/&K would change this so it runs in any level).
 		btst	#6,(v_megadrive).w			; is Mega Drive PAL?
 		beq.s	.paletteTransfer			; if not, branch
 		move.w	#$700,d0				; set to waste a bunch of cycles
