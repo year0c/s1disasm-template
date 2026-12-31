@@ -48,8 +48,8 @@ v_ringmanager_size:	equ	*-v_ringmanager			; size of all RAM occupied by rings ma
 			ds.b	$1200-Object_Manager_size-v_ringmanager_size
 
 v_bgscroll_buffer:	ds.b	$200				; background scroll buffer
-v_ngfx_buffer:		ds.b	$200				; Nemesis graphics decompression buffer
-v_ngfx_buffer_end:
+
+            ds.b	$200				; unused
 
 v_spritequeue:		ds.b	spritelayer_num*spritelayer_size ; sprite display queue, in order of priority (8*$80=$400 bytes)
 
