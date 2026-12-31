@@ -25,9 +25,12 @@ FindNearestTile:
 		asr.w	#7,d1					; d1 = X / 128 (signed)
 		andi.w	#$7F,d1					; wrap to 128-column grid
 		cmp.w	(v_lvllayout_columns).w,d1
-		bhs.s	.gotChunk				; beyond repeated span
-		andi.l	#$FFFF,d1				; clear upper word before divu.w
-		divu.w	(v_lvllayout_fg_width).w,d1			; remainder in high word
+		blo.s	.inColumns				; column is within the repeated span
+		moveq	#0,d1					; beyond span: use chunk 0
+		bra.s	.gotChunk
+	.inColumns:
+		andi.l	#$FFFF,d1
+		divu.w	(v_lvllayout_fg_width).w,d1
 		swap	d1					; d1.w = col mod width
 		add.w	d1,d0					; d0 = cell index
 
