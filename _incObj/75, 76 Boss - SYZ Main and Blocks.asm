@@ -548,7 +548,7 @@ BossSpringYard_FaceMain:	; Routine 4
 		move.b	(a0),d0					; copy boss object
 		cmp.b	(a1),d0					; are the IDs the same?
 		bne.s	BossSpringYard_FaceDelete		; if not, delete
-		bra.s	BossSpringYard_SetupAnim				;
+		bra.w	BossSpringYard_SetupAnim
 ; ===========================================================================
 
 BossSpringYard_FaceDelete:
@@ -637,7 +637,7 @@ BossSpringYard_FlameMain:; Routine 6
 
 ; loc_195B6:
 .skip:
-		bra.s	BossSpringYard_SetupAnim
+		bra.w	BossSpringYard_SetupAnim
 ; ===========================================================================
 
 BossSpringYard_FlameDelete:

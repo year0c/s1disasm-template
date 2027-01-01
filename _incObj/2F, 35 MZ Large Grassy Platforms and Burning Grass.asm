@@ -306,7 +306,7 @@ LGrass_DelFlames:
 .return:
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
-		bra.s	LGrass_ChkGone				; continue deleting main platform object
+		bra.w	LGrass_ChkGone				; continue deleting main platform object
 	else
 		rts						; return
 	endif

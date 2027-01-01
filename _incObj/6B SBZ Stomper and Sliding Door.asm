@@ -106,8 +106,10 @@ Sto_Action:	; Routine 2
 		move.b	obSubtype(a0),d0			; get action type (set from Sto_Var)
 		andi.w	#$F,d0					; only read lower digit
 		add.w	d0,d0					; double for word-based indexing
-		move.w	Sto_TypeIndex(pc,d0.w),d1		; find entry in jump table
-		jsr	Sto_TypeIndex(pc,d1.w)			; execute behavior, then return here
+		lea	Sto_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this behavior
+		adda.w	d1,a1					; table base + offset = behavior routine
+		jsr	(a1)					; execute behavior, then return here
 		move.w	(sp)+,d4				; restore previous X-position as input for SolidObject
 
 		tst.b	obRender(a0)				; is platform on screen?

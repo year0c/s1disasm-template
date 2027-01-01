@@ -85,7 +85,7 @@ Spin_Trapdoor:	; Routine 2
 		move.w	d2,d3					; collision height (stood-on)
 		addq.w	#1,d3					; +1px for stood-on height
 		move.w	obX(a0),d4				; collision X-position (stood-on)
-		bsr.w	SolidObject				; make trapdoor solid
+		jsr	(SolidObject).l				; make trapdoor solid
 
 		jmp	(RememberState).l				; display trapdoor, or delete it if out of range
 ; ---------------------------------------------------------------------------
@@ -128,7 +128,7 @@ Spin_Spinner:	; Routine 4
 		move.w	d2,d3					; collision height (stood-on)
 		addq.w	#1,d3					; +1px for stood-on height
 		move.w	obX(a0),d4				; collision X-position (stood-on)
-		bsr.w	SolidObject				; make platform solid
+		jsr	(SolidObject).l				; make platform solid
 
 		jmp	(RememberState).l				; display platform, or delete it if out of range
 ; ---------------------------------------------------------------------------

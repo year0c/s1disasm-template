@@ -255,7 +255,7 @@ Anml_NormalGravity: ; Routine 4/8/A/C/10
 
 	.chkDel:
 		tst.b	obSubtype(a0)				; is this an ending sequence animal?
-		bne.s	Anml_End_ChkDel				; if yes, use alternate offscreen handler
+		bne.w	Anml_End_ChkDel				; if yes, use alternate offscreen handler
 		tst.b	obRender(a0)				; has animal gone offscreen?
 		bmi.s	.keepAnimal				; if not, display it
 		DeleteObject					; if yes, delete it
@@ -297,7 +297,7 @@ Anml_SlowGravity: ; Routine 6/E
 
 	.chkDel:
 		tst.b	obSubtype(a0)				; is this an ending sequence animal?
-		bne.s	Anml_End_ChkDel				; if yes, use alternate offscreen handler
+		bne.w	Anml_End_ChkDel				; if yes, use alternate offscreen handler
 		tst.b	obRender(a0)				; has animal gone offscreen?
 		bmi.s	.keepAnimal				; if not, display it
 		DeleteObject					; if yes, delete it

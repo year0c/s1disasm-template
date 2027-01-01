@@ -50,7 +50,7 @@ Bump_Hit:	; Routine 2
 		move.w	#sfx_Bumper,d0				; set bumper sound
 		jsr	(QueueSound2).l				; play it
 
-		respawn_entry	.addscore
+		respawn_entry	jmp .addscore
 		cmpi.b	#10+$80,(a2)				; has bumper been hit 10 times? ($80 is bit 7, i.e. respawn block flag)
 		bhs.s	Bump_Display				; if yes, award no more points
 		addq.b	#1,(a2)					; remember one more bumper hit in respawn data

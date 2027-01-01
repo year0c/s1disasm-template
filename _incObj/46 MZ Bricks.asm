@@ -42,8 +42,10 @@ Brick_Action:	; Routine 2
 		move.b	obSubtype(a0),d0			; get object type
 		andi.w	#7,d0					; read only the 1st digit
 		add.w	d0,d0					; double for word-based indexing
-		move.w	Brick_TypeIndex(pc,d0.w),d1		; find jump table entry
-		jsr	Brick_TypeIndex(pc,d1.w)		; execute movement logic for brick subtype
+		lea	Brick_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this subtype
+		adda.w	d1,a1					; table base + offset = movement routine
+		jsr	(a1)					; execute movement logic for brick subtype
 
 		move.w	#32/2+sonic_solid_width,d1
 		move.w	#32/2,d2

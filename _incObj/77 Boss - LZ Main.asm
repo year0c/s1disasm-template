@@ -421,7 +421,7 @@ BossLabyrinth_FaceMain:	; Routine 4
 		bpl.s	BossLabyrinth_FaceDel			; yes, delete his face
 
 .skip:
-		bra.s	BossLabyrinth_Display
+		bra.w	BossLabyrinth_Display
 ; ===========================================================================
 
 BossLabyrinth_FaceDel:
@@ -459,7 +459,7 @@ BossLabyrinth_FlameMain:; Routine 6
 
 ; loc_181F0:
 .skip:
-		bra.s	BossLabyrinth_Display
+		bra.w	BossLabyrinth_Display
 ; ===========================================================================
 
 BossLabyrinth_FlameDel:

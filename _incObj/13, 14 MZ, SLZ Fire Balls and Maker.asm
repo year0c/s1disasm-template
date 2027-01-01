@@ -135,8 +135,10 @@ LBall_Action:	; Routine 2
 		moveq	#0,d0					; clear d0
 		move.b	obSubtype(a0),d0			; get lavaball subtype (0-8)
 		add.w	d0,d0					; double for word-based indexing
-		move.w	LBall_TypeIndex(pc,d0.w),d1		; find entry in jump table
-		jsr	LBall_TypeIndex(pc,d1.w)		; execute lava ball behavior, then return here
+		lea	LBall_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this subtype
+		adda.w	d1,a1					; table base + offset = target routine
+		jsr	(a1)					; execute lava ball behavior, then return here
 
 		bsr.w	SpeedToPos				; update lava ball position
 		lea	(Ani_Fire).l,a1				; load animation script

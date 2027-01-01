@@ -60,8 +60,10 @@ Moto_Main:	; Routine 0
 Moto_Action:	; Routine 2
 		moveq	#0,d0					; clear d0
 		move.b	ob2ndRout(a0),d0			; get secondary routine counter
-		move.w	Moto_ActIndex(pc,d0.w),d1		; find current secondary index
-		jsr	Moto_ActIndex(pc,d1.w)			; jump there and return here
+		lea	Moto_ActIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for current secondary routine
+		adda.w	d1,a1					; table base + offset = target routine
+		jsr	(a1)					; jump there and return here
 
 		lea	(Ani_Moto).l,a1				; load animation script
 		bsr.w	AnimateSprite				; animate Motobug

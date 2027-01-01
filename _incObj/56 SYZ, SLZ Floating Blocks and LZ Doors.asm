@@ -132,8 +132,10 @@ FBlock_Action:	; Routine 2
 		move.b	obSubtype(a0),d0			; get object subtype
 		andi.w	#$F,d0					; read only lower digit
 		add.w	d0,d0					; double for word-based indexing
-		move.w	FBlock_TypeIndex(pc,d0.w),d1		; find entry in jump table
-		jsr	FBlock_TypeIndex(pc,d1.w)		; execute block movement behavior, then return here
+		lea	FBlock_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this subtype
+		adda.w	d1,a1					; table base + offset = block movement routine
+		jsr	(a1)					; execute block movement behavior, then return here
 		move.w	(sp)+,d4				; restore previous X-position as input for SolidObject
 
 		tst.b	obRender(a0)				; is object on screen?

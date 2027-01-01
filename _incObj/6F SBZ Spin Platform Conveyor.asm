@@ -8,8 +8,10 @@
 SpinConvey:
 		moveq	#0,d0
 		move.b	obRoutine(a0),d0
-		move.w	SpinC_Index(pc,d0.w),d1
-		jsr	SpinC_Index(pc,d1.w)
+		lea	SpinC_Index(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this routine
+		adda.w	d1,a1					; table base + offset = routine
+		jsr	(a1)
 
 		out_of_range	jmp .outOfRange,spinc_baseX(a0)	; has platform gone out of range? if yes, branch
 

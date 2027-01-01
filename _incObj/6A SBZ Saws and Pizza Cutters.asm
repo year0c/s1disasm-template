@@ -127,7 +127,7 @@ Saw_Type2_PizzaUpDown:
 
 Saw_Type3_SpeedingFromLeft:
 		tst.b	saw_shot(a0)				; has speeding saw already been shot?
-		bne.s	Saw_Type3_SpeedingFromLeft_Shot		; if yes, branch
+		bne.w	Saw_Type3_SpeedingFromLeft_Shot		; if yes, branch
 
 		move.w	(v_player+obX).w,d0			; get Sonic's current X-position
 		subi.w	#192,d0					; spawn saw if Sonic is 192px to the right of it

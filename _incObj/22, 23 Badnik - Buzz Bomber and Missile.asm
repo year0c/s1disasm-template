@@ -176,7 +176,7 @@ Msl_Main:	; Routine 0
 		move.b	#8,obRoutine(a0)			; set to Msl_FromNewt
 		move.b	#col_12x12|col_hurt,obColType(a0)	; set ReactToItem entry to $87 (damaging, 12x12)
 		move.b	#1,obAnim(a0)				; set animation directly to ".missile"
-		bra.s	Msl_FromNewt_Animate			; branch to animate and move missile
+		bra.w	Msl_FromNewt_Animate			; branch to animate and move missile
 ; ===========================================================================
 
 Msl_Animate:	; Routine 2

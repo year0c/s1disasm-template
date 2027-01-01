@@ -15,8 +15,10 @@ strigger_passed:	equ objoff_34	; flag set if spin trigger has been passed
 SpinTrigger:
 		moveq	#0,d0					; clear d0
 		move.b	obRoutine(a0),d0			; get routine counter
-		move.w	STrigger_Index(pc,d0.w),d1		; find current entry in jump table
-		jsr	STrigger_Index(pc,d1.w)			; jump there and return
+		lea	STrigger_Index(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for current routine
+		adda.w	d1,a1					; table base + offset = routine
+		jsr	(a1)					; jump there and return
 ; ----------------------------------------------------------------------------
 
 		out_of_range	DeleteObject			; delete object if it has gone offscreen (returns from the routine if so)
