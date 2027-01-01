@@ -38,7 +38,7 @@ PathSwapper:
 		bclr	#7,(a2)
 
 	.delete:
-		bra.w	DeleteObject				; delete path swapper
+		jmp	(DeleteObject).l				; delete path swapper
 
 ; ===========================================================================
 PSwapper_Index:	dc.w PSwapper_Init-PSwapper_Index		; 0

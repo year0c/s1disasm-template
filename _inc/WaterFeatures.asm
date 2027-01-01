@@ -14,24 +14,6 @@ WaterFeatures:
 		cmpi.b	#6,(v_player+obRoutine).w		; has Sonic just died?
 		bhs.s	.setWaterHeight				; if yes, skip other effects
 
-		moveq	#0,d0
-		move.b	(v_zone).w,d0				; current zone ID
-		lea	ZoneFeatures(pc),a1
-		move.b	(a1,d0.w),d0				; this zone's feature flags
-		btst	#ZFB_WINDTUNNEL,d0			; does this zone have wind tunnels?
-		beq.s	.noWindTunnels				; if not, skip
-		bsr.w	WindTunnels				; run wind tunnels
-
-	.noWindTunnels:
-		moveq	#0,d0					; reload flags (WindTunnels may clobber d0/a1)
-		move.b	(v_zone).w,d0
-		lea	ZoneFeatures(pc),a1
-		move.b	(a1,d0.w),d0
-		btst	#ZFB_WATERSLIDE,d0			; does this zone have water slides?
-		beq.s	.dynamicWater				; if not, skip
-		bsr.w	WaterSlides				; run water slides
-
-.dynamicWater:
 		bsr.w	DynamicWater				; run dynamic water height for this zone (if it has one)
 
 .setWaterHeight:
@@ -69,34 +51,13 @@ WaterFeatures:
 ; 4 words per zone (acts 0-3), $FFFF = no water for that act
 ; ---------------------------------------------------------------------------
 WaterHeight:
-		dc.w $400,$FFFF,$FFFF,$FFFF	    ; zone 0: GHZ (act 1 has water; acts 2-3 dry)
-		dc.w $B8,$328,$900,$228		; zone 1: LZ
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 2: MZ
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 3: SLZ
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 4: SYZ
-		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 5: SBZ
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 0: GHZ (no water)
+		dc.w $B8,$328,$900,$228		; zone 1: LZ (acts 0-3; SBZ3 = act 3)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 2: MZ (no water)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 3: SLZ (no water)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 4: SYZ (no water)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 5: SBZ (no water)
 		even
-
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Feature flags per zone, same row order as Level_Index (zone ID = row index)
-; ---------------------------------------------------------------------------
-ZFB_WINDTUNNEL	equ	0				; bit: zone has wind tunnels
-ZFB_WATERSLIDE	equ	1				; bit: zone has water slides
-
-ZoneFeatures:
-		dc.b	0					; id_GHZ
-		dc.b	(1<<ZFB_WINDTUNNEL)|(1<<ZFB_WATERSLIDE)	; id_LZ (includes SBZ3)
-		dc.b	0					; id_MZ
-		dc.b	0					; id_SLZ
-		dc.b	0					; id_SYZ
-		dc.b	0					; id_SBZ
-		dc.b	0					; Ending
-		dc.b	0					; Title
-		even
-	if (*-ZoneFeatures)<>8
-		error "ZoneFeatures must have one entry per Level_Index zone row"
-	endif
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -135,7 +96,7 @@ DynamicWater:
 
 ; ===========================================================================
 DynWater_ZonePtrs:
-		dc.l	DynWater_GHZActs			; zone 0: GHZ
+		dc.l	0			        ; zone 0: GHZ
 		dc.l	DynWater_LZActs				; zone 1: LZ
 		dc.l	0					; zone 2: MZ
 		dc.l	0					; zone 3: SLZ
@@ -147,26 +108,11 @@ DynWater_ZonePtrs:
 		error "DynWater_ZonePtrs must have one entry per zone"
 	endif
 
-DynWater_GHZActs:
-		dc.l	DynWater_GHZ1				; act 0: GHZ Act 1
-		dc.l	DynWater_None				; act 1: no water
-		dc.l	DynWater_None				; act 2: no water
-		dc.l	DynWater_None				; act 3: unused
-
 DynWater_LZActs:
 		dc.l	DynWater_LZ1				; act 0: Labyrinth Zone Act 1
 		dc.l	DynWater_LZ2				; act 1: Labyrinth Zone Act 2
 		dc.l	DynWater_LZ3				; act 2: Labyrinth Zone Act 3
 		dc.l	DynWater_SBZ3				; act 3: Scrap Brain Zone Act 3 (LZ act 4)
-
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Dynamic Water Heights - Green Hill Zone Act 1
-; ---------------------------------------------------------------------------
-
-DynWater_GHZ1:
-		move.w	#$400,(v_waterpos3).w			; target height for GHZ1 (matches WaterHeight)
-		rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -240,7 +186,7 @@ DynWater_LZ1_Routine1:
 
 	.return:
 		rts						; return
-        
+
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 2
@@ -417,6 +363,3 @@ DynWater_None:
 		rts
 
 ; End of function DynamicWater
-
-    include	"_incObj/sub Waterslides.asm"
-    include	"_incObj/sub Windtunnels.asm"

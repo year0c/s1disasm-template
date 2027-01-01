@@ -98,7 +98,7 @@ Jun_Action:	; Routine 2
 ; ---------------------------------------------------------------------------
 
 Jun_Display:	; Routine 4
-		bra.w	RememberState				; display object, or delete it if out of range
+		jmp	(RememberState).l				; display object, or delete it if out of range
 ; ===========================================================================
 
 ; Jun_Release:
@@ -128,7 +128,7 @@ Jun_Inside:	; Routine 6
 .updateInside:
 		bsr.s	Jun_Rotate				; keep rotating and animating junction
 		bsr.s	Jun_ChgPos				; align Sonic's position while inside junction
-		bra.w	RememberState				; display object, or delete it if out of range
+		jmp	(RememberState).l				; display object, or delete it if out of range
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

@@ -356,20 +356,20 @@ out_of_range:	macro exit,customxpos
 		sub.w	(Camera_X_Coarse_Back).w,d0		; approx distance between object and screen
 		cmpi.w	#128+320+192,d0
 		bls.s	.noOffscreenXDelete			; if object is still in range, don't do anything
-		respawn_entry.ATTRIBUTE exit			; try to fetch this object's respawn entry, exit if there is none
+		respawn_entry exit				; try to fetch this object's respawn entry, exit if there is none
 		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
-		bra.ATTRIBUTE	exit				; branch to exit (to delete the object)
+		jmp	exit					; jump to exit (to delete the object)
 .noOffscreenXDelete:
-		endm
+	endm
 
 ; ---------------------------------------------------------------------------
 ; same as out_of_range, but will also check for the y-axis
 ; ---------------------------------------------------------------------------
 
 out_of_range_with_y_check: macro exit,customxpos,customypos
-		out_of_range.w	exit,customxpos			; do regular X check first
-		
-		; if X is still in range, check for Y now		
+		out_of_range exit,customxpos			; do regular X check first
+
+		; if X is still in range, check for Y now
 	if ("customypos"<>"")
 		move.w	customypos,d0				; get custom object Y position
 	else
@@ -381,11 +381,11 @@ out_of_range_with_y_check: macro exit,customxpos,customypos
 		bls.s	.noOffscreenYDelete			; if object is still in range, don't do anything
 		tst.w	(v_limittop2).w				; is vertical wrapping enabled?
 		bmi.s	.noOffscreenYDelete			; if yes, don't do delete
-		respawn_entry.ATTRIBUTE exit			; try to fetch this object's respawn entry, exit if there is none
+		respawn_entry exit				; try to fetch this object's respawn entry, exit if there is none
 		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
-		bra.ATTRIBUTE	exit				; branch to exit (to delete the object)
+		jmp	exit					; jump to exit (to delete the object)
 .noOffscreenYDelete:
-		endm
+	endm
 
 ; ---------------------------------------------------------------------------
 ; load pointer to current object's respawn table entry to a2
@@ -394,8 +394,12 @@ out_of_range_with_y_check: macro exit,customxpos,customypos
 
 respawn_entry:	macro exit
 		move.w	respawn_index(a0),d0			; load object's respawn index
-		beq.ATTRIBUTE	exit				; if it's zero, this object has no entry, branch
+		beq.s	.noRespawnEntry				; if it's zero, this object has no entry, branch (short)
 		movea.w	d0,a2					; load address to respawn table entry into a2
+		bra.s	.hasRespawnEntry			; entry found, skip the exit jump
+.noRespawnEntry:
+		jmp	exit					; no entry, far jump to exit (to delete the object)
+.hasRespawnEntry:
 		endm
 
 ; ---------------------------------------------------------------------------

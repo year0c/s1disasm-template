@@ -1,43 +1,38 @@
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Dynamic Pattern Loading Cues - Spin Dash Dust
-; ---------------------------------------------------------------------------
+DPLC_1c67: mappingsTable
+	mappingsTableEntry.w	DPLC_1c67_0
+	mappingsTableEntry.w	DPLC_1c67_1
+	mappingsTableEntry.w	DPLC_1c67_2
+	mappingsTableEntry.w	DPLC_1c67_3
+	mappingsTableEntry.w	DPLC_1c67_4
+	mappingsTableEntry.w	DPLC_1c67_5
+	mappingsTableEntry.w	DPLC_1c67_6
 
-DustDynPLC:	mappingsTable
-	mappingsTableEntry.w DustDynPLC_0
-	mappingsTableEntry.w DustDynPLC_1
-	mappingsTableEntry.w DustDynPLC_2
-	mappingsTableEntry.w DustDynPLC_3
-	mappingsTableEntry.w DustDynPLC_4
-	mappingsTableEntry.w DustDynPLC_5
-	mappingsTableEntry.w DustDynPLC_6
+DPLC_1c67_0:	dplcHeader
+ dplcEntry 8, 0
+DPLC_1c67_0_End
 
-DustDynPLC_0:	dplcHeader
-	dplcEntry	8, 0
-DustDynPLC_0_End
+DPLC_1c67_1:	dplcHeader
+ dplcEntry 8, 8
+DPLC_1c67_1_End
 
-DustDynPLC_1:	dplcHeader
-	dplcEntry	8, 8
-DustDynPLC_1_End
+DPLC_1c67_2:	dplcHeader
+ dplcEntry 8, $10
+DPLC_1c67_2_End
 
-DustDynPLC_2:	dplcHeader
-	dplcEntry	8, 16
-DustDynPLC_2_End
+DPLC_1c67_3:	dplcHeader
+ dplcEntry $A, $18
+DPLC_1c67_3_End
 
-DustDynPLC_3:	dplcHeader
-	dplcEntry	10, 24
-DustDynPLC_3_End
+DPLC_1c67_4:	dplcHeader
+ dplcEntry $C, $22
+DPLC_1c67_4_End
 
-DustDynPLC_4:	dplcHeader
-	dplcEntry	12, 34
-DustDynPLC_4_End
+DPLC_1c67_5:	dplcHeader
+ dplcEntry $E, $2E
+DPLC_1c67_5_End
 
-DustDynPLC_5:	dplcHeader
-	dplcEntry	14, 46
-DustDynPLC_5_End
-
-DustDynPLC_6:	dplcHeader
-	dplcEntry	14, 60
-DustDynPLC_6_End
+DPLC_1c67_6:	dplcHeader
+ dplcEntry $E, $3C
+DPLC_1c67_6_End
 
 	even

@@ -93,7 +93,7 @@ Inv_Main:	; Routine 2
 .positive:
 		add.b	d0,objoff_34(a0)
 		move.w	#$80,d0
-		bra.w	DisplaySprite3
+		jmp	(DisplaySprite3).l
 ; ===========================================================================
 
 Inv_Second:
@@ -151,7 +151,7 @@ Inv_Second:
 .loc_1DB20:
 		add.b	d0,objoff_34(a0)
 		move.w	#$80,d0
-		bra.w	DisplaySprite3
+		jmp	(DisplaySprite3).l
 ; ===========================================================================
 
 loc_1DB2C:
@@ -165,7 +165,7 @@ loc_1DB2C:
 		rts
 
 Inv_Del:
-		bra.w	DeleteObject
+		jmp	(DeleteObject).l
 
 ; ===========================================================================
 

@@ -4070,9 +4070,6 @@ SonicDynPLC:	include	"_maps/Sonic - Dynamic Gfx Script.asm"
 
 Art_Sonic:	binclude	"artunc/Sonic.unc"
 		even
-
-Art_SpinDust:	binclude	"artunc/SpinDust.unc"
-		even
         
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various

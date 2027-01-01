@@ -585,6 +585,37 @@
                     "expanded": true
                 },
                 {
+                    "name": "SpinDust",
+                    "format": "Sonic 1.js",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artunc/SpinDust.unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "extra": [],
+                        "paletteLine": 0
+                    },
+                    "mappings": {
+                        "path": "../_maps/SpinDust.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "../_maps/SpinDust - Dynamic Gfx Script.asm",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true,
+                        "format": "object"
+                    },
+                    "expanded": true
+                },
+                {
                     "name": "Shield/Invincibility",
                     "children": [
                         {
@@ -651,7 +682,7 @@
                         }
                     ],
                     "isDirectory": true,
-                    "expanded": true,
+                    "expanded": false,
                     "config": {}
                 },
                 {

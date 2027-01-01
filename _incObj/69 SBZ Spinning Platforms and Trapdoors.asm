@@ -87,7 +87,7 @@ Spin_Trapdoor:	; Routine 2
 		move.w	obX(a0),d4				; collision X-position (stood-on)
 		bsr.w	SolidObject				; make trapdoor solid
 
-		bra.w	RememberState				; display trapdoor, or delete it if out of range
+		jmp	(RememberState).l				; display trapdoor, or delete it if out of range
 ; ---------------------------------------------------------------------------
 
 .notSolid:
@@ -99,7 +99,7 @@ Spin_Trapdoor:	; Routine 2
 		clr.b	obSolid(a0)				; clear trapdoor's solidity flag
 
 	.display:
-		bra.w	RememberState				; display trapdoor, or delete it if out of range
+		jmp	(RememberState).l				; display trapdoor, or delete it if out of range
 ; ===========================================================================
 
 Spin_Spinner:	; Routine 4
@@ -130,7 +130,7 @@ Spin_Spinner:	; Routine 4
 		move.w	obX(a0),d4				; collision X-position (stood-on)
 		bsr.w	SolidObject				; make platform solid
 
-		bra.w	RememberState				; display platform, or delete it if out of range
+		jmp	(RememberState).l				; display platform, or delete it if out of range
 ; ---------------------------------------------------------------------------
 
 .notSolid:
@@ -142,7 +142,7 @@ Spin_Spinner:	; Routine 4
 		clr.b	obSolid(a0)				; clear platform's solidity flag
 
 	.display:
-		bra.w	RememberState				; display platform, or delete it if out of range
+		jmp	(RememberState).l				; display platform, or delete it if out of range
 
 ; ===========================================================================
 

@@ -48,3 +48,9 @@ SpinDust_Main:
 
 	.hide:
 		rts						; don't display dust sprite
+; ---------------------------------------------------------------------------
+
+Art_SpinDust:	binclude	"artunc/SpinDust.unc"
+		even
+Map_SpinDust:	include	"_maps/SpinDust.asm"
+DustDynPLC:	include	"_maps/SpinDust - Dynamic Gfx Script.asm"

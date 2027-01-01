@@ -2411,5 +2411,3 @@ Sonic_LoadGfx:
 ; ===========================================================================
 
 	include	"_incObj/05 SpinDust.asm"
-	include	"_maps/SpinDust.asm"
-	include	"_maps/SpinDust - Dynamic Gfx Script.asm"
