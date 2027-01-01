@@ -69,16 +69,17 @@ Bump_Hit:	; Routine 2
 Bump_Display:
 		lea	(Ani_Bump).l,a1				; load bumper animation script
 		bsr.w	AnimateSprite				; advance animation
-		out_of_range.s	.delete				; is bumper out of range? if yes, branch
+		out_of_range	jmp .delete			; is bumper out of range? if yes, branch
 		bra.w	DisplaySprite				; otherwise, keep displaying sprite
 ; ===========================================================================
 
 .delete:
-		respawn_entry.s	.norespawnentry
-		bclr	#7,(a2)
+		respawn_entry	jmp .norespawnentry
+		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
 
 	.norespawnentry:
-		bra.w	DeleteObject				; display bumper sprite
+		DeleteObject					; delete bumper
+		rts
 ; ===========================================================================
 
 		include	"_anim/Bumper.asm"

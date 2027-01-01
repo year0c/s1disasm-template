@@ -165,7 +165,8 @@ loc_1DB2C:
 		rts
 
 Inv_Del:
-		jmp	(DeleteObject).l
+		DeleteObject
+		rts
 
 ; ===========================================================================
 

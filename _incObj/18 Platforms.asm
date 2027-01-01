@@ -333,7 +333,7 @@ Plat_ChangeMotion:
 ; ===========================================================================
 
 Plat_ChkDel:
-		out_of_range.s	Plat_Delete,plat_origX(a0)	; has platform gone out of range? if yes, delete it
+		out_of_range jmp Plat_Delete,plat_origX(a0)	; has platform gone out of range? if yes, jump to Plat_Delete
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
 		bra.w	DisplaySprite				; display platform sprite
@@ -343,7 +343,8 @@ Plat_ChkDel:
 ; ===========================================================================
 
 Plat_Delete:	; Routine 6
-		bra.w	DeleteObject				; delete platform object
+		DeleteObject				; delete platform object
+        rts
 
 ; ===========================================================================
 

@@ -30,15 +30,16 @@ PathSwapper:
 		bne.w	RememberState				; if yes, make path swappers visible
 	endif
 		; like RememberState, but doesn't display (Sonic 2's MarkObjGone3)
-		out_of_range.w	.offscreen			; if yes, branch
+		out_of_range	jmp .offscreen			; if yes, branch
 		rts						; otherwise, do nothing
 
 	.offscreen:
-		respawn_entry.s	.delete
-		bclr	#7,(a2)
+		respawn_entry	jmp .delete
+		bclr	#7,(a2)					; clear respawn table entry, so object manager can load this object again
 
 	.delete:
-		jmp	(DeleteObject).l				; delete path swapper
+		DeleteObject					; delete path swapper
+		rts						; end the object routine
 
 ; ===========================================================================
 PSwapper_Index:	dc.w PSwapper_Init-PSwapper_Index		; 0

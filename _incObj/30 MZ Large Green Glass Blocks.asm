@@ -9,11 +9,8 @@ GlassBlock:
 		move.w	Glass_Index(pc,d0.w),d1
 		jsr	Glass_Index(pc,d1.w)
 
-		out_of_range.w	.delete
+		out_of_range DeleteObject			; if offscreen, delete (returns from the routine)
 		bra.w	DisplaySprite
-
-	.delete:
-		bra.w	DeleteObject
 
 ; ===========================================================================
 Glass_Index:	dc.w Glass_Main-Glass_Index			; 0

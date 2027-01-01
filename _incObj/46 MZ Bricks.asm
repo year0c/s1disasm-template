@@ -54,12 +54,12 @@ Brick_Action:	; Routine 2
 
 .chkdel:
 	if Revision=0
-		bsr.w	DisplaySprite
-		out_of_range.w	DeleteObject
-		rts
+		bsr.w	DisplaySprite				; display sprite
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
+		rts						; return
 	else
-		out_of_range.w	DeleteObject
-		bra.w	DisplaySprite
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
+		bra.w	DisplaySprite				; otherwise, display sprite
 	endif
 ; ===========================================================================
 Brick_TypeIndex:dc.w Brick_Type00-Brick_TypeIndex

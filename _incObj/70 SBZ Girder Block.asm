@@ -62,11 +62,12 @@ Gird_Action:	; Routine 2
 ; ---------------------------------------------------------------------------
 
 	.chkdel:
-		out_of_range.s	.delete,gird_origX(a0)		; has object gone out of range (initial X-position)? if yes, branch
+		out_of_range	jmp .delete,gird_origX(a0)	; has object gone out of range (initial X-position)? if yes, branch
 		jmp	(DisplaySprite).l			; display girder block
 
 	.delete:
-		jmp	(DeleteObject).l			; delete girder block
+		DeleteObject
+		rts
 ; ===========================================================================
 
 Gird_ChgMove:

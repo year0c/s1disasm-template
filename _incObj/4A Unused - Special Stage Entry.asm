@@ -56,7 +56,8 @@ Van_ReloadSonic: ; Routine 4
 		subq.w	#1,van_time(a0)				; decrement timer
 		bne.s	.return					; if time remains, branch
 		move.b	#id_SonicPlayer,(v_player).w		; reload Sonic object
-		jmp	(DeleteObject).l			; delete entry object
+		DeleteObject					; delete entry object
+		rts						; end the object routine
 
 	.return:
 		rts						; wait for timer to run out

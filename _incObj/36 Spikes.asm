@@ -161,11 +161,11 @@ Spikes_Display:
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject in
 		; the same frame or else cause a null-pointer dereference.
-		out_of_range.w	DeleteObject,spikes_origX(a0)	; check if spikes are offscreen and delete them if so
+		out_of_range DeleteObject,spikes_origX(a0)	; check if spikes are offscreen and delete them if so (returns from the routine)
 		bra.w	DisplaySprite				; display spikes sprite
 	else
 		bsr.w	DisplaySprite				; display spikes sprite
-		out_of_range.w	DeleteObject,spikes_origX(a0)	; check if spikes are offscreen and delete them if so
+		out_of_range DeleteObject,spikes_origX(a0)	; check if spikes are offscreen and delete them if so (returns from the routine)
 		rts						; return
 	endif
 

@@ -356,9 +356,10 @@ out_of_range:	macro exit,customxpos
 		sub.w	(Camera_X_Coarse_Back).w,d0		; approx distance between object and screen
 		cmpi.w	#128+320+192,d0
 		bls.s	.noOffscreenXDelete			; if object is still in range, don't do anything
-		respawn_entry exit				; try to fetch this object's respawn entry, exit if there is none
+		respawn_entry exit				; try to fetch this object's respawn entry, delete if there is none
 		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
-		jmp	exit					; jump to exit (to delete the object)
+		exit						; delete the object (exit is the deletion macro, e.g. DeleteObject)
+		rts						; end the object routine
 .noOffscreenXDelete:
 	endm
 
@@ -381,9 +382,10 @@ out_of_range_with_y_check: macro exit,customxpos,customypos
 		bls.s	.noOffscreenYDelete			; if object is still in range, don't do anything
 		tst.w	(v_limittop2).w				; is vertical wrapping enabled?
 		bmi.s	.noOffscreenYDelete			; if yes, don't do delete
-		respawn_entry exit				; try to fetch this object's respawn entry, exit if there is none
+		respawn_entry exit				; try to fetch this object's respawn entry, delete if there is none
 		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
-		jmp	exit					; jump to exit (to delete the object)
+		exit						; delete the object (exit is the deletion macro, e.g. DeleteObject)
+		rts						; end the object routine
 .noOffscreenYDelete:
 	endm
 
@@ -396,10 +398,35 @@ respawn_entry:	macro exit
 		move.w	respawn_index(a0),d0			; load object's respawn index
 		beq.s	.noRespawnEntry				; if it's zero, this object has no entry, branch (short)
 		movea.w	d0,a2					; load address to respawn table entry into a2
-		bra.s	.hasRespawnEntry			; entry found, skip the exit jump
+		bra.s	.hasRespawnEntry			; entry found, skip the deletion
 .noRespawnEntry:
-		jmp	exit					; no entry, far jump to exit (to delete the object)
+		exit						; no entry, delete the object
+		rts						; end the object routine
 .hasRespawnEntry:
+	endm
+
+; ---------------------------------------------------------------------------
+; Macro to delete the current object
+; input: a0 = pointer to object to delete
+; clobbers: a1, d1
+; ---------------------------------------------------------------------------
+
+DeleteObject:	macro
+		movea.l	a0,a1					; move self object RAM address a0 to a1
+		DeleteChild
+		endm
+
+; ---------------------------------------------------------------------------
+; Macro to delete the object in a1 (child or any object slot)
+; input: a1 = pointer to object to delete
+; clobbers: d1, a1 (advanced to the end of the object slot)
+; ---------------------------------------------------------------------------
+
+DeleteChild:	macro
+		moveq	#0,d1					; overwrite with zeroes
+		rept object_size/4				; cover all object RAM slot bytes, unrolled
+		move.l	d1,(a1)+				; clear the object RAM
+		endr
 		endm
 
 ; ---------------------------------------------------------------------------

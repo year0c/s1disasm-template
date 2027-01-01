@@ -131,7 +131,7 @@ SStom_WallBracket: ; Routine 6
 ; ---------------------------------------------------------------------------
 
 SStom_ChkDel:
-		out_of_range.w	DeleteObject,sstom_origX_2(a0)	; has object gone out of range? if yes, delete it
+		out_of_range DeleteObject,sstom_origX_2(a0)	; has object gone out of range? if yes, delete it (returns from the routine)
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
 		bra.w	DisplaySprite				; display object

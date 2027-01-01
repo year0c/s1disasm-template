@@ -47,7 +47,9 @@ ExItem_Animate:	; Routine 4 (2 for Explosion)
 		move.b	#8-1,obTimeFrame(a0)			; reset frame interval to 8 frames
 		addq.b	#1,obFrame(a0)				; advance to next frame
 		cmpi.b	#5,obFrame(a0)				; is the final frame (05) displayed?
-		beq.w	DeleteObject				; if yes, delete explosion object
+		bne.s	.display				; if not, keep displaying
+		DeleteObject					; if yes, delete explosion object
+		rts						; end the object routine
 
 	.display:
 		bra.w	DisplaySprite				; display explosion sprite

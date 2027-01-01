@@ -11,12 +11,12 @@ Springs:
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject in
 		; the same frame or else cause a null-pointer dereference.
-		out_of_range.w	DeleteObject
-		bra.w	DisplaySprite
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
+		bra.w	DisplaySprite				; otherwise, display sprite
 	else
-		bsr.w	DisplaySprite
-		out_of_range.w	DeleteObject
-		rts
+		bsr.w	DisplaySprite				; display sprite
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
+		rts						; return
 	endif
 ; ===========================================================================
 Spring_Index:	dc.w Spring_Main-Spring_Index		; 0

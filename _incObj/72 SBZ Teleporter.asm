@@ -9,11 +9,12 @@ Teleport:
 		move.w	Tele_Index(pc,d0.w),d1
 		jsr	Tele_Index(pc,d1.w)
 
-		out_of_range.s	.delete
+		out_of_range	jmp .delete
 		rts
 
 	.delete:
-		jmp	(DeleteObject).l
+		DeleteObject
+		rts
 
 ; ===========================================================================
 Tele_Index:	dc.w Tele_Main-Tele_Index

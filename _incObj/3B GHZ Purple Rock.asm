@@ -47,10 +47,10 @@ Rock_Solid:	; Routine 2
 		; the same frame or else cause a null-pointer dereference.
 		; This same bugfix can be found in Sonic 2's unused copy of
 		; this object.
-		out_of_range.w	DeleteObject			; has object gone out of range? if yes, delete it
+		out_of_range DeleteObject			; has object gone out of range? if yes, delete it (returns from the routine)
 		bra.w	DisplaySprite				; otherwise, display object
 	else
 		bsr.w	DisplaySprite				; display object
-		out_of_range.w	DeleteObject			; has object gone out of range? if yes, delete it
+		out_of_range DeleteObject			; has object gone out of range? if yes, delete it (returns from the routine)
 		rts						; return
 	endif

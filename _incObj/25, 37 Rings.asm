@@ -29,7 +29,7 @@ Ring_Animate:	; Routine 2
 	if SmoothRingsCompatibility=0
 		move.b	(v_ani1_frame).w,obFrame(a0)		; set frame (updated in SynchroAnimate => Sync2)
 	endif
-		out_of_range.w	DeleteObject			; has ring gone out of range? if yes, delete it
+		out_of_range DeleteObject			; has ring gone out of range? if yes, delete it (returns from the routine)
 		bra.w	DisplaySprite				; display ring sprite
 
 
@@ -230,8 +230,11 @@ RLoss_Bounce:	; Routine 2
 	.chkdel:
 		; check if ring should be deleted
 		subq.b	#1,obDelayAni(a0)			; decrement remaining time for bouncing ring
-		beq.w	DeleteObject				; if time reached zero, delete ring
+		bne.s	.notExpired				; if time remains, keep checking
+		DeleteObject					; if time reached zero, delete ring
+		rts						; end the object routine
 
+    .notExpired:
 		move.w	(v_limitbtm2).w,d0			; get current bottom level boundary
 		addi.w	#224,d0					; add vertical screen height
 		cmp.w	obY(a0),d0				; has object moved below the bottom level boundary?
@@ -256,7 +259,8 @@ RLoss_Sparkle:	; Routine 6
 ; ===========================================================================
 
 RLoss_Delete:	; Routine 8
-		bra.w	DeleteObject				; delete this ring
+		DeleteObject				; delete this ring
+        rts
 
 
 ; ===========================================================================

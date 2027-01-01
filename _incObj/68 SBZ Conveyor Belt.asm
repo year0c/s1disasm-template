@@ -39,11 +39,12 @@ Conv_Main:	; Routine 0
 Conv_Action:	; Routine 2
 		bsr.s	Conveyor_MoveSonic			; handle Sonic getting pushed along the conveyor belt
 
-		out_of_range.s	.delete				; has object gone out of range? if yes, branch
+		out_of_range	jmp .delete			; has object gone out of range? if yes, branch
 		rts						; keep object alive (no display)
 
 	.delete:
-		jmp	(DeleteObject).l			; delete conveyor belt
+		DeleteObject
+		rts
 ; ===========================================================================
 
 Conveyor_MoveSonic:

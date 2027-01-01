@@ -271,7 +271,10 @@ SSRC_Main:	; Routine 0
 		moveq	#0,d1					; clear d1 (v_emeralds is a byte, we need a word)
 		move.b	(v_emeralds).w,d1			; d1 = number of collected emeralds to display
 		subq.b	#1,d1					; subtract 1 for dbf
-		bcs.w	DeleteObject				; if you have no emeralds, delete emerald object
+		bcc.s	.keepEmerald				; if you have emeralds, keep this object
+		DeleteObject					; if you have no emeralds, delete emerald object
+		rts						; end the object routine
+    .keepEmerald:
 
 SSRC_Loop:
 		_move.b	#id_SSRChaos,obID(a1)			; load next chaos emerald object

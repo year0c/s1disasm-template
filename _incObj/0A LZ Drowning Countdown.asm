@@ -109,7 +109,8 @@ Drown_ChkWater:	; Routine 4
 		jmp	(DisplaySprite).l			; display bubble
 
 	.delete:
-		jmp	(DeleteObject).l			; delete bubble
+		DeleteObject
+        rts
 ; ===========================================================================
 
 Drown_Display:	; Routine 6, Routine $E
@@ -121,7 +122,8 @@ Drown_Display:	; Routine 6, Routine $E
 ; ===========================================================================
 
 Drown_Delete:	; Routine 8, Routine $10
-		jmp	(DeleteObject).l			; delete object
+		DeleteObject
+        rts
 ; ===========================================================================
 
 Drown_AirLeft:	; Routine $C
@@ -143,7 +145,8 @@ Drown_AirLeft:	; Routine $C
 		jmp	(DisplaySprite).l			; display bubble
 
 	.delete:
-		jmp	(DeleteObject).l			; delete bubble
+		DeleteObject
+        rts
 ; ===========================================================================
 
 Drown_ShowNumber:

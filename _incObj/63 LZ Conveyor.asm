@@ -9,7 +9,7 @@ LabyrinthConvey:
 		move.w	LCon_Index(pc,d0.w),d1
 		jsr	LCon_Index(pc,d1.w)
 
-		out_of_range.s	.outOfRange,lcon_baseX(a0)	; has platform object gone out of range? if yes, branch
+		out_of_range	jmp .outOfRange,lcon_baseX(a0)	; has platform object gone out of range? if yes, branch
 
 	.display:
 		bra.w	DisplaySprite				; display platform object
@@ -26,11 +26,17 @@ LabyrinthConvey:
 
 	.delete:
 		move.b	lcon_groupid(a0),d0			; get initial group ID
-		bpl.w	DeleteObject				; if this isn't the spawner object, just delete platform
+		bmi.w	.spawner				; if this is the spawner object, branch
+		DeleteObject					; otherwise just delete platform
+		rts						; return
+; ---------------------------------------------------------------------------
+
+	.spawner:
 		andi.w	#$7F,d0					; mask out spawner bit 7
 		lea	(v_obj63).w,a2				; load flags storing the "conveyor group loaded" states per set
 		bclr	#0,(a2,d0.w)				; clear flag that this group had been loaded to allow reloading it
-		bra.w	DeleteObject				; delete spawner object
+		DeleteObject					; delete spawner object
+		rts						; return
 
 ; ===========================================================================
 LCon_Index:	dc.w LCon_Main-LCon_Index		; 0
@@ -122,15 +128,14 @@ LCon_Main_Spawner:
 		andi.w	#$7F,d0					; mask out spawner bit 7
 		lea	(v_obj63).w,a2				; load flags storing the "conveyor group loaded" states per set
 		bset	#0,(a2,d0.w)				; set flag that this conveyor group has been loaded
+		beq.w	.spawn					; if it wasn't already set, create the platform group
 	if FixBugs
 		; Avoid returning to LabyrinthConvey to prevent a
 		; display-and-delete bug.
-		beq.s	.spawn					; if it wasn't already set, branch
 		addq.l	#4,sp					; skip returning to "LabyrinthConvey"
-		bra.w	DeleteObject				; delete spawner object
-	else
-		bne.w	DeleteObject				; if it was already set, don't create platform group again
 	endif
+		DeleteObject					; if it was already set, delete this spawner object
+		rts						; return
 ; ---------------------------------------------------------------------------
 
 .spawn:

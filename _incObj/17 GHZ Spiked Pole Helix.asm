@@ -119,7 +119,7 @@ Hel_RotateSpikes:
 ; ===========================================================================
 
 Hel_ChkDel:
-		out_of_range.w	.deleteHelix			; has helix gone offscreen? if yes, delete it
+		out_of_range	jmp .deleteHelix		; has helix gone offscreen? if yes, delete it
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
 		bra.w	DisplaySprite				; display parent spike
@@ -141,13 +141,13 @@ Hel_ChkDel:
 		lsl.w	#object_size_bits,d0			; multiply by object_size ($40)
 		addi.l	#v_objspace&$FFFFFF,d0			; add base object RAM address
 		movea.l	d0,a1					; get child spike address
-		bsr.w	DeleteChild				; delete child spike object
+		DeleteChild				; delete child spike object
 		dbf	d2,.delLoop				; repeat d2 times (helix length)
 		; finally, continue to Hel_Delete for the parent spike itself...
 ; ---------------------------------------------------------------------------
 
 Hel_Delete:	; Routine 6
-		bsr.w	DeleteObject				; delete spike object
+		DeleteObject				; delete spike object
 		rts						; return
 ; ===========================================================================
 

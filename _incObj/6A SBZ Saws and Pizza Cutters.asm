@@ -40,12 +40,13 @@ Saw_Action:	; Routine 2
 		move.w	Saw_Types(pc,d0.w),d1			; find behavior type for current saw
 		jsr	Saw_Types(pc,d1.w)			; execute behavior, then return here
 
-		out_of_range.s	Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, branch
+		out_of_range	jmp Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, branch
 		jmp	(DisplaySprite).l			; display saw sprite
 ; ---------------------------------------------------------------------------
 
 Saw_Delete:
-		jmp	(DeleteObject).l			; delete saw
+		DeleteObject			; delete saw
+        rts
 
 ; ===========================================================================
 Saw_Types:
@@ -153,8 +154,9 @@ Saw_Type3_SpeedingFromLeft:
 	if FixBugs
 		; The above line will properly avoid drawing the sprite, but it will
 		; also prevent despawning the object, which can lead to memory leaks.
-		out_of_range.w	Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
+		out_of_range	jmp Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
 	endif
+		rts						; still in range, return
 
 	.return:
 		rts						; return
@@ -200,7 +202,7 @@ Saw_Type4_SpeedingFromRight:
 		addq.l	#4,sp					; skip returning to Saw_Action to avoid rendering sprite
 	if FixBugs
 		; See above.
-		out_of_range.w	Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
+		out_of_range	jmp Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
 	endif
 
 	.return:

@@ -19,12 +19,12 @@ SpinTrigger:
 		jsr	STrigger_Index(pc,d1.w)			; jump there and return
 ; ----------------------------------------------------------------------------
 
-		out_of_range    DeleteObject
+		out_of_range	DeleteObject			; delete object if it has gone offscreen (returns from the routine if so)
 	if DebugPathSwappers
 		tst.w	(f_debugcheat).w			; is debug cheat enabled?
-		jne	(DisplaySprite).l				; if yes, make spin triggers visible
+		jne	(DisplaySprite).l			; if yes, make spin triggers visible
 	endif
-		rts
+		rts						; return
 
 ; ===========================================================================
 

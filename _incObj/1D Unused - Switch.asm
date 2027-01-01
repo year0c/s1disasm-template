@@ -41,17 +41,17 @@ Swi_Action:	; Routine 2
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject in
 		; the same frame or else cause a null-pointer dereference.
-		out_of_range.s	Swi_Delete			; has object gone out of range? if yes, branch
+		out_of_range	jmp Swi_Delete			; has object gone out of range? if yes, branch
 		bra.w	DisplaySprite				; display object
 	else
 		bsr.w	DisplaySprite				; display object
-		out_of_range.w	Swi_Delete			; has object gone out of range? if yes, branch
+		out_of_range	jmp Swi_Delete			; has object gone out of range? if yes, branch
 		rts						; return
 	endif
 ; ===========================================================================
 
 Swi_Delete:	; Routine 4
-		bsr.w	DeleteObject				; delete object
+		DeleteObject				; delete object
 		rts						; return
 
 ; ===========================================================================

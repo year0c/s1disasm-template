@@ -50,7 +50,8 @@ Spla_Display:	; Routine 2
 ; ---------------------------------------------------------------------------
 
 Spla_Delete:	; Routine 4
-		jmp	(DeleteObject).l			; delete when animation is complete
+		DeleteObject			; delete when animation is complete
+        rts
 ; ===========================================================================
 
 Ani_Splash: include "_anim/Water Splash.asm"

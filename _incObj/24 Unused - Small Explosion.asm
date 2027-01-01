@@ -39,7 +39,9 @@ UnkExpl_Animate: ; Routine 2
 		move.b	#10-1,obTimeFrame(a0)			; set frame duration to 10 frames
 		addq.b	#1,obFrame(a0)				; advance to next frame
 		cmpi.b	#4,obFrame(a0)				; is the final frame (04) displayed?
-		beq.w	DeleteObject				; if yes, delete explosion object
+		bne.s	.display				; if not, keep displaying
+		DeleteObject					; if yes, delete explosion object
+		rts						; end the object routine
 
 	.display:
 		bra.w	DisplaySprite				; display explosion sprite

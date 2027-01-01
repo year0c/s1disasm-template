@@ -216,7 +216,10 @@ Bom_Shrapnel:	; Routine 6
 		bsr.w	AnimateSprite				; animate shrapnel
 
 		tst.b	obRender(a0)				; has shrapnel gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.keepShrapnel				; if not, keep displaying shrapnel
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+.keepShrapnel:
 		bra.w	DisplaySprite				; otherwise, display shrapnel
 ; ===========================================================================
 

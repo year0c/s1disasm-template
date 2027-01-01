@@ -134,7 +134,7 @@ Buzz_Action_Move:
 ; ===========================================================================
 
 Buzz_Delete:	; Routine 4 (unreachable, deletion is handled elsewhere)
-		bsr.w	DeleteObject				; delete object
+		DeleteObject				; delete object
 		rts						; return
 
 
@@ -256,7 +256,7 @@ Msl_FromBuzz:	; Routine 4
 ; ===========================================================================
 
 Msl_Delete:	; Routine 6
-		bsr.w	DeleteObject				; delete missile
+		DeleteObject				; delete missile
 		rts						; return
 ; ===========================================================================
 

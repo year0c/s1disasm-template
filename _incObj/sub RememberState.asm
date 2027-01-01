@@ -7,14 +7,6 @@
 ; ---------------------------------------------------------------------------
 
 RememberState:
-		out_of_range.w	.offscreen			; check if object is off-screen, branch if so
+		out_of_range	DeleteObject			; if off-screen, clear the respawn flag and delete the object
 		bra.w	DisplaySprite				; object is on-screen, display sprite
-; ---------------------------------------------------------------------------
-
-.offscreen:
-		respawn_entry.w	DeleteObject			; get respawn entry for this object; branch to DeleteObject if none exists
-		bclr	#7,(a2)					; clear respawn table entry, so object manager can load this object again
-
-	.delete:
-		bra.w	DeleteObject				; delete the object
 ; End of function RememberState

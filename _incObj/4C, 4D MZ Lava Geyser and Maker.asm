@@ -56,9 +56,9 @@ GMake_Wait:	; Routine 2
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
-		rts
+		rts						; return
 ; ===========================================================================
 
 GMake_MakeLava:	; Routine 6
@@ -94,16 +94,16 @@ GMake_ChkType:	; Routine 4
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
-		rts
+		rts						; return
 ; ===========================================================================
 
 GMake_Display:	; Routine 8
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
 		lea	(Ani_Geyser).l,a1			; advance animation
 		bsr.w	AnimateSprite				; (for geyser, this will advance obRoutine after bubbling animation has finished)
@@ -115,11 +115,14 @@ GMake_Delete:	; Routine $A
 		move.b	#0,obAnim(a0)				; set to ".bubble1" animation (advances animation)
 		move.b	#2,obRoutine(a0)			; set to GMake_Wait
 		tst.b	obSubtype(a0)				; is this a lava geyser?
-		beq.w	DeleteObject				; if yes, delete maker
+		bne.s	.keepMaker				; if not, keep lavafall maker alive
+		DeleteObject					; if yes, delete maker
+		rts						; end the object routine
+.keepMaker:
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
 		rts						; keep lavafall maker alive indefinitely
 
@@ -245,7 +248,7 @@ Geyser_Action:	; Routine 2
 		bsr.w	AnimateSprite
 
 Geyser_ChkDel:
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	if FixBugs
 		; Moved to prevent a delete-and-display bug.
 		bra.w	DisplaySprite
@@ -326,4 +329,5 @@ Geyser_BigLavaWall: ; Routine 4
 ; ===========================================================================
 
 Geyser_Delete:	; Routine 6
-		bra.w	DeleteObject
+        DeleteObject
+        rts

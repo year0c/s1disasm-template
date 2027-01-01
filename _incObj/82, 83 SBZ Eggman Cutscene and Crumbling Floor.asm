@@ -7,7 +7,8 @@
 FalseFloor_Delete:
 		; This is part of Object 82, but only ever called
 		; from Object 83 (the collapsing floor)
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 ScrapEggman:

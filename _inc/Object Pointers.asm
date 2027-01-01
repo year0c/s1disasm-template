@@ -160,5 +160,6 @@ id_TryChaos:		objptr	TryChaos		; 8C
 NullObject:
 	if FixBugs
 		; It would be safer to have this instruction here, otherwise it would just fall through to ObjectFall
-		jmp	(DeleteObject).l
+		DeleteObject					; delete the current object inline
+		rts						; end the object routine
 	endif

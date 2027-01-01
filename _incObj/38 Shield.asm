@@ -49,7 +49,8 @@ Shi_Shield:	; Routine 2
 		rts						; hide shield sprite but don't delete it
 
 	.delete:
-		jmp	(DeleteObject).l			; delete shield object
+		DeleteObject			; delete shield object
+        rts
 
 Ani_Shield:		include	"_anim/Shield.asm"
 ShieldDynPLC:	include "_maps/Shield - Dynamic Gfx Script.asm"

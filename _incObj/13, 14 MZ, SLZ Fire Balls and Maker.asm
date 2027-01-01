@@ -12,7 +12,7 @@ LavaMaker:
 	if FixBugs
 		; This had to be changed because LBall_ChkDel has
 		; been adjusted to fix display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range    DeleteObject
 		rts
 	else
 		bra.w	LBall_ChkDel
@@ -143,7 +143,7 @@ LBall_Action:	; Routine 2
 		bsr.w	AnimateSprite				; (wall-collided balls advance obRoutine to LBall_Delete)
 
 LBall_ChkDel:
-		out_of_range.w	DeleteObject			; has lava ball gone out of range? if yes, delete it
+		out_of_range    DeleteObject			; has lava ball gone out of range? if yes, delete it (returns from the routine)
 	if FixBugs
 		bra.w	DisplaySprite				; display lava ball
 	else
@@ -248,7 +248,8 @@ LBall_DoNothing:
 ; ===========================================================================
 
 LBall_Delete:	; Routine 4
-		bra.w	DeleteObject				; delete lava ball
+		DeleteObject				; delete lava ball
+        rts
 
 ; ===========================================================================
 

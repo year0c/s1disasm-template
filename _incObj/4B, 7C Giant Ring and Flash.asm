@@ -40,7 +40,7 @@ GRing_Okay:
 ; ---------------------------------------------------------------------------
 
 GRing_Animate:	; Routine 2
-		out_of_range.w	DeleteObject			; is giant ring offscreen? if yes, delete it
+		out_of_range DeleteObject			; is giant ring offscreen? if yes, delete it (returns from the routine)
 		bra.w	DisplaySprite				; otherwise, display sprite
 ; ===========================================================================
 
@@ -66,7 +66,8 @@ GRing_PlaySnd:
 ; ===========================================================================
 
 GRing_Delete:	; Routine 6
-		bra.w	DeleteObject				; delete giant ring
+		DeleteObject				; delete giant ring
+        rts
 
 
 ; ===========================================================================
@@ -98,7 +99,7 @@ Flash_Main:	; Routine 0
 
 Flash_ChkDel:	; Routine 2
 		bsr.s	Flash_Collect				; advance ring animation, delete Sonic, and set flag
-		out_of_range.w	DeleteObject			; is object offscreen? if yes, delete
+		out_of_range DeleteObject			; is object offscreen? if yes, delete (returns from the routine)
 		bra.w	DisplaySprite				; otherwise, display sprite
 
 ; ===========================================================================
@@ -139,4 +140,5 @@ Flash_Collect:
 
 Flash_Delete:	; Routine 4
 		clr.b	(v_gfxbigring).w	; Stop loading giant ring graphics
-		bra.w	DeleteObject				; delete flash object
+		DeleteObject				; delete flash object
+        rts

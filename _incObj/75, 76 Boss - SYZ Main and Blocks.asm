@@ -533,7 +533,8 @@ BossSpringYard_ShipDelete:
 		; display-and-delete bug.
 		addq.l	#4,sp
 	endif
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossSpringYard_FaceMain:	; Routine 4
@@ -551,7 +552,8 @@ BossSpringYard_FaceMain:	; Routine 4
 ; ===========================================================================
 
 BossSpringYard_FaceDelete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 BSYZ_FaceMain_Index:
 		dc.w BSYZ_Face_ChkHit-BSYZ_FaceMain_Index
@@ -639,7 +641,8 @@ BossSpringYard_FlameMain:; Routine 6
 ; ===========================================================================
 
 BossSpringYard_FlameDelete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 ; loc_195BE:
@@ -719,7 +722,8 @@ BossSpringYard_SpikeMain:; Routine 8
 ; ===========================================================================
 
 BossSpringYard_SpikeDelete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 
 
 ; ===========================================================================
@@ -821,7 +825,8 @@ BossBlock_Frag:	; Routine 4
 ; ===========================================================================
 
 BossBlock_Delete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossBlock_Break:

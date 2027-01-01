@@ -32,7 +32,7 @@ Scen_Main:	; Routine 0
 ; ---------------------------------------------------------------------------
 
 Scen_ChkDel:	; Routine 2
-		out_of_range.w	DeleteObject			; delete object if it has gone offscreen
+		out_of_range DeleteObject			; delete object if it has gone offscreen (returns from the routine if so)
 		bra.w	DisplaySprite				; otherwise, keep displaying it
 ;
 ; ===========================================================================

@@ -28,7 +28,7 @@ Lamp_Main:	; Routine 0
 		move.b	#16/2,obActWid(a0)			; set sprite display width
 		move.w	#priority5,obPriority(a0)			; set sprite priority
 
-		respawn_entry.s	.fail
+		respawn_entry	jmp .fail
 		btst	#0,(a2)
 		bne.s	.red
 
@@ -60,7 +60,7 @@ Lamp_Blue:	; Routine 2
 		cmp.b	d2,d1					; is this a "new" lamppost? (bigger ID than last hit one)
 		blo.s	.chkhit					; if yes, branch
 
-		respawn_entry.s	.noEntry
+		respawn_entry	jmp .noEntry
 		bset	#0,(a2)
 .noEntry:
 
@@ -107,7 +107,7 @@ Lamp_Blue:	; Routine 2
 
 		bsr.w	Lamp_StoreInfo				; store all current relevant gameplay data
 
-		respawn_entry.s	.donothing
+		respawn_entry	jmp .donothing
 		bset	#0,(a2)
 
 	.donothing:

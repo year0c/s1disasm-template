@@ -273,7 +273,7 @@ LGrass_ChkDel:
 		bpl.s	LGrass_DelFlames			; if not, delete fire objects
 
 LGrass_ChkGone:
-		out_of_range.w	DeleteObject,lgrass_origX(a0)	; has platform gone out of range? if yes, delete it
+		out_of_range DeleteObject,lgrass_origX(a0)	; has platform gone out of range? if yes, delete it (returns from the routine)
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
 		bra.w	DisplaySprite				; display platform sprite
@@ -290,14 +290,14 @@ LGrass_DelFlames:
 		subq.b	#1,d2					; decrement for dbf
 		bcs.s	.return					; if it underflowed, no children were spawned
 
-	.loopDeleteFire:
+.loopDeleteFire:
 		moveq	#0,d0					; clear d0
 		move.b	(a2),d0					; get next RAM index for child object
 		clr.b	(a2)+					; clear RAM index in list
 		lsl.w	#object_size_bits,d0			; multiply by $40 (object_size)
 		addi.w	#v_objspace&$FFFF,d0			; add base object RAM offset
 		movea.w	d0,a1					; move result to a1 as input for DeleteChild
-		bsr.w	DeleteChild				; delete child fire object
+		DeleteChild					; delete child fire object
 		dbf	d2,.loopDeleteFire			; repeat for all spawned fire objects
 
 		move.b	#0,lgrass_burning(a0)			; clear platform burning flag so it can burn again

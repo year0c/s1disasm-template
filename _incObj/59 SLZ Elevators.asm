@@ -9,7 +9,7 @@ Elevator:
 		move.w	Elev_Index(pc,d0.w),d1
 		jsr	Elev_Index(pc,d1.w)
 
-		out_of_range.w	DeleteObject,elev_origX(a0)
+		out_of_range    DeleteObject,elev_origX(a0)
 		bra.w	DisplaySprite
 ; ===========================================================================
 Elev_Index:	dc.w Elev_Main-Elev_Index
@@ -234,7 +234,8 @@ Elev_FromSpawner:
 		move.b	#2,obRoutine(a1)			; force Sonic to Sonic_Control routine
 
 	.delete:
-		bra.w	DeleteObject				; delete platform
+		DeleteObject
+        rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -297,7 +298,7 @@ Elev_Spawner:	; Routine 6
 
 	.chkdel:
 		addq.l	#4,sp					; don't return to "Elevator:" to prevent calling DisplaySprite
-		out_of_range.w	DeleteObject			; has spawner gone out of range? if yes, delete it
+		out_of_range    DeleteObject			; has spawner gone out of range? if yes, delete it
 		rts						; keep spawner alive while invisible
 
 ; ===========================================================================

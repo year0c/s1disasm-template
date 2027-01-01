@@ -3834,7 +3834,6 @@ Map_PRock:	include	"_maps/Purple Rock.asm"
 		include	"_inc/Object Pointers.asm" ; includes Obj_Index
 		include	"_incObj/sub ObjectFall & SpeedToPos.asm"
 		include	"_incObj/sub DisplaySprite.asm"
-		include	"_incObj/sub DeleteObject.asm"
 		include	"_inc/BuildSprites.asm"
 		include	"_incObj/sub ChkObjectVisible.asm"
 		include	"_inc/ObjPosLoad.asm"

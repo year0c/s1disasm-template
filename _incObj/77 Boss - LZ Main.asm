@@ -372,7 +372,8 @@ BossLabyrinth_ShipDel:
 		; display-and-delete bug.
 		addq.l	#4,sp
 	endif
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossLabyrinth_FaceMain:	; Routine 4
@@ -424,7 +425,8 @@ BossLabyrinth_FaceMain:	; Routine 4
 ; ===========================================================================
 
 BossLabyrinth_FaceDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossLabyrinth_FlameMain:; Routine 6
@@ -461,7 +463,8 @@ BossLabyrinth_FlameMain:; Routine 6
 ; ===========================================================================
 
 BossLabyrinth_FlameDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossLabyrinth_Display:

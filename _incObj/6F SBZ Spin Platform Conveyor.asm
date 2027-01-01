@@ -11,7 +11,7 @@ SpinConvey:
 		move.w	SpinC_Index(pc,d0.w),d1
 		jsr	SpinC_Index(pc,d1.w)
 
-		out_of_range.s	.outOfRange,spinc_baseX(a0)	; has platform gone out of range? if yes, branch
+		out_of_range	jmp .outOfRange,spinc_baseX(a0)	; has platform gone out of range? if yes, branch
 
 	.display:
 		jmp	(DisplaySprite).l			; display platform object
@@ -33,7 +33,8 @@ SpinConvey:
 		bclr	#0,(a2,d0.w)				; clear flag that this group had been loaded to allow reloading it
 
 	.delete:
-		jmp	(DeleteObject).l			; delete spawner or platform object
+		DeleteObject
+        rts
 
 ; ===========================================================================
 SpinC_Index:	dc.w SpinC_Main-SpinC_Index
@@ -139,7 +140,8 @@ SpinC_Main_Spawner:
 		; and double-delete bugs.
 		addq.l	#4,sp					; skip returning to "SpinConvey"
 	endif
-		jmp	(DeleteObject).l			; delete spawner object
+		DeleteObject
+        rts
 ; ---------------------------------------------------------------------------
 
 	.spawn:

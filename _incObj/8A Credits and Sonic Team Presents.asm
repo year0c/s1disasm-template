@@ -35,7 +35,8 @@ Cred_Main:	; Routine 0
 		bne.s	Cred_Display				; if not, branch
 		move.w	#cWhite,(v_palette_fading_line_3).w	; 3rd palette, 1st entry = white
 		move.w	#$880,(v_palette_fading_line_3+2).w	; 3rd palette, 2nd entry = cyan
-		jmp	(DeleteObject).l			; delete STP object for hidden Japanese credits
+		DeleteObject			; delete STP object for hidden Japanese credits
+        rts
 ; ===========================================================================
 
 Cred_Display:	; Routine 2

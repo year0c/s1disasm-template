@@ -53,7 +53,7 @@ Invis_Solid:	; Routine 2
 ; ---------------------------------------------------------------------------
 
 .chkdel:
-		out_of_range.s	.delete			; has object gone offscreen? if yes, delete it
+		out_of_range	jmp .delete			; has object gone offscreen? if yes, delete it
 		tst.w	(v_debuguse).w			; are you using debug mode?
 		beq.s	.nodisplay			; if not, branch
 		jmp	(DisplaySprite).l		; display the invisible object for debugging purposes
@@ -62,7 +62,8 @@ Invis_Solid:	; Routine 2
 		rts					; keep object alive, but don't display it
 
 	.delete:
-		jmp	(DeleteObject).l		; delete object
+		DeleteObject
+		rts
 ; ===========================================================================
 
 Map_Invis:	include	"_maps/Invisible Barriers.asm"

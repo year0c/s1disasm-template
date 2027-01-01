@@ -79,7 +79,9 @@ Yad_Main:	; Routine 0
 	if FixBugs
 		; Fix badnik invisibly falling forever if it doesn't have a floor beneath it
 		cmpi.w	#$7FF,obY(a0)				; has object fallen below max level height?
-		bhi.w	DeleteObject				; if yes, delete it
+		bls.s	.noDelete				; if not, skip deletion
+		DeleteObject					; if yes, delete it
+    .noDelete:
 	endif
 		rts						; return (and do NOT display sprite yet)
 ; ===========================================================================

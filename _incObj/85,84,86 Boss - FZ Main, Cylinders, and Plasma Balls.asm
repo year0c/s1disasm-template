@@ -4,7 +4,8 @@
 ; ---------------------------------------------------------------------------
 
 BossFinal_Delete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossFinal:
@@ -734,7 +735,8 @@ Map_FZLegs:	include	"_maps/FZ Eggmobile Legs.asm"
 ; ---------------------------------------------------------------------------
 
 EggmanCylinder_Delete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 EggmanCylinder:

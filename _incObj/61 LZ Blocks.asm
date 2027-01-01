@@ -79,7 +79,7 @@ LBlk_Action:	; Routine 2
 		bsr.w	LBlk_Nudge				; nudge platform as Sonic stands on it
 
 	.chkdel:
-		out_of_range.w	DeleteObject,lblk_origX(a0)	; has block gone out of range? if yes, delete it
+		out_of_range    DeleteObject,lblk_origX(a0)	; has block gone out of range? if yes, delete it
 		bra.w	DisplaySprite				; display block sprite
 
 ; ===========================================================================

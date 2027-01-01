@@ -80,13 +80,15 @@ FBlock_Main:	; Routine 0
 	.realBlock:
 		tst.b	(f_obj56).w				; has real block already travelled to final destination?
 		beq.s	.showBlock				; if not, show real block
-		jmp	(DeleteObject).l			; keep block at initial position permanently deleted
+		DeleteObject
+        rts
 
 	.fakeBlock:
 		clr.b	obSubtype(a0)				; force FBlock_Stationary (stationary)
 		tst.b	(f_obj56).w				; has real block already travelled to final destination?
 		bne.s	.showBlock				; if yes, show fake block
-		jmp	(DeleteObject).l			; delete block that closes off tunnel before destination is reached
+		DeleteObject
+        rts
 
 	.showBlock:
 	endif
@@ -117,7 +119,7 @@ FBlock_Main:	; Routine 0
 		move.w	#128,fb_distance(a0)			; set distance to move to 128px (platform width)
 
 	.chkState:
-		respawn_entry.s	FBlock_Action
+		respawn_entry	jmp FBlock_Action
 		btst	#0,(a2)
 		beq.s	FBlock_Action
 		addq.b	#1,obSubtype(a0)			; set LZ door to next action type to already open it
@@ -147,22 +149,23 @@ FBlock_Action:	; Routine 2
 
 .chkDel:
 	if Revision=0
-		out_of_range.w	DeleteObject,fb_origX(a0)	; has object gone out of range? if yes, delete it
+		out_of_range DeleteObject,fb_origX(a0)		; has object gone out of range? if yes, delete it (returns from the routine)
 		bra.w	DisplaySprite				; display object
 	else
-		out_of_range.s	.checkSYZSpecial,fb_origX(a0)	; has object gone out of range? if yes, branch
+		out_of_range jmp .checkSYZSpecial,fb_origX(a0)	; has object gone out of range? if yes, jump to special check
 	    .display:
 		bra.w	DisplaySprite				; display object
 
 	    .checkSYZSpecial:
 		cmpi.b	#$37,obSubtype(a0)			; is this the special horizontally moving block in SYZ3?
-		bne.s	.doDelete					; if not, branch
+		bne.s	.doDelete				; if not, delete object
 		tst.b	fb_moving(a0)				; is block currently moving?
 		bne.s	.display				; if yes, don't delete it
-		respawn_entry.s	.doDelete
+		respawn_entry jmp .doDelete			; if no respawn entry, jump to deletion
 		bclr	#7,(a2)
-	.doDelete:
-		jmp	(DeleteObject).l			; delete object
+	    .doDelete:
+		DeleteObject					; delete object
+		rts						; end the object routine
 	endif
 
 ; ===========================================================================
@@ -296,7 +299,7 @@ FBlock_LZSmallDoor_Open:
 		addq.b	#1,obSubtype(a0)			; advance to FBlock_LZSmallDoor_Close type
 		clr.b	fb_moving(a0)				; stop door moving any further
 
-		respawn_entry.s	.updatePosition
+		respawn_entry	jmp .updatePosition
 		bset	#0,(a2)
 		bra.s	.updatePosition				; update Y-position once more
 ; ===========================================================================
@@ -343,8 +346,8 @@ FBlock_LZSmallDoor_Close:
 		subq.b	#1,obSubtype(a0)			; go back to FBlock_LZSmallDoor_Open
 		clr.b	fb_moving(a0)				; stop door moving any further
 
-		respawn_entry.s	.updatePosition
-		bclr	#0,(a2)
+		respawn_entry	jmp .updatePosition
+		bset	#0,(a2)
 		bra.s	.updatePosition				; update Y-position once more
 ; ===========================================================================
 
@@ -409,7 +412,7 @@ FBlock_LZHorizDoor_Open:
 		addq.b	#1,obSubtype(a0)			; advance to FBlock_LZHorizDoor_Close type
 		clr.b	fb_moving(a0)				; stop door moving any further
 
-		respawn_entry.s	.updatePosition
+		respawn_entry	jmp .updatePosition
 		bset	#0,(a2)
 		bra.s	.updatePosition				; update X-position once more
 ; ===========================================================================
@@ -452,8 +455,8 @@ FBlock_LZHorizDoor_Close:
 		subq.b	#1,obSubtype(a0)			; go back to FBlock_LZHorizDoor_Open
 		clr.b	fb_moving(a0)				; stop door moving any further
 
-		respawn_entry.s	.updatePosition
-		bclr	#0,(a2)
+		respawn_entry	jmp .updatePosition
+		bset	#0,(a2)
 		bra.s	.updatePosition				; update X-position once more
 ; ===========================================================================
 

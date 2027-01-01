@@ -130,8 +130,8 @@ Ledge_FragmentPiece:	; Routine 6
 ; ===========================================================================
 
 Ledge_Delete:	; Routine 8
-		bsr.w	DeleteObject
-		rts
+		DeleteObject					; delete the current object inline
+		rts						; end the object routine
 
 
 ; ===========================================================================
@@ -264,7 +264,7 @@ CFlo_FragmentPiece:	; Routine 6
 ; ===========================================================================
 
 CFlo_Delete:	; Routine 8
-		bsr.w	DeleteObject
+		DeleteObject
 		rts
 ; ===========================================================================
 
