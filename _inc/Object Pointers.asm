@@ -18,7 +18,7 @@ id_SonicPlayer:		objptr	SonicPlayer		; 01
 id_InvStarsItem:	objptr	InvStarsItem		; 02
 id_PathSwapper:		objptr	PathSwapper		; 03
 id_SpinTrigger:		objptr	SpinTrigger		; 04
-id_Obj05:		objptr	NullObject		; 05
+id_SpinDust:		objptr	SpinDust		; 05
 id_Obj06:		objptr	NullObject		; 06
 id_Obj07:		objptr	NullObject		; 07
 id_Splash:		objptr	Splash			; 08

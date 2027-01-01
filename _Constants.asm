@@ -567,6 +567,7 @@ ArtTile_HUDRings:		equ ArtTile_HUD+$30
 ArtTile_Sonic:			equ $780
 ArtTile_Points:			equ $79E
 ArtTile_Lamppost:		equ $D800/tile_size
+ArtTile_SpinDust:		equ $F400/tile_size		; = $7A0
 ArtTile_Ring:			equ $7B2
 ArtTile_Ring_Loss:		equ ArtTile_Ring+4
 ArtTile_Sparkles:		equ ArtTile_Ring+$A

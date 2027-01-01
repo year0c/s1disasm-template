@@ -43,6 +43,7 @@ Sonic_Main:	; Routine 0
 		move.w	#sonic_maxspeed,(v_sonspeedmax).w		; set Sonic's top speed
 		move.w	#sonic_acceleration,(v_sonspeedacc).w	; set Sonic's acceleration
 		move.w	#sonic_deceleration,(v_sonspeeddec).w	; set Sonic's deceleration
+		move.b	#id_SpinDust,(v_dustobj).w		; prepare Spin Dash dust object
 ; ---------------------------------------------------------------------------
 
 ; Obj01_Control:
@@ -2408,3 +2409,7 @@ Sonic_LoadGfx:
 		rts						; return
 ; End of function Sonic_LoadGfx
 ; ===========================================================================
+
+	include	"_incObj/05 SpinDust.asm"
+	include	"_maps/SpinDust.asm"
+	include	"_maps/SpinDust - Dynamic Gfx Script.asm"
