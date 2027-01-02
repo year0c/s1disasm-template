@@ -53,10 +53,13 @@ PushB_Main:	; Routine 0
 		move.w	#ArtTile_MZ_Block|Tile_Pal3|Tile_Prio,obGfx(a0) ; set high-priority flag for 4x1 block
 
 	.chkgone:
-		respawn_entry.s	PushB_Action
+		respawn_entry jmp PushB_Action			; if no respawn entry, jump to PushB_Action
 		bclr	#7,(a2)
 		bset	#0,(a2)
-		bne.w	DeleteObject
+		beq.s	.keepObject				; if the bit was clear, keep the object
+		DeleteObject					; otherwise, delete it
+		rts						; end the object routine
+	.keepObject:
 ; ---------------------------------------------------------------------------
 
 PushB_Action:	; Routine 2
@@ -87,12 +90,12 @@ PushB_Action:	; Routine 2
 		bset	#7,obSubtype(a0)			; set flag that block is on stomper
 
 PushB_Display:
-		out_of_range.s	PushB_ChkWithinOrigin		; is block offscreen (current X-position)? if yes, branch
+		out_of_range	jmp PushB_ChkWithinOrigin	; is block offscreen (current X-position)? if yes, branch
 		bra.w	DisplaySprite				; otherwise, keep displaying block sprite
 ; ===========================================================================
 
 PushB_ChkWithinOrigin:
-		out_of_range.s	.deleteAndAllowRespawn,pblock_origX(a0) ; is block offscreen (original X-position?) if yes, branch
+		out_of_range	jmp .deleteAndAllowRespawn,pblock_origX(a0) ; is block offscreen (original X-position?) if yes, branch
 
 		move.w	pblock_origX(a0),obX(a0)		; force back to original X-position
 		move.w	pblock_origY(a0),obY(a0)		; force back to original Y-position
@@ -101,10 +104,11 @@ PushB_ChkWithinOrigin:
 ; ---------------------------------------------------------------------------
 
 .deleteAndAllowRespawn:
-		respawn_entry.s	.delete
-		bclr	#0,(a2)
+		respawn_entry	jmp .delete
+		bclr	#0,(a2)					; clear respawn flag so the block can reappear
 	.delete:
-		bra.w	DeleteObject				; delete block object
+		DeleteObject					; delete block object
+		rts
 ; ===========================================================================
 
 PushB_ChkVisible: ; Routine 4

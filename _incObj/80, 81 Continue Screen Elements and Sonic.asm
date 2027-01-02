@@ -53,7 +53,8 @@ CSI_MakeMiniSonic:
 		move.b	(v_continues).w,d1			; get number of continues you have
 		subq.b	#1+1,d1					; -1 for dbf, and -1 to hide one continue
 		bhs.s	CSI_CreateMiniSonics			; if you have at least two continues, branch
-		jmp	(DeleteObject).l			; mini-Sonics are only spawned if at least 2 continues are available
+		DeleteObject
+        rts			; mini-Sonics are only spawned if at least 2 continues are available
 ; ---------------------------------------------------------------------------
 
 CSI_CreateMiniSonics:
@@ -109,7 +110,8 @@ CSI_ShowMiniSonic: ; Routine 6
 		jmp	(DisplaySprite).l			; display mini-Sonic sprite
 
 	.delete:
-		jmp	(DeleteObject).l			; delete mini-Sonic
+		DeleteObject
+        rts			; delete mini-Sonic
 
 
 ; ===========================================================================

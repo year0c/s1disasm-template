@@ -273,7 +273,7 @@ Swing_UpdateSwingPosition:
 ; ===========================================================================
 
 Swing_ChkDel:
-		out_of_range.w	.deleteAll,swing_origX(a0)	; has platform gone out of range? if yes, delete it with all links
+		out_of_range	jmp .deleteAll,swing_origX(a0)	; has platform gone out of range? if yes, delete it with all links
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
 		bra.w	DisplaySprite				; display platform
@@ -294,7 +294,7 @@ Swing_ChkDel:
 		lsl.w	#object_size_bits,d0			; multiply by $40 (object_size)
 		addi.l	#v_objspace&$FFFFFF,d0			; add base object RAM offset
 		movea.l	d0,a1					; move result to a1 as input for DeleteChild
-		bsr.w	DeleteChild				; delete child object (and parent in last loop)
+		DeleteChild					; delete child object (and parent in last loop)
 		dbf	d2,.loopDeleteLinks			; repeat for length of chain
 
 	.return:
@@ -302,7 +302,7 @@ Swing_ChkDel:
 ; ===========================================================================
 
 Swing_Delete:	; Routine 6/8 (unused?)
-		bsr.w	DeleteObject				; delete object
+		DeleteObject				; delete object
 		rts						; return
 ; ===========================================================================
 

@@ -26,6 +26,6 @@ WSnd_PlaySnd:	; Routine 2
 		jsr	(QueueSound2).l				; play it
 
 	.chkDel:
-		out_of_range.w	DeleteObject			; check if object has gone offscreen and delete it if so
+		out_of_range    DeleteObject			; check if object has gone offscreen and delete it if so
 		rts						; return (do not display any sprite)
 ; ===========================================================================

@@ -61,8 +61,10 @@ LBlk_Action:	; Routine 2
 		move.b	obSubtype(a0),d0			; get block subtype
 		andi.w	#$F,d0					; limit to 0-F
 		add.w	d0,d0					; double for word-based indexing
-		move.w	LBlk_Types(pc,d0.w),d1			; find entry in jump table for behavior
-		jsr	LBlk_Types(pc,d1.w)			; execute block behavior, then return here
+		lea	LBlk_Types(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this behavior
+		adda.w	d1,a1					; table base + offset = block behavior routine
+		jsr	(a1)					; execute block behavior, then return here
 
 		move.w	(sp)+,d4				; restore previous X-position for SolidObject input
 		tst.b	obRender(a0)				; is platform on screen?
@@ -79,7 +81,7 @@ LBlk_Action:	; Routine 2
 		bsr.w	LBlk_Nudge				; nudge platform as Sonic stands on it
 
 	.chkdel:
-		out_of_range.w	DeleteObject,lblk_origX(a0)	; has block gone out of range? if yes, delete it
+		out_of_range    DeleteObject,lblk_origX(a0)	; has block gone out of range? if yes, delete it
 		bra.w	DisplaySprite				; display block sprite
 
 ; ===========================================================================

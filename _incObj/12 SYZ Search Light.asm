@@ -32,7 +32,7 @@ Light_Animate:	; Routine 2
 		move.b	#0,obFrame(a0)				; reset back to frame 0
 
 	.chkdel:
-		out_of_range.w	DeleteObject			; has object gone offscreen? if yes, delete it
+		out_of_range    DeleteObject			; has object gone offscreen? if yes, delete it
 		bra.w	DisplaySprite				; display sprite
 ; ===========================================================================
 

@@ -163,7 +163,7 @@ Sball_Twirl:
 ; ===========================================================================
 
 SBall_ChkDel:
-		out_of_range.w	.delete,sball_origX(a0)		; has object gone offscreen? if yes, branch
+		out_of_range	jmp .delete,sball_origX(a0)	; has object gone offscreen? if yes, branch
 		bra.w	DisplaySprite				; display parent object
 ; ---------------------------------------------------------------------------
 
@@ -177,7 +177,7 @@ SBall_ChkDel:
 		lsl.w	#object_size_bits,d0			; multiply by $40 (object_size)
 		addi.l	#v_objspace&$FFFFFF,d0			; add base object RAM location
 		movea.l	d0,a1					; move result to a1 (input for DeleteChild)
-		bsr.w	DeleteChild				; delete the child object
+		DeleteChild					; delete the child object
 		dbf	d2,.deleteloop				; loop for all children in chain
 
 		rts						; return

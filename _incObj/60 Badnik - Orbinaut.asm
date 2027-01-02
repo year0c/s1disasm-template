@@ -111,7 +111,7 @@ Orb_CheckSonic:	; Routine 2
 
 .animate:
 		lea	(Ani_Orb).l,a1				; load animation script
-		bsr.w	AnimateSprite				; animate Orbinaut
+		jsr	(AnimateSprite).l				; animate Orbinaut
 		bra.w	Orb_DisplayNoMove			; display or delete Orbinaut (no movement)
 ; ===========================================================================
 
@@ -119,14 +119,14 @@ Orb_DisplayAndMove: ; Routine 4
 		bsr.w	SpeedToPos				; update Orbinaut's position
 
 Orb_DisplayNoMove:
-		out_of_range.w	.deleteWithSpikeballs		; has Orbinaut gone offscreen? if yes, branch
+		out_of_range	jmp .deleteWithSpikeballs	; has Orbinaut gone offscreen? if yes, branch
 		bra.w	DisplaySprite				; otherwise, display it
 ; ---------------------------------------------------------------------------
 
 ; This is essentially a custom version of RememberState,
 ; as we also needs to delete any (non-fired) spikeballs.
 .deleteWithSpikeballs:
-		respawn_entry.s	.deleteBalls
+		respawn_entry	jmp .deleteBalls
 		bclr	#7,(a2)
 
 	.deleteBalls:
@@ -134,7 +134,7 @@ Orb_DisplayNoMove:
 		moveq	#0,d2					; clear d2
 		move.b	(a2)+,d2				; get number of not-fired spikeballs
 		subq.w	#1,d2					; decrement for dbf
-		bcs.s	.deleteParent				; if all spikeballs have already been fired, branch
+		bcs.w	.deleteParent				; if all spikeballs have already been fired, branch
 
 	.loopDeleteBalls:
 		moveq	#0,d0					; clear d0 for long-addressing
@@ -142,18 +142,21 @@ Orb_DisplayNoMove:
 		lsl.w	#object_size_bits,d0			; multiply by $40 (object_size)
 		addi.l	#v_objspace&$FFFFFF,d0			; add base object RAM offset
 		movea.l	d0,a1					; copy to a1 as input for DeleteChild
-		bsr.w	DeleteChild				; delete spikeball
+		DeleteChild					; delete spikeball
 		dbf	d2,.loopDeleteBalls			; loop for all non-fired balls
 
 	.deleteParent:
-		bra.w	DeleteObject				; delete the parent Orbinaut object itself
+		DeleteObject					; delete the parent object
+		rts						; return
 ; ===========================================================================
 
-Orb_CircleSpikeball: ; Routine 6
-		movea.l	orb_parent(a0),a1			; load parent Orbinaut object
+Orb_CircleSpikeball:				; Routine 6
+		movea.l	orb_parent(a0),a1		; load parent Orbinaut object
 
-		_cmpi.b	#id_Orbinaut,obID(a1)			; has parent Orbinaut object been deleted?
-		bne.w	DeleteObject				; if yes, delete spikeball
+		_cmpi.b	#id_Orbinaut,obID(a1)		; is parent Orbinaut still alive?
+		beq.w	.parentAlive			; if yes, skip deletion
+		DeleteObject				; if no, delete spikeball
+    .parentAlive:
 
 		cmpi.b	#2,obFrame(a1)				; is Orbinaut angry?
 		bne.s	.circleBalls				; if not, branch
@@ -189,11 +192,13 @@ Orb_CircleSpikeball: ; Routine 6
 		bra.w	DisplaySprite				; display spikeball sprite
 ; ===========================================================================
 
-Orb_FiredSpikeball: ; Routine 8
-		bsr.w	SpeedToPos				; update spikeball's position
-		tst.b	obRender(a0)				; has spikeball gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
-		bra.w	DisplaySprite				; keep displaying spikeball
+Orb_FiredSpikeball:				; Routine 8
+		bsr.w	SpeedToPos			; update spikeball's position
+		tst.b	obRender(a0)			; is spikeball still onscreen?
+		bmi.w	.display			; if yes, keep displaying it
+		DeleteObject				; if no, delete it
+    .display:
+		bra.w	DisplaySprite			; display spikeball
 ; ===========================================================================
 
 		include	"_anim/Orbinaut.asm"

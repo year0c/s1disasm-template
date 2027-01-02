@@ -40,12 +40,13 @@ Saw_Action:	; Routine 2
 		move.w	Saw_Types(pc,d0.w),d1			; find behavior type for current saw
 		jsr	Saw_Types(pc,d1.w)			; execute behavior, then return here
 
-		out_of_range.s	Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, branch
+		out_of_range	jmp Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, branch
 		jmp	(DisplaySprite).l			; display saw sprite
 ; ---------------------------------------------------------------------------
 
 Saw_Delete:
-		jmp	(DeleteObject).l			; delete saw
+		DeleteObject			; delete saw
+        rts
 
 ; ===========================================================================
 Saw_Types:
@@ -126,7 +127,7 @@ Saw_Type2_PizzaUpDown:
 
 Saw_Type3_SpeedingFromLeft:
 		tst.b	saw_shot(a0)				; has speeding saw already been shot?
-		bne.s	Saw_Type3_SpeedingFromLeft_Shot		; if yes, branch
+		bne.w	Saw_Type3_SpeedingFromLeft_Shot		; if yes, branch
 
 		move.w	(v_player+obX).w,d0			; get Sonic's current X-position
 		subi.w	#192,d0					; spawn saw if Sonic is 192px to the right of it
@@ -153,8 +154,9 @@ Saw_Type3_SpeedingFromLeft:
 	if FixBugs
 		; The above line will properly avoid drawing the sprite, but it will
 		; also prevent despawning the object, which can lead to memory leaks.
-		out_of_range.w	Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
+		out_of_range	jmp Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
 	endif
+		rts						; still in range, return
 
 	.return:
 		rts						; return
@@ -200,7 +202,7 @@ Saw_Type4_SpeedingFromRight:
 		addq.l	#4,sp					; skip returning to Saw_Action to avoid rendering sprite
 	if FixBugs
 		; See above.
-		out_of_range.w	Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
+		out_of_range	jmp Saw_Delete,saw_origX(a0)	; has saw gone out of range? if yes, delete it
 	endif
 
 	.return:

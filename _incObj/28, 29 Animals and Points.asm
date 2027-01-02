@@ -202,8 +202,11 @@ Anml_FromEnemy:
 ; loc_912A:
 Anml_ChkFloor:	; Routine 2
 		tst.b	obRender(a0)				; has animal gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.onScreen				; if not, keep processing animal
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
 
+    .onScreen:
 		bsr.w	ObjectFall				; make animal fall and update position
 		tst.w	obVelY(a0)				; is animal still going upwards?
 		bmi.s	.display				; if yes, skip ground collision check
@@ -252,9 +255,12 @@ Anml_NormalGravity: ; Routine 4/8/A/C/10
 
 	.chkDel:
 		tst.b	obSubtype(a0)				; is this an ending sequence animal?
-		bne.s	Anml_End_ChkDel				; if yes, use alternate offscreen handler
+		bne.w	Anml_End_ChkDel				; if yes, use alternate offscreen handler
 		tst.b	obRender(a0)				; has animal gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.keepAnimal				; if not, display it
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+    .keepAnimal:
 		bra.w	DisplaySprite				; otherwise, display it
 
 ; ===========================================================================
@@ -291,9 +297,12 @@ Anml_SlowGravity: ; Routine 6/E
 
 	.chkDel:
 		tst.b	obSubtype(a0)				; is this an ending sequence animal?
-		bne.s	Anml_End_ChkDel				; if yes, use alternate offscreen handler
+		bne.w	Anml_End_ChkDel				; if yes, use alternate offscreen handler
 		tst.b	obRender(a0)				; has animal gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.keepAnimal				; if not, display it
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+    .keepAnimal:
 		bra.w	DisplaySprite				; otherwise, display it
 ; ===========================================================================
 
@@ -305,7 +314,9 @@ Anml_End_ChkDel:
 		subi.w	#320+64,d0				; check if Sonic has passed the animal to the left ($180)
 		bpl.s	.display				; if not, branch
 		tst.b	obRender(a0)				; is animal still on screen?
-		bpl.w	DeleteObject				; if not, delete it
+		bmi.s	.display				; if yes, display it
+		DeleteObject					; if not, delete it
+		rts						; end the object routine
 
 	.display:
 		bra.w	DisplaySprite				; display animal
@@ -318,7 +329,11 @@ Anml_End_ChkDel:
 ; loc_9240:
 Anml_FromPrison: ; Routine 12
 		tst.b	obRender(a0)				; has animal gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.onScreen				; if not, keep processing animal
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+
+    .onScreen:
 		subq.w	#1,animal_prisondelay(a0)		; decrement delay before animal jumps out of capsule
 		bne.w	.display				; if time remains
 		move.b	#2,obRoutine(a0)			; set animal to Anml_ChkFloor to make it start moving
@@ -573,7 +588,11 @@ Poi_Main:	; Routine 0
 
 Poi_Slower:	; Routine 2
 		tst.w	obVelY(a0)				; has point object stopped moving up?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.stillMoving				; if not, keep updating it
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+
+    .stillMoving:
 		bsr.w	SpeedToPos				; update position based on velocity
 		addi.w	#$18,obVelY(a0)				; reduce upward speed
 	if FixBugs

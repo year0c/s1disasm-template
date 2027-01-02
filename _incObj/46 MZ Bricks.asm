@@ -42,8 +42,10 @@ Brick_Action:	; Routine 2
 		move.b	obSubtype(a0),d0			; get object type
 		andi.w	#7,d0					; read only the 1st digit
 		add.w	d0,d0					; double for word-based indexing
-		move.w	Brick_TypeIndex(pc,d0.w),d1		; find jump table entry
-		jsr	Brick_TypeIndex(pc,d1.w)		; execute movement logic for brick subtype
+		lea	Brick_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this subtype
+		adda.w	d1,a1					; table base + offset = movement routine
+		jsr	(a1)					; execute movement logic for brick subtype
 
 		move.w	#32/2+sonic_solid_width,d1
 		move.w	#32/2,d2
@@ -54,12 +56,12 @@ Brick_Action:	; Routine 2
 
 .chkdel:
 	if Revision=0
-		bsr.w	DisplaySprite
-		out_of_range.w	DeleteObject
-		rts
+		bsr.w	DisplaySprite				; display sprite
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
+		rts						; return
 	else
-		out_of_range.w	DeleteObject
-		bra.w	DisplaySprite
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
+		bra.w	DisplaySprite				; otherwise, display sprite
 	endif
 ; ===========================================================================
 Brick_TypeIndex:dc.w Brick_Type00-Brick_TypeIndex
@@ -102,7 +104,7 @@ Brick_Type03:	; subtype 3 = fall until floor is hit
 		bsr.w	SpeedToPos				; update coordinates based on speed
 		addi.w	#$18,obVelY(a0)				; increase falling speed
 
-		bsr.w	ObjFloorDist				; check distance to floor
+		jsr	(ObjFloorDist).l				; check distance to floor
 		tst.w	d1					; has the block hit the floor?
 		bpl.w	.return					; if not, branch
 		add.w	d1,obY(a0)				; align block to floor

@@ -113,12 +113,17 @@ Smab_Fragment:	; Routine 4
 		; not return to SmashBlock and get queued again through RememberState.
 		addq.l	#4,sp					; don't return to SmashBlock
 		tst.b	obRender(a0)				; has fragment gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.keepFragment				; if not, keep displaying fragment sprite
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+    .keepFragment:
 		bra.w	DisplaySprite				; otherwise, keep displaying fragment sprite
 	else
 		bsr.w	DisplaySprite				; display fragment sprite
 		tst.b	obRender(a0)				; has fragment gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.noDelete				; if not, skip deletion
+		DeleteObject					; if yes, delete it
+    .noDelete:
 		rts						; return to Points main routine
 	endif
 

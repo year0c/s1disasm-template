@@ -533,7 +533,8 @@ BossSpringYard_ShipDelete:
 		; display-and-delete bug.
 		addq.l	#4,sp
 	endif
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossSpringYard_FaceMain:	; Routine 4
@@ -547,11 +548,12 @@ BossSpringYard_FaceMain:	; Routine 4
 		move.b	(a0),d0					; copy boss object
 		cmp.b	(a1),d0					; are the IDs the same?
 		bne.s	BossSpringYard_FaceDelete		; if not, delete
-		bra.s	BossSpringYard_SetupAnim				;
+		bra.w	BossSpringYard_SetupAnim
 ; ===========================================================================
 
 BossSpringYard_FaceDelete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 BSYZ_FaceMain_Index:
 		dc.w BSYZ_Face_ChkHit-BSYZ_FaceMain_Index
@@ -635,11 +637,12 @@ BossSpringYard_FlameMain:; Routine 6
 
 ; loc_195B6:
 .skip:
-		bra.s	BossSpringYard_SetupAnim
+		bra.w	BossSpringYard_SetupAnim
 ; ===========================================================================
 
 BossSpringYard_FlameDelete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 ; loc_195BE:
@@ -719,7 +722,8 @@ BossSpringYard_SpikeMain:; Routine 8
 ; ===========================================================================
 
 BossSpringYard_SpikeDelete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 
 
 ; ===========================================================================
@@ -821,7 +825,8 @@ BossBlock_Frag:	; Routine 4
 ; ===========================================================================
 
 BossBlock_Delete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossBlock_Break:

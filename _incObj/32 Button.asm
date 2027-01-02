@@ -111,17 +111,13 @@ But_Pressed:	; Routine 2
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject on
 		; the same frame or else cause a null-pointer dereference.
-		out_of_range.s	.delete
+		out_of_range DeleteObject			; if offscreen, delete (returns from the routine)
 		bra.w	DisplaySprite
 	else
 		bsr.w	DisplaySprite
-		out_of_range.w	.delete
+		out_of_range DeleteObject			; if offscreen, delete (returns from the routine)
 		rts
 	endif
-
-	.delete:
-		bsr.w	DeleteObject
-		rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

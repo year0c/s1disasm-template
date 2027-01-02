@@ -397,7 +397,8 @@ BossMarble_ShipDel:
 		; display-and-delete bug.
 		addq.l	#4,sp
 	endif
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossMarble_FaceMain:	; Routine 4
@@ -455,7 +456,8 @@ BossMarble_FaceMain:	; Routine 4
 ; ===========================================================================
 
 BossMarble_FaceDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossMarble_FlameMain:; Routine 6
@@ -481,7 +483,8 @@ BMZ_FlameDisp:
 ; ===========================================================================
 
 BossMarble_FlameDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BossMarble_Display:
@@ -517,7 +520,8 @@ BossMarble_TubeMain:	; Routine 8
 ; ===========================================================================
 
 BossMarble_TubeDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 
 
 ; ===========================================================================
@@ -585,7 +589,8 @@ BossFire_Action:	; Routine 2
 ; ===========================================================================
 
 BossFire_Delete:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 BossFire_Index2:dc.w BossFire_Drop-BossFire_Index2
 		dc.w BossFire_MakeFlame-BossFire_Index2
@@ -729,7 +734,8 @@ BossFire_Delete2:
 		; and display-and-delete bugs.
 		addq.l	#4,sp
 	endif
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 ; This controls the flames that never make it to the edge, and burn out on the platform. We branch here from setting the subtype and timer in Duplicate2
 ; ===========================================================================
@@ -756,4 +762,5 @@ BossFire_Animate:
 
 ; BossFire_Delete3:
 BossFire_TempFireDel:	; Routine 6
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts

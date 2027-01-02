@@ -60,11 +60,12 @@ Bonus_Touched:	; Sonic hit the invisible marker
 ; ---------------------------------------------------------------------------
 
 Bonus_ChkDel:
-		out_of_range.s	.delete				; has object gone offscreen? if yes, branch
+		out_of_range	jmp .delete			; has object gone offscreen? if yes, branch
 		rts						; return
 
 	.delete:
-		jmp	(DeleteObject).l			; delete object
+		DeleteObject
+		rts
 
 ; ===========================================================================
 Bonus_Points:	; Bonus points array
@@ -81,12 +82,13 @@ Bonus_Points:	; Bonus points array
 
 Bonus_Display:	; Routine 2
 		subq.w	#1,bonus_timelen(a0)			; decrement display time
-		bmi.s	.delete					; if time is zero, delete object
-		out_of_range.s	.delete				; has objet gone offscreen? if yes, delete
+		bmi.w	.delete					; if time is zero, delete object
+		out_of_range	jmp .delete			; has object gone offscreen? if yes, delete
 		jmp	(DisplaySprite).l			; keep displaying object
 
 	.delete:
-		jmp	(DeleteObject).l			; delete object
+		DeleteObject
+		rts
 ; ===========================================================================
 
 Map_Bonus:	include	"_maps/Hidden Bonuses.asm"

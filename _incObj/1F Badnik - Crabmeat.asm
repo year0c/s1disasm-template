@@ -43,7 +43,9 @@ Crab_Main:	; Routine 0
 	if FixBugs
 		; Fix badnik invisibly falling forever if it doesn't have a floor beneath it
 		cmpi.w	#$7FF,obY(a0)				; has object fallen below max level height?
-		bhi.w	DeleteObject				; if yes, delete it
+		bls.s	.noDelete				; if not, skip deletion
+		DeleteObject					; if yes, delete it
+.noDelete:
 	endif
 		rts						; return (and do NOT display sprite yet)
 ; ===========================================================================
@@ -197,7 +199,7 @@ Crab_SetAni_Ascending:
 ; ===========================================================================
 
 Crab_Delete:	; Routine 4 (unreachable, deletion is handled elsewhere)
-		bsr.w	DeleteObject				; delete object
+		DeleteObject					; delete object
 		rts						; return
 
 ; ===========================================================================
@@ -241,7 +243,7 @@ Crab_BallMove:	; Routine 8
 	endif
 
 	.delete:
-		bra.w	DeleteObject				; delete balls
+		DeleteObject				; delete balls
 ; ===========================================================================
 
 		include	"_anim/Crabmeat.asm"

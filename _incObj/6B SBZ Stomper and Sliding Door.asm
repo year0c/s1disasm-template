@@ -51,13 +51,14 @@ Sto_Main:	; Routine 0
 		bset	#0,(v_obj6B).w				; set flag that ancient lift has been loaded
 		beq.s	.isSBZ3					; if it hasn't already been loaded, branch
 
-	; .chkdel:
+;   .chkdel:
 	.despawn:
-		respawn_entry.s	.delete
-		bclr	#7,(a2)
+		respawn_entry	jmp .delete
+		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
 
 	.delete:
-		jmp	(DeleteObject).l			; delete ancient lift object
+		DeleteObject					; delete saw
+		rts
 ; ===========================================================================
 
 .isSBZ3:	; ancient lift at the start of SBZ3
@@ -65,7 +66,7 @@ Sto_Main:	; Routine 0
 		cmpi.w	#$A80,obX(a0)				; is this the platform before the switch was pressed? (X-coordinate $A80)
 		bne.s	.continueSetup				; if not, branch
 
-		respawn_entry.s	.continueSetup
+		respawn_entry	jmp .continueSetup
 		btst	#0,(a2)
 		beq.s	.continueSetup
 		clr.b	(v_obj6B).w				; clear "ancient lift loaded" flag
@@ -95,8 +96,8 @@ Sto_Main:	; Routine 0
 		bset	#sprite_customheight_bit,obRender(a0)	; set custom sprite render height flag
 
 	.chkgone:
-		respawn_entry.s	Sto_Action
-		bclr	#7,(a2)
+		respawn_entry	jmp Sto_Action
+		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
 ; ---------------------------------------------------------------------------
 
 Sto_Action:	; Routine 2
@@ -105,8 +106,10 @@ Sto_Action:	; Routine 2
 		move.b	obSubtype(a0),d0			; get action type (set from Sto_Var)
 		andi.w	#$F,d0					; only read lower digit
 		add.w	d0,d0					; double for word-based indexing
-		move.w	Sto_TypeIndex(pc,d0.w),d1		; find entry in jump table
-		jsr	Sto_TypeIndex(pc,d1.w)			; execute behavior, then return here
+		lea	Sto_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this behavior
+		adda.w	d1,a1					; table base + offset = behavior routine
+		jsr	(a1)					; execute behavior, then return here
 		move.w	(sp)+,d4				; restore previous X-position as input for SolidObject
 
 		tst.b	obRender(a0)				; is platform on screen?
@@ -119,11 +122,11 @@ Sto_Action:	; Routine 2
 		move.b	obHeight(a0),d2				; object collision height (initial)
 		move.w	d2,d3					; object collision height (stood-on)
 		addq.w	#1,d3					; +1px height when stood-on
-		bsr.w	SolidObject				; make object solid and handle squash kills
+		jsr	(SolidObject).l				; make object solid and handle squash kills
 ; ---------------------------------------------------------------------------
 
 	.chkdel:
-		out_of_range.s	.chkgone,sto_origX(a0)		; has object gone out of range? if yes, branch
+		out_of_range	jmp .chkgone,sto_origX(a0)	; has object gone out of range? if yes, branch
 		jmp	(DisplaySprite).l			; display object
 
 	.chkgone:
@@ -132,9 +135,9 @@ Sto_Action:	; Routine 2
 
 		clr.b	(v_obj6B).w				; clear "ancient lift loaded" flag
 
-
 	.delete:
-		jmp	(DeleteObject).l			; delete object
+		DeleteObject					; delete saw
+		rts						; return
 
 ; ===========================================================================
 Sto_TypeIndex:	dc.w Sto_Stationary-Sto_TypeIndex		; 0
@@ -186,9 +189,9 @@ Sto_SlidingPlatform_Extend:
 		move.w	#3*60,sto_delay(a0)			; set delay before retracting to 3 seconds
 		clr.b	sto_active(a0)				; clear activation flag
 
-		respawn_entry.s	.updatePosition
+		respawn_entry	jmp .updatePosition
 		bset	#0,(a2)
-		bra.s	.updatePosition				;
+		bra.s	.updatePosition
 ; ===========================================================================
 
 ; Type 2 (set from Type 1) - retract sliding platform again after a delay
@@ -222,9 +225,9 @@ Sto_SlidingPlatform_Retract:
 		subq.b	#1,obSubtype(a0)			; change back to Sto_SlidingPlatform_Extend (extend on switch press)
 		clr.b	sto_active(a0)				; clear activation flag
 
-		respawn_entry.s	.updatePosition
+		respawn_entry	jmp .updatePosition
 		bclr	#0,(a2)
-		bra.s	.updatePosition				;
+		bra.s	.updatePosition
 ; ===========================================================================
 
 ; Type 3 - stomper (stomps down, immediately goes slowly back up, waits 1 second, stomps down again)
@@ -322,7 +325,7 @@ Sto_AncientLift:
 
 		move.b	#1,sto_active(a0)			; start moving ancient lift
 
-		respawn_entry.s	.moveLift
+		respawn_entry	jmp .moveLift
 		bset	#0,(a2)
 
 	.moveLift:

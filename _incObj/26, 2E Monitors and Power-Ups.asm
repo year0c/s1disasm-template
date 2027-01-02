@@ -36,7 +36,7 @@ Mon_Main:	; Routine 0
 		move.w	#priority3,obPriority(a0)			; set sprite priority to 3
 		move.b	#30/2,obActWid(a0)			; set render width
 
-		respawn_entry.s	.notbroken
+		respawn_entry	jmp .notbroken
 		btst	#0,(a2)					; has monitor already been broken?
 		beq.s	.notbroken				; if not, branch
 
@@ -181,7 +181,7 @@ Mon_Explode:
 
 ; .fail:
 Mon_RememberBroken:
-		respawn_entry.s	.broken
+		respawn_entry	jmp .broken
 		bset	#0,(a2)
 .broken:
 
@@ -374,15 +374,14 @@ Pow_ChkEnd:
 
 Pow_Delete:	; Routine 4
 		subq.w	#1,obTimeFrame(a0)			; deduct 1 from final delay (half a second by default)
+		bpl.s	.return					; if time remains, branch
 	if FixBugs
 		; Avoid returning to PowerUp to prevent display-and-delete
 		; and double-delete bugs.
-		bpl.s	.return					; if time remains, branch
 		addq.l	#4,sp					; tamper return value to not return to PowerUp
-		bra.w	DeleteObject				; delete icon object
-	else
-		bmi.w	DeleteObject				; delete icon object after half a second
 	endif
+		DeleteObject					; delete icon object after half a second
+		rts						; end the object routine
 
 .return:
 		rts						; return to PowerUp to keep displaying icon

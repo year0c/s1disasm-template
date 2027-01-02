@@ -1,23 +1,20 @@
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Subroutine to do special water effects in Labyrinth Zone
+; Subroutine to do special water effects in zones with water
 ; ---------------------------------------------------------------------------
 
-LZWaterFeatures:
-		cmpi.b	#id_LZ,(v_zone).w			; check if level is LZ
-		bne.s	.return					; if not, don't run any water effects at all
+WaterFeatures:
+		tst.b	(f_water).w				; does this level have water at all?
+		beq.w	.return					; if not, do nothing
 
 	if Revision<>0
-		tst.b   (f_nobgscroll).w			; is Sonic drowning? (BG no-scroll flag)
+		tst.b	(f_nobgscroll).w			; is Sonic drowning?
 		bne.s	.setWaterHeight				; if yes, skip other effects
 	endif
 		cmpi.b	#6,(v_player+obRoutine).w		; has Sonic just died?
 		bhs.s	.setWaterHeight				; if yes, skip other effects
 
-		bsr.w	LZWindTunnels				; run wind tunnels
-		bsr.w	LZWaterSlides				; run water slides
-		bsr.w	LZDynamicWater				; run dynamic water height
-; ---------------------------------------------------------------------------
+		bsr.w	DynamicWater				; run dynamic water height for this zone (if it has one)
 
 .setWaterHeight:
 		clr.b	(f_wtr_state).w				; clear "screen is completely underwater" flag
@@ -27,7 +24,7 @@ LZWaterFeatures:
 		add.w	(v_waterpos2).w,d0			; add internal water height without surface sway
 		move.w	d0,(v_waterpos1).w			; set water height including surface sway
 
-		move.w	(v_waterpos1).w,d0			; get water height including surface sway again (could've used d0 again...)
+		move.w	(v_waterpos1).w,d0			; get water height including surface sway again
 		sub.w	(v_screenposy).w,d0			; subtract current camera Y-position
 		bhs.s	.checkWaterVisible			; if water is below top of screen, branch
 		tst.w	d0					; check result again (redundant)
@@ -45,34 +42,46 @@ LZWaterFeatures:
 
 	.return:
 		rts						; return
-; End of function LZWaterFeatures
+; End of function WaterFeatures
 
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Initial water heights at level start (loaded in GM_Level)
+; Default water heights per zone and act (loaded in GM_Level)
+; 4 words per zone (acts 0-3), $FFFF = no water for that act
 ; ---------------------------------------------------------------------------
-WaterHeight:	dc.w $B8	; Labyrinth act 1
-		dc.w $328	; Labyrinth act 2
-		dc.w $900	; Labyrinth act 3
-		dc.w $228	; Scrap Brain act 3
+WaterHeight:
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 0: GHZ (no water)
+		dc.w $B8,$328,$900,$228		; zone 1: LZ (acts 0-3; SBZ3 = act 3)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 2: MZ (no water)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 3: SLZ (no water)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 4: SYZ (no water)
+		dc.w $FFFF,$FFFF,$FFFF,$FFFF	; zone 5: SBZ (no water)
 		even
 
-
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Labyrinth dynamic water height routines per act (entirely hardcoded)
+; Dynamic water height routines per act
 ; ---------------------------------------------------------------------------
 
-LZDynamicWater:
+DynamicWater:
 		moveq	#0,d0					; clear d0
-		move.b	(v_act).w,d0				; get current act number (0-3)
-		add.w	d0,d0					; double for word-based indexing
-		move.w	DynWater_Index(pc,d0.w),d0		; find entry in jump table
-		jsr	DynWater_Index(pc,d0.w)			; execute dynamic water for current act and return here
+		move.b	(v_zone).w,d0				; get current zone ID
+		lsl.w	#2,d0					; multiply by 4 for longword-based indexing
+		lea	(DynWater_ZonePtrs).l,a1		; load the per-zone table
+		movea.l	(a1,d0.w),a1				; get this zone's act table (or 0 if it has none)
+		cmpa.l	#0,a1					; does this zone have dynamic water?
+		beq.s	.moveWater				; if not, only approach the target height
 
+		moveq	#0,d0					; clear d0
+		move.b	(v_act).w,d0				; get current act number
+		lsl.w	#2,d0					; multiply by 4 for longword-based indexing
+		movea.l	(a1,d0.w),a1				; get the routine for this zone and act
+		jsr	(a1)					; execute dynamic water for this zone and act
+
+.moveWater:
 		moveq	#0,d1					; clear d1
-		move.b	(f_water).w,d1				; get water enabled flag (this is always 1 here...)
+		move.b	(f_water).w,d1				; get water enabled flag
 		move.w	(v_waterpos3).w,d0			; get target water height
 		sub.w	(v_waterpos2).w,d0			; subtract actual water height
 		beq.s	.return					; if water level is correct, branch
@@ -86,12 +95,26 @@ LZDynamicWater:
 		rts						; return
 
 ; ===========================================================================
-DynWater_Index:	dc.w DynWater_LZ1-DynWater_Index
-		dc.w DynWater_LZ2-DynWater_Index
-		dc.w DynWater_LZ3-DynWater_Index
-		dc.w DynWater_SBZ3-DynWater_Index
-; ===========================================================================
+DynWater_ZonePtrs:
+		dc.l	0			        ; zone 0: GHZ
+		dc.l	DynWater_LZActs				; zone 1: LZ
+		dc.l	0					; zone 2: MZ
+		dc.l	0					; zone 3: SLZ
+		dc.l	0					; zone 4: SYZ
+		dc.l	0					; zone 5: SBZ
+		dc.l	0					; Ending
+		dc.l	0					; Title
+	if (*-DynWater_ZonePtrs)<>(8*4)
+		error "DynWater_ZonePtrs must have one entry per zone"
+	endif
 
+DynWater_LZActs:
+		dc.l	DynWater_LZ1				; act 0: Labyrinth Zone Act 1
+		dc.l	DynWater_LZ2				; act 1: Labyrinth Zone Act 2
+		dc.l	DynWater_LZ3				; act 2: Labyrinth Zone Act 3
+		dc.l	DynWater_SBZ3				; act 3: Scrap Brain Zone Act 3 (LZ act 4)
+
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 1
 ; ---------------------------------------------------------------------------
@@ -163,8 +186,8 @@ DynWater_LZ1_Routine1:
 
 	.return:
 		rts						; return
-; ===========================================================================
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 2
 ; ---------------------------------------------------------------------------
@@ -185,8 +208,8 @@ DynWater_LZ2:
 	.setWaterTarget:
 		move.w	d1,(v_waterpos3).w			; set target water height
 		rts						; return
-; ===========================================================================
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Labyrinth Zone Act 3
 ; ---------------------------------------------------------------------------
@@ -315,8 +338,8 @@ DynWater_LZ3_Routine4:
 
 	.return:
 		rts						; return
-; ===========================================================================
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Dynamic Water Heights - Scrap Brain Zone Act 3 (Labyrinth Zone Act 4)
 ; ---------------------------------------------------------------------------
@@ -330,221 +353,13 @@ DynWater_SBZ3:
 	.setWaterTarget:
 		move.w	d1,(v_waterpos3).w			; set target water height
 		rts						; return
-; End of function LZDynamicWater
-
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Labyrinth Zone "wind tunnels" subroutine
+; Dynamic Water Heights - None
 ; ---------------------------------------------------------------------------
 
-LZWindTunnels:
-		tst.w	(v_debuguse).w				; is debug mode being used?
-		bne.w	.return					; if yes, ignore wind tunnels
+DynWater_None:
+		rts
 
-		lea	(LZWind_Data+8).l,a2			; load wind tunnel data (start at second set for LZ act 1)
-		moveq	#0,d0					; clear d0
-		move.b	(v_act).w,d0				; get act number
-		lsl.w	#3,d0					; multiply by 8 bytes per set
-		adda.w	d0,a2					; add to address for data
-		moveq	#1-1,d1					; set repeat times (only one set for acts other than LZ1)
-		tst.b	(v_act).w				; is act number 1?
-		bne.s	.loadSonic				; if not, branch
-		moveq	#2-1,d1					; set repeat times (two sets for LZ1)
-		subq.w	#8,a2					; start at first set for LZ1
-
-	.loadSonic:
-		lea	(v_player).w,a1				; load Sonic player object
-
-.loopWindTunnelSets:
-		move.w	obX(a1),d0				; get Sonic's current X-position
-		cmp.w	(a2),d0					; compare with left boundary of wind tunnel
-		blo.w	.notInTunnel				; branch if Sonic is left of wind tunnel
-		cmp.w	4(a2),d0				; compare with right boundary of wind tunnel
-		bhs.w	.notInTunnel				; branch if Sonic is right of wind tunnel
-
-		move.w	obY(a1),d2				; get Sonic's current Y-position
-	if FixBugs
-		; Needed to fix an out-of-range error for the below bugfix.
-		cmp.w	2(a2),d2				; compare with top boundary of wind tunnel
-		blo.w	.notInTunnel				; branch if Sonic is above wind tunnel
-		cmp.w	6(a2),d2				; compare with bottom boundary of wind tunnel
-		bhs.w	.notInTunnel				; branch if Sonic is below wind tunnel
-	else
-		cmp.w	2(a2),d2				; compare with top boundary of wind tunnel
-		blo.s	.notInTunnel				; branch if Sonic is above wind tunnel
-		cmp.w	6(a2),d2				; compare with bottom boundary of wind tunnel
-		bhs.s	.notInTunnel				; branch if Sonic is below wind tunnel
-	endif
-
-		move.b	(v_vblank_byte).w,d0			; get current VBlank counter
-		andi.b	#$3F,d0					; only play water sound every $40 frames
-		bne.s	.skipSound				; branch on other frames
-		move.w	#sfx_Waterfall,d0			; play water rushing sound
-		jsr	(QueueSound2).l				; (same one that is used by GHZ waterfalls)
-	.skipSound:
-
-		tst.b	(f_wtunneldisallow).w			; are wind tunnels disabled?
-		bne.w	.return					; if yes, branch
-		cmpi.b	#4,obRoutine(a1)			; is Sonic hurt/dying?
-		bhs.s	.disableTunnel				; if yes, branch
-		move.b	#1,(f_wtunnelmode).w			; set flag that Sonic is in a wind tunnel
-
-	if FixBugs
-		; d0 was overwritten earlier but here it's used as if it wasn't!
-		; Luckily, the upper byte of Sonic's X-position remains mostly in d0,
-		; so the routine luckily still mostly works out of sheer, dumb luck.
-		move.w	obX(a1),d0				; get Sonic's current X-position again
-	endif
-		subi.w	#128,d0					; move trigger zone for left side 128px further to the left
-		cmp.w	(a2),d0					; is Sonic within 128px before the left side of the tunnel? ("suction")
-		bhs.s	.moveSonic				; if not, branch
-
-		moveq	#2,d0					; move Sonic down 2px
-		cmpi.b	#act2,(v_act).w				; are we in LZ act 2?
-		bne.s	.suck					; if not, branch
-		neg.w	d0					; move Sonic up instead
-	.suck:	add.w	d0,obY(a1)				; adjust Sonic's Y-axis 2px/frame before tunnel
-
-	.moveSonic:
-		addq.w	#4,obX(a1)				; move Sonic 4px/frame to the right
-		move.w	#$400,obVelX(a1)			; set Sonic's X-speed to the right
-		move.w	#0,obVelY(a1)				; clear vertical movement
-		move.b	#id_Float2,obAnim(a1)			; use floating animation
-		bset	#status_in_air_bit,obStatus(a1)		; set Sonic's in-air flag
-
-	.chkUp:
-		btst	#bitUp,(v_jpadhold2).w			; is up button being held?
-		beq.s	.chkDown				; if not, branch
-	if FixBugs
-		; Knuckles in Sonic 2 prevents players from going above wind-tunnels,
-		; likely due to how strange it looked. This isn't a problem in Sonic 1,
-		; due to them being enclosed, but we may as well add it in for consistency.
-		move.w	obY(a1),d2				; get Sonic's Y-position
-		cmp.w	2(a2),d2				; is Sonic about to go above the wind tunnel?
-		bls.s	.chkDown				; if yes, branch
-	endif
-		subq.w	#1,obY(a1)				; move Sonic up in tunnel
-
-	.chkDown:
-		btst	#bitDn,(v_jpadhold2).w			; is down button being held?
-		beq.s	.return2				; if not, branch
-		addq.w	#1,obY(a1)				; move Sonic down in tunnel
-
-	.return2:
-		rts						; return
-; ===========================================================================
-
-.notInTunnel:
-		addq.w	#8,a2					; advance to second set of values (act 1 only)
-		dbf	d1,.loopWindTunnelSets			; on act 1, repeat for a second set tunnel boundaries
-
-		tst.b	(f_wtunnelmode).w			; was the tunnel active and flowing originally (has Sonic come out of a tunnel)?
-		beq.s	.return					; if not, branch
-		move.b	#id_Walk,obAnim(a1)			; use walking animation on tunnel exit
-
-	.disableTunnel:
-		clr.b	(f_wtunnelmode).w			; clear flag that Sonic is in a wind tunnel
-
-	.return:
-		rts						; return
-; End of function LZWindTunnels
-; ===========================================================================
-
-		;    left, top,  right, bottom boundaries
-LZWind_Data:	dc.w $A80, $300, $C10,  $380	; LZ act 1 values (1st set)
-		dc.w $F80, $100, $1410,	$180	; LZ act 1 values (2nd set)
-		dc.w $460, $400, $710,  $480	; LZ act 2 values
-		dc.w $A20, $600, $1610, $6E0	; LZ act 3 values
-		dc.w $C80, $600, $13D0, $680	; SBZ act 3 values
-		even
-
-
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Labyrinth Zone water slide subroutine
-; ---------------------------------------------------------------------------
-
-LZWaterSlides:
-		lea	(v_player).w,a1				; load Sonic player object?
-		btst	#status_in_air_bit,obStatus(a1)		; is Sonic in air?
-		bne.s	.exitWaterSlide				; if yes, ignore water slides
-
-		move.w	obY(a1),d0				; get Sonic's Y-position
-		add.w	d0,d0					; MJ: multiply by 2 (Because every 80 bytes switch from FG to BG..)
-		andi.w	#$F00,d0				; MJ: keep Y position within 800 pixels (in multiples of 80)
-		move.w	obX(a1),d1				; MJ: Load Y position
-		lsr.w	#7,d1					; MJ: divide X position by 80 (00 = 0, 80 = 1, etc)
-		andi.w	#$7F,d1					; keep in range of $80 chunks horizontally
-		add.w	d1,d0					; fuse with layout Y-position
-		movea.l	(v_lvllayout_fg).w,a2			; FG layout in ROM
-		move.b	(a2,d0.w),d0				; d0 = chunk ID Sonic is located in
-		lea	Slide_Chunks_End(pc),a2			; start checking at end of chunk ID list
-		moveq	#Slide_Chunks_End-Slide_Chunks-1,d1	; check all chunk IDs
-	.checkWaterChunk:
-		cmp.b	-(a2),d0				; is Sonic located within a water slide chunk?
-		dbeq	d1,.checkWaterChunk			; if not, repeat until match is found, or counter is finished
-		beq.s	LZSlide_Move				; has any water slide chunk been found? if yes, branch
-; ---------------------------------------------------------------------------
-
-.exitWaterSlide:
-		tst.b	(f_slidemode).w				; was Sonic on a water slide this frame?
-		beq.s	.return					; if not, branch
-		move.w	#5,locktime(a1)				; lock D-Pad for 5 frames (prevent moving and detaching again for a while)
-		clr.b	(f_slidemode).w				; clear water slide flag
-
-	.return:
-		rts						; return
-; ===========================================================================
-
-LZSlide_Move:
-		; This is some unused, unknown leftover from a deleted extra feature.
-		; Judging by the design of chunks 2/7/3, which aren't that steep,
-		; this may have been to slow down Sonic on those or something.
-		cmpi.w	#3,d1					; is this one of the first three chunks in Slide_Chunks? (IDs 2/7/3)
-		bhs.s	.setSpeedAndDirection			; if not, branch
-		nop						; useless nop
-
-	.setSpeedAndDirection:
-		bclr	#status_xflip_bit,obStatus(a1)		; make Sonic face right
-		move.b	Slide_Speeds(pc,d1.w),d0		; get slide speed for chunk
-		move.b	d0,obInertia(a1)			; set speed as upper ground speed byte
-		bpl.s	.setAnimation				; is slide speed to the left? if not, branch
-		bset	#status_xflip_bit,obStatus(a1)		; make Sonic face left
-
-	.setAnimation:
-		clr.b	obInertia+1(a1)				; clear lower ground speed byte
-		move.b	#id_Slide,obAnim(a1)			; use Sonic's "water slide" animation
-		move.b	#1,(f_slidemode).w			; set water slide flag
-
-		move.b	(v_vblank_byte).w,d0			; get current VBlank counter
-		andi.b	#$1F,d0					; only play water sound every $20 frames
-		bne.s	.return					; branch on other frames
-		move.w	#sfx_Waterfall,d0			; set waterfall sound
-		jsr	(QueueSound2).l				; play it
-
-	.return:
-		rts						; return
-; End of function LZWaterSlides
-; ===========================================================================
-
-; ===========================================================================
-; byte_3FC0:
-Slide_Speeds:	; These speeds are multiplied by $100!
-		dc.b  10,  10,  10,  10				; MJ: Values for speed, format XX00 = speed in obInertia for Sonic
-		dc.b -10, -10, -10, -10
-		dc.b  11,  11,  11,  11
-		dc.b -11, -11, -11, -11
-		dc.b -12, -12, -12, -12
-		dc.b -11
-		even
-
-Slide_Chunks:
-		dc.b $05,$06,$09,$0A				; MJ: Chunks to read (128x128 ID's)
-		dc.b $FA,$FB,$FC,$FD
-		dc.b $0B,$0C,$0D,$0E
-		dc.b $15,$16,$F8,$F9
-		dc.b $19,$1A,$1B,$1C
-		dc.b $17
-Slide_Chunks_End:
-		even
+; End of function DynamicWater

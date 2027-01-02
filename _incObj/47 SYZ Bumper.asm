@@ -50,7 +50,7 @@ Bump_Hit:	; Routine 2
 		move.w	#sfx_Bumper,d0				; set bumper sound
 		jsr	(QueueSound2).l				; play it
 
-		respawn_entry	.addscore
+		respawn_entry	jmp .addscore
 		cmpi.b	#10+$80,(a2)				; has bumper been hit 10 times? ($80 is bit 7, i.e. respawn block flag)
 		bhs.s	Bump_Display				; if yes, award no more points
 		addq.b	#1,(a2)					; remember one more bumper hit in respawn data
@@ -69,16 +69,17 @@ Bump_Hit:	; Routine 2
 Bump_Display:
 		lea	(Ani_Bump).l,a1				; load bumper animation script
 		bsr.w	AnimateSprite				; advance animation
-		out_of_range.s	.delete				; is bumper out of range? if yes, branch
+		out_of_range	jmp .delete			; is bumper out of range? if yes, branch
 		bra.w	DisplaySprite				; otherwise, keep displaying sprite
 ; ===========================================================================
 
 .delete:
-		respawn_entry.s	.norespawnentry
-		bclr	#7,(a2)
+		respawn_entry	jmp .norespawnentry
+		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
 
 	.norespawnentry:
-		bra.w	DeleteObject				; display bumper sprite
+		DeleteObject					; delete bumper
+		rts
 ; ===========================================================================
 
 		include	"_anim/Bumper.asm"

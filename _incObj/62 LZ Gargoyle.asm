@@ -86,39 +86,32 @@ Gar_AniFire:	; Routine 6
 .moveAndCheckWall:
 		bsr.w	SpeedToPos				; update fireball position
 
-		btst	#status_xflip_bit,obStatus(a0)		; is fireball moving left?
-		bne.s	.isRight				; if not, branch
+		btst	#status_xflip_bit,obStatus(a0)		; is fireball moving right?
+		bne.s	.isRight				; if yes, branch
 	.isLeft:
 		moveq	#-8,d3					; check 8px ahead to the left
 		bsr.w	ObjHitWallLeft				; get distance to nearest left wall
-		tst.w	d1					; has fireball hit a wall to the left?
-	if FixBugs
-		bmi.s	.delete					; if yes, delete it
-	else
-		bmi.w	DeleteObject				; if yes, delete it
-	endif
-		rts						; return
+		bra.s	.checkWall
 ; ---------------------------------------------------------------------------
 
 	.isRight:
 		moveq	#8,d3					; check 8px ahead to the right
 		bsr.w	ObjHitWallRight				; get distance to nearest right wall
-		tst.w	d1					; has fireball hit a wall to the right?
-	if FixBugs
-		bmi.s	.delete					; if yes, delete it
-	else
-		bmi.w	DeleteObject				; if yes, delete it
-	endif
-		rts						; return
-; ---------------------------------------------------------------------------
 
+	.checkWall:
+		tst.w	d1					; has fireball hit a wall?
+		bpl.w	.keep					; if no, return
 	if FixBugs
 		; Avoid returning to Gargoyle to prevent display-and-delete
 		; and double-delete bugs.
-	.delete:
 		addq.l	#4,sp					; skip returning to "Gargoyle:" code
-		bra.w	DeleteObject				; delete fireball
 	endif
+		DeleteObject					; delete fireball
+		rts						; return
+; ---------------------------------------------------------------------------
+
+	.keep:
+		rts						; return
 
 ; ===========================================================================
 

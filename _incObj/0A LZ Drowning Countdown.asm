@@ -101,7 +101,7 @@ Drown_ChkWater:	; Routine 4
 		add.w	drown_origX(a0),d0			; add initial X-position
 		move.w	d0,obX(a0)				; set wobbled X-position
 
-		bsr.s	Drown_ShowNumber			; handle number bubbles
+		bsr.w	Drown_ShowNumber			; handle number bubbles
 
 		jsr	(SpeedToPos).l				; update bubble position
 		tst.b	obRender(a0)				; has bubble gone offscreen?
@@ -109,11 +109,12 @@ Drown_ChkWater:	; Routine 4
 		jmp	(DisplaySprite).l			; display bubble
 
 	.delete:
-		jmp	(DeleteObject).l			; delete bubble
+		DeleteObject
+        rts
 ; ===========================================================================
 
 Drown_Display:	; Routine 6, Routine $E
-		bsr.s	Drown_ShowNumber			; handle number bubbles
+		bsr.w	Drown_ShowNumber			; handle number bubbles
 
 		lea	(Ani_Drown).l,a1			; load animation scripts
 		jsr	(AnimateSprite).l			; (note: all bubble animations advance obRoutine)
@@ -121,7 +122,8 @@ Drown_Display:	; Routine 6, Routine $E
 ; ===========================================================================
 
 Drown_Delete:	; Routine 8, Routine $10
-		jmp	(DeleteObject).l			; delete object
+		DeleteObject
+        rts
 ; ===========================================================================
 
 Drown_AirLeft:	; Routine $C
@@ -143,7 +145,8 @@ Drown_AirLeft:	; Routine $C
 		jmp	(DisplaySprite).l			; display bubble
 
 	.delete:
-		jmp	(DeleteObject).l			; delete bubble
+		DeleteObject
+        rts
 ; ===========================================================================
 
 Drown_ShowNumber:

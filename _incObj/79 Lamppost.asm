@@ -28,7 +28,7 @@ Lamp_Main:	; Routine 0
 		move.b	#16/2,obActWid(a0)			; set sprite display width
 		move.w	#priority5,obPriority(a0)			; set sprite priority
 
-		respawn_entry.s	.fail
+		respawn_entry	jmp .fail
 		btst	#0,(a2)
 		bne.s	.red
 
@@ -60,7 +60,7 @@ Lamp_Blue:	; Routine 2
 		cmp.b	d2,d1					; is this a "new" lamppost? (bigger ID than last hit one)
 		blo.s	.chkhit					; if yes, branch
 
-		respawn_entry.s	.noEntry
+		respawn_entry	jmp .noEntry
 		bset	#0,(a2)
 .noEntry:
 
@@ -107,7 +107,7 @@ Lamp_Blue:	; Routine 2
 
 		bsr.w	Lamp_StoreInfo				; store all current relevant gameplay data
 
-		respawn_entry.s	.donothing
+		respawn_entry	jmp .donothing
 		bset	#0,(a2)
 
 	.donothing:
@@ -190,7 +190,6 @@ Lamp_LoadInfo:
 		subq.b	#1,(v_timesec).w			; roll back a second
 
 		move.b	(v_lamp_dle).w,(v_dle_routine).w	; routine counter for dynamic level event
-		move.b	(v_lamp_wtrrout).w,(v_wtr_routine).w	; routine counter for water
 		move.w	(v_lamp_limitbtm).w,(v_limitbtm2).w 	; lower y-boundary of level (actual)
 		move.w	(v_lamp_limitbtm).w,(v_limitbtm1).w 	; lower y-boundary of level (target)
 		move.w	(v_lamp_scrx).w,(v_screenposx).w 	; screen x-position
@@ -202,12 +201,12 @@ Lamp_LoadInfo:
 		move.w	(v_lamp_bg3scrx).w,(v_bg3screenposx).w	; bg3 x-position
 		move.w	(v_lamp_bg3scry).w,(v_bg3screenposy).w	; bg3 y-position
 
-		cmpi.b	#id_LZ,(v_zone).w			; is this Labyrinth Zone?
-		bne.s	.notlabyrinth				; if not, branch
+		tst.b	(f_water).w				; is this zone using water?
+		beq.s	.notwater				; if not, branch
 		move.w	(v_lamp_wtrpos).w,(v_waterpos2).w 	; water height
 		move.b	(v_lamp_wtrrout).w,(v_wtr_routine).w	; routine counter for water
 		move.b	(v_lamp_wtrstat).w,(f_wtr_state).w 	; water direction
-	.notlabyrinth:
+	.notwater:
 
 		; This sets the left level boundary to be just before the respawn position, if the last lamp ID
 		; had bit 7 set. However, not only is this not used anywhere in the game, it's also not possible

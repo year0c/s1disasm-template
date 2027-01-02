@@ -38,7 +38,9 @@ Hog_Main:	; Routine 0
 	if FixBugs
 		; Fix badnik invisibly falling forever if it doesn't have a floor beneath it
 		cmpi.w	#$7FF,obY(a0)				; has object fallen below max level height?
-		bhi.w	DeleteObject				; if yes, delete it
+		bls.s	.noDelete				; if not, skip deletion
+		DeleteObject					; if yes, delete it
+.noDelete:
 	endif
 		rts						; return (and do NOT display sprite yet)
 ; ===========================================================================
@@ -177,14 +179,19 @@ CBal_Animate:
 		move.w	(v_limitbtm2).w,d0			; get current lower level boundary
 		addi.w	#224,d0					; add screen height
 		cmp.w	obY(a0),d0				; has cannonball fallen off the level?
-		blo.w	DeleteObject				; if yes, delete it
-		bra.w	DisplaySprite				; otherwise, keep displaying sprite
+		bhs.s	.keepSprite				; if not, keep displaying sprite
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+.keepSprite:
+		bra.w	DisplaySprite				; keep displaying sprite
 	else
 		; Moved to prevent a display-and-delete bug.
 		bsr.w	DisplaySprite				; display cannonball sprite
 		move.w	(v_limitbtm2).w,d0			; get current lower level boundary
 		addi.w	#224,d0					; add screen height
 		cmp.w	obY(a0),d0				; has cannonball fallen off the level?
-		blo.w	DeleteObject				; if yes, delete it
+		bhs.s	.noDelete				; if not, skip deletion
+		DeleteObject					; if yes, delete it
+.noDelete:
 		rts						; return
 	endif

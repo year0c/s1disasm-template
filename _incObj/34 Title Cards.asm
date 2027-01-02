@@ -167,7 +167,8 @@ Card_ChangeArt:
 		jsr	(AddPLC).l				; load animal patterns for current zone
 
 	Card_Delete:
-		bra.w	DeleteObject				; delete title card object
+		DeleteObject				; delete title card object
+        rts
 ; ===========================================================================
 
 

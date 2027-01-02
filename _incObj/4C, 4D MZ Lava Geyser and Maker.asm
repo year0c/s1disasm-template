@@ -56,9 +56,9 @@ GMake_Wait:	; Routine 2
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
-		rts
+		rts						; return
 ; ===========================================================================
 
 GMake_MakeLava:	; Routine 6
@@ -77,33 +77,33 @@ GMake_MakeLava:	; Routine 6
 		tst.b	obSubtype(a0)				; is object type 00 (geyser) ?
 		beq.s	.shootUpPushBlock			; if yes, branch
 		move.b	#4,obAnim(a0)				; for lavafall, set to animation ".blank" instead
-		bra.s	GMake_Display
+		bra.w	GMake_Display
 ; ---------------------------------------------------------------------------
 
 	.shootUpPushBlock:
 		movea.l	gmake_parent(a0),a1			; get parent pushable block object address
 		bset	#status_in_air_bit,obStatus(a1)		; set flag in block to get shot up with geyser
 		move.w	#-$580,obVelY(a1)			; shoot block up
-		bra.s	GMake_Display
+		bra.w	GMake_Display
 ; ===========================================================================
 
 GMake_ChkType:	; Routine 4
 		tst.b	obSubtype(a0)				; is object type 00 (geyser)?
-		beq.s	GMake_Display				; if yes, branch
+		beq.w	GMake_Display				; if yes, branch
 		addq.b	#2,obRoutine(a0)			; for object type 01 (lavafall), advance to GMake_MakeLava
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
-		rts
+		rts						; return
 ; ===========================================================================
 
 GMake_Display:	; Routine 8
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
 		lea	(Ani_Geyser).l,a1			; advance animation
 		bsr.w	AnimateSprite				; (for geyser, this will advance obRoutine after bubbling animation has finished)
@@ -115,11 +115,14 @@ GMake_Delete:	; Routine $A
 		move.b	#0,obAnim(a0)				; set to ".bubble1" animation (advances animation)
 		move.b	#2,obRoutine(a0)			; set to GMake_Wait
 		tst.b	obSubtype(a0)				; is this a lava geyser?
-		beq.w	DeleteObject				; if yes, delete maker
+		bne.s	.keepMaker				; if not, keep lavafall maker alive
+		DeleteObject					; if yes, delete maker
+		rts						; end the object routine
+.keepMaker:
 	if FixBugs
 		; Deletion has been changed to eliminate potential
 		; double-delete and display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	endif
 		rts						; keep lavafall maker alive indefinitely
 
@@ -235,9 +238,11 @@ Geyser_Main:	; Routine 0
 Geyser_Action:	; Routine 2
 		moveq	#0,d0
 		move.b	obSubtype(a0),d0
-		add.w	d0,d0
-		move.w	Geyser_Types(pc,d0.w),d1
-		jsr	Geyser_Types(pc,d1.w)
+		add.w	d0,d0					; double for word-based indexing
+		lea	Geyser_Types(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this subtype
+		adda.w	d1,a1					; table base + offset = routine
+		jsr	(a1)
 
 		bsr.w	SpeedToPos				; update position
 
@@ -245,7 +250,7 @@ Geyser_Action:	; Routine 2
 		bsr.w	AnimateSprite
 
 Geyser_ChkDel:
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; delete if offscreen (returns from the routine if so)
 	if FixBugs
 		; Moved to prevent a delete-and-display bug.
 		bra.w	DisplaySprite
@@ -326,4 +331,5 @@ Geyser_BigLavaWall: ; Routine 4
 ; ===========================================================================
 
 Geyser_Delete:	; Routine 6
-		bra.w	DeleteObject
+        DeleteObject
+        rts

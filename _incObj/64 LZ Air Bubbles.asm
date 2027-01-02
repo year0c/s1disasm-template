@@ -119,11 +119,13 @@ Bub_ChkWater:	; Routine 4
 .display:
 		bsr.w	SpeedToPos				; update bubble's position
 		tst.b	obRender(a0)				; has bubble gone offscreen?
-		bpl.s	.delete					; if yes, delete it
-		jmp	(DisplaySprite).l			; display bubble
+		bmi.w	.onscreen				; if no, branch to display it
+		DeleteObject					; delete bubble
+		rts						; return
+; ---------------------------------------------------------------------------
 
-	.delete:
-		jmp	(DeleteObject).l			; delete bubble
+	.onscreen:
+		jmp	(DisplaySprite).l			; display bubble
 ; ===========================================================================
 
 Bub_Bursting:	; Routine 6
@@ -131,15 +133,18 @@ Bub_Bursting:	; Routine 6
 		jsr	(AnimateSprite).l			; (i.e. advance to Bub_BurstDelete)
 
 		tst.b	obRender(a0)				; has bubble gone offscreen?
-		bpl.s	.delete					; if yes, delete it
-		jmp	(DisplaySprite).l			; display bubble
+		bmi.w	.onscreen				; if no, branch to display it
+		DeleteObject					; delete bubble
+		rts						; return
+; ---------------------------------------------------------------------------
 
-	.delete:
-		jmp	(DeleteObject).l			; delete bubble
+	.onscreen:
+		jmp	(DisplaySprite).l			; display bubble
 ; ===========================================================================
 
 Bub_BurstDelete: ; Routine 8
-		bra.w	DeleteObject				; delete bubble
+		DeleteObject					; delete bubble
+		rts						; return
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -236,7 +241,7 @@ Bub_BubbleMaker: ; Routine $A
 		jsr	(AnimateSprite).l			; animate bubble maker
 
 .display:
-		out_of_range.w	DeleteObject			; has bubble maker gone offscreen? if yes, delete it
+		out_of_range	DeleteObject			; has bubble maker gone offscreen? if yes, delete it
 		move.w	(v_waterpos1).w,d0			; get current water height including sway
 		cmp.w	obY(a0),d0				; is bubble maker underwater?
 		blo.w	DisplaySprite				; if yes, display it

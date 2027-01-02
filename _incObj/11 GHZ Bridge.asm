@@ -347,7 +347,7 @@ Bri_Data_Align:	; Values used to align logs to the left & right of the one being
 ; ===========================================================================
 
 Bri_ChkDel:
-		out_of_range_with_y_check.s	.deleteBridge,obX(a0),bridge_origY(a0)
+		out_of_range_with_y_check	jmp .deleteBridge,obX(a0),bridge_origY(a0)
 	if FixBugs
 		; This has been moved to prevent a display-after-free bug.
 		bra.w	DisplaySprite				; display main bridge object
@@ -361,7 +361,7 @@ Bri_ChkDel:
 		lea	bridge_children(a0),a2			; load child log object index array (includes main parent log itself, too)
 		move.b	(a2)+,d2				; get number of child objects
 		subq.b	#1,d2					; decrement for dbf
-		bcs.s	.deleteParentLog			; if it underflowed, bridge only contained 1 log (parent)
+		bcs.w	.deleteParentLog			; if it underflowed, bridge only contained 1 log (parent)
 
 	.loopDeleteLogs:
 		moveq	#0,d0					; clear d0
@@ -370,17 +370,17 @@ Bri_ChkDel:
 		addi.l	#v_objspace&$FFFFFF,d0			; add base object RAM offset
 		movea.l	d0,a1					; move result to a1 as input for DeleteChild
 		cmp.w	a0,d0					; is current object the main parent log?
-		beq.s	.next					; if yes, postpone deletion
-		bsr.w	DeleteChild				; delete child log object
+		beq.w	.next					; if yes, postpone deletion
+		DeleteChild					; delete child log object
 	.next:	dbf	d2,.loopDeleteLogs			; repeat for bridge length
 
 	.deleteParentLog:
-		bsr.w	DeleteObject				; finally, delete main parent log itself
+		DeleteObject					; finally, delete main parent log itself
 		rts						; return
 ; ===========================================================================
 
 Bri_Delete:	; Routine 6/8 (unused?)
-		bsr.w	DeleteObject				; delete object
+		DeleteObject				; delete object
 		rts						; return
 ; ===========================================================================
 

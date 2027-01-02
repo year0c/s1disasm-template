@@ -181,7 +181,7 @@ CStom_Ceiling:	; Routine 6
 	endif
 
 CStom_ChkDel:
-		out_of_range.w	DeleteObject			; has object gone out of range? if yes, delete it
+		out_of_range    DeleteObject			; has object gone out of range? if yes, delete it
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject on
 		; the same frame or else cause a null-pointer dereference.

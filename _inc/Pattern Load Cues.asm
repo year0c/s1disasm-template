@@ -120,6 +120,7 @@ PLC_GHZ:	plcheader
 		plcm	KosPM_Spikes,	ArtTile_Spikes			; spikes
 		plcm	KosPM_HSpring,	ArtTile_Spring_Horizontal	; horizontal spring
 		plcm	KosPM_VSpring,	ArtTile_Spring_Vertical		; vertical spring
+		plcm	KosPM_WaterSurface,	ArtTile_Water_Surface	; water surface
 PLC_GHZ_end:
 
 PLC_GHZ2:	plcheader
@@ -138,8 +139,7 @@ PLC_LZ:		plcheader
 		plcm	KosPM_LZ,		ArtTile_Level			; LZ main patterns
 		plcm	KosPM_LzBlock1,	ArtTile_LZ_Block_1		; block
 		plcm	KosPM_LzBlock2,	ArtTile_LZ_Block_2		; blocks
-		plcm	KosPM_Splash,	ArtTile_LZ_Splash		; waterfalls and splash
-		plcm	KosPM_Water,	ArtTile_LZ_Water_Surface	; water surface
+		plcm	KosPM_WaterSurface,	ArtTile_Water_Surface	; water surface
 		plcm	KosPM_LzSpikeBall, ArtTile_LZ_Spikeball_Chain	; spiked ball
 		plcm	KosPM_FlapDoor,	ArtTile_LZ_Flapping_Door	; flapping door
 		plcm	KosPM_Bubbles,	ArtTile_LZ_Bubbles		; bubbles and numbers

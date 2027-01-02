@@ -68,7 +68,7 @@ Flame_Animate:
 		move.b	#col_24x48|col_hurt,obColType(a0)	; make flamethrower harmless
 
 	.display:
-		out_of_range.w	DeleteObject			; has object gone out of range? if yes, delete it
+		out_of_range DeleteObject			; has object gone out of range? if yes, delete it (returns from the routine)
 		bra.w	DisplaySprite				; display flamethrower sprite
 
 ; ===========================================================================

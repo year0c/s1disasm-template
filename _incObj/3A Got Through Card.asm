@@ -272,8 +272,10 @@ Got_SBZ2_MoveOut: ; Routine $E
 ; Got_SBZ2:
 Got_SBZ2_StartCutscene:
 		cmpi.b	#4,obFrame(a0)				; is this the ring bonus element? (use ring bonus to control cutscene)
-		bne.w	DeleteObject				; if not, delete card element immediately
-
+		beq.s	.startCutscene				; if yes, start the cutscene
+		DeleteObject					; if not, delete card element immediately
+		rts						; end the object routine
+.startCutscene:
 		addq.b	#2,obRoutine(a0)			; set to Got_SBZ2_Boundary
 		clr.b	(f_lockctrl).w				; unlock controls
 		clr.b	(v_player+victorypose).w		; clear victory pose flag
@@ -285,7 +287,10 @@ Got_SBZ2_StartCutscene:
 Got_SBZ2_Boundary: ; Routine $10
 		addq.w	#2,(v_limitright2).w			; move right screen boundary 2px ahead
 		cmpi.w	#boss_sbz2_x+$B0,(v_limitright2).w	; has right boundary reached target position? ($2100)
-		beq.w	DeleteObject				; if yes, stop moving boundary, delete ring bonus object
+		bne.s	.keepBoundary				; if not, keep advancing boundary but don't display sprite
+		DeleteObject					; if yes, stop moving boundary, delete ring bonus object
+		rts						; end the object routine
+.keepBoundary:
 		rts						; otherwise, keep advancing boundary but don't display sprite
 ; ===========================================================================
 

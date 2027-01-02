@@ -108,7 +108,7 @@ MBlock_StandOn:	; Routine 4
 
 ; MBlock_ChkDel:
 MBlock_DisplayOrDelete:
-		out_of_range.w	DeleteObject,mblock_origX(a0)	; has platform gone out of range? if yes, delete it
+		out_of_range    DeleteObject,mblock_origX(a0)	; has platform gone out of range? if yes, delete it
 		bra.w	DisplaySprite				; display platform sprite
 
 ; ===========================================================================
@@ -231,7 +231,7 @@ MBlock_SecretLZ1Raft:
 		; See the notes for the fix in MBlock_StandOn.
 		addq.l	#4,sp					; skip returning to MBlock_Platform to disable platform interaction and sprite rendering
 
-		out_of_range.w	DeleteObject,mblock_origX(a0)	; has invisible platform object gone out of range? if yes, delete it
+		out_of_range    DeleteObject,mblock_origX(a0)	; has invisible platform object gone out of range? if yes, delete it
 		rts						; return and exit object 52 as a whole
 ; ===========================================================================
 

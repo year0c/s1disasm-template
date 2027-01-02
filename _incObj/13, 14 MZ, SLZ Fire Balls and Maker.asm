@@ -12,7 +12,7 @@ LavaMaker:
 	if FixBugs
 		; This had to be changed because LBall_ChkDel has
 		; been adjusted to fix display-and-delete bugs.
-		out_of_range.w	DeleteObject
+		out_of_range    DeleteObject
 		rts
 	else
 		bra.w	LBall_ChkDel
@@ -135,15 +135,17 @@ LBall_Action:	; Routine 2
 		moveq	#0,d0					; clear d0
 		move.b	obSubtype(a0),d0			; get lavaball subtype (0-8)
 		add.w	d0,d0					; double for word-based indexing
-		move.w	LBall_TypeIndex(pc,d0.w),d1		; find entry in jump table
-		jsr	LBall_TypeIndex(pc,d1.w)		; execute lava ball behavior, then return here
+		lea	LBall_TypeIndex(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this subtype
+		adda.w	d1,a1					; table base + offset = target routine
+		jsr	(a1)					; execute lava ball behavior, then return here
 
 		bsr.w	SpeedToPos				; update lava ball position
 		lea	(Ani_Fire).l,a1				; load animation script
 		bsr.w	AnimateSprite				; (wall-collided balls advance obRoutine to LBall_Delete)
 
 LBall_ChkDel:
-		out_of_range.w	DeleteObject			; has lava ball gone out of range? if yes, delete it
+		out_of_range    DeleteObject			; has lava ball gone out of range? if yes, delete it (returns from the routine)
 	if FixBugs
 		bra.w	DisplaySprite				; display lava ball
 	else
@@ -184,7 +186,7 @@ LBall_RiseAndFall:
 LBall_Up:
 		bset	#status_yflip_bit,obStatus(a0)		; set Y-flip flag (face up)
 
-		bsr.w	ObjHitCeiling				; get distance to ceiling
+		jsr	(ObjHitCeiling).l				; get distance to ceiling
 		tst.w	d1					; has ball hit the ceiling?
 		bpl.s	.return					; if not, branch
 		move.b	#8,obSubtype(a0)			; set to LBall_DoNothing (stop moving)
@@ -199,7 +201,7 @@ LBall_Up:
 LBall_Down:
 		bclr	#status_yflip_bit,obStatus(a0)		; clear Y-flip flag (face down)
 
-		bsr.w	ObjFloorDist				; get distance to floor
+		jsr	(ObjFloorDist).l				; get distance to floor
 		tst.w	d1					; has ball hit the floor?
 		bpl.s	.return					; if not, branch
 		move.b	#8,obSubtype(a0)			; set to LBall_DoNothing (stop moving)
@@ -215,7 +217,7 @@ LBall_Left:
 		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (face left)
 
 		moveq	#-8,d3					; check 8px ahead to the left
-		bsr.w	ObjHitWallLeft				; get distance to wall
+		jsr	(ObjHitWallLeft).l				; get distance to wall
 		tst.w	d1					; has ball hit the wall?
 		bpl.s	.return					; if not, branch
 		move.b	#8,obSubtype(a0)			; set to LBall_DoNothing (stop moving)
@@ -231,7 +233,7 @@ LBall_Right:
 		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (face right)
 
 		moveq	#8,d3					; check 8px ahead to the right
-		bsr.w	ObjHitWallRight				; get distance to wall
+		jsr	(ObjHitWallRight).l				; get distance to wall
 		tst.w	d1					; has ball hit the wall?
 		bpl.s	.return					; if not, branch
 		move.b	#8,obSubtype(a0)			; set to LBall_DoNothing (stop moving)
@@ -248,7 +250,8 @@ LBall_DoNothing:
 ; ===========================================================================
 
 LBall_Delete:	; Routine 4
-		bra.w	DeleteObject				; delete lava ball
+		DeleteObject				; delete lava ball
+        rts
 
 ; ===========================================================================
 

@@ -18,7 +18,7 @@ id_SonicPlayer:		objptr	SonicPlayer		; 01
 id_InvStarsItem:	objptr	InvStarsItem		; 02
 id_PathSwapper:		objptr	PathSwapper		; 03
 id_SpinTrigger:		objptr	SpinTrigger		; 04
-id_Obj05:		objptr	NullObject		; 05
+id_SpinDust:		objptr	SpinDust		; 05
 id_Obj06:		objptr	NullObject		; 06
 id_Obj07:		objptr	NullObject		; 07
 id_Splash:		objptr	Splash			; 08
@@ -160,5 +160,6 @@ id_TryChaos:		objptr	TryChaos		; 8C
 NullObject:
 	if FixBugs
 		; It would be safer to have this instruction here, otherwise it would just fall through to ObjectFall
-		jmp	(DeleteObject).l
+		DeleteObject					; delete the current object inline
+		rts						; end the object routine
 	endif

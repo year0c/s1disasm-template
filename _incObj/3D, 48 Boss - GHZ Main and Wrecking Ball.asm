@@ -315,7 +315,8 @@ BGHZ_ShipDel:
 		; deleted.
 		addq.l	#4,sp
 	endif
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BGHZ_FaceMain:	; Routine 4
@@ -370,7 +371,8 @@ BGHZ_FaceMain:	; Routine 4
 ; ===========================================================================
 
 BGHZ_FaceDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BGHZ_FlameMain:	; Routine 6
@@ -395,7 +397,8 @@ BGHZ_FlameDisp:
 ; ===========================================================================
 
 BGHZ_FlameDel:
-		jmp	(DeleteObject).l
+		DeleteObject
+        rts
 ; ===========================================================================
 
 BGHZ_Display:

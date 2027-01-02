@@ -523,6 +523,99 @@
                     }
                 },
                 {
+                    "name": "Water Splash",
+                    "format": "Sonic 1.js",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artunc/Water Splash.unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "extra": [],
+                        "paletteLine": 0
+                    },
+                    "mappings": {
+                        "path": "../_maps/Water Splash.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "../_maps/Water Splash - Dynamic Gfx Script.asm",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true,
+                        "format": "object"
+                    },
+                    "expanded": true
+                },
+                {
+                    "name": "Water Surface",
+                    "format": "Sonic 1.js",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artkospm/Water Surface.kospm",
+                        "compression": "KosinskiPlus-M",
+                        "offset": 0,
+                        "extra": [],
+                        "paletteLine": 0
+                    },
+                    "mappings": {
+                        "path": "../_maps/Water Surface.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": false,
+                        "path": "../",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true,
+                        "format": "object"
+                    },
+                    "expanded": true
+                },
+                {
+                    "name": "SpinDust",
+                    "format": "Sonic 1.js",
+                    "palettes": [
+                        {
+                            "path": "../palette/Sonic.bin",
+                            "length": 1
+                        }
+                    ],
+                    "art": {
+                        "path": "../artunc/SpinDust.unc",
+                        "compression": "Uncompressed",
+                        "offset": 0,
+                        "extra": [],
+                        "paletteLine": 0
+                    },
+                    "mappings": {
+                        "path": "../_maps/SpinDust.asm",
+                        "label": ""
+                    },
+                    "dplcs": {
+                        "enabled": true,
+                        "path": "../_maps/SpinDust - Dynamic Gfx Script.asm",
+                        "label": ""
+                    },
+                    "config": {
+                        "mapMacros": true,
+                        "format": "object"
+                    },
+                    "expanded": true
+                },
+                {
                     "name": "Shield/Invincibility",
                     "children": [
                         {
@@ -1378,7 +1471,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -1843,7 +1936,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -2184,7 +2277,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {
@@ -2537,7 +2630,7 @@
                     ],
                     "art": {
                         "path": "../artkospm/LZ Water & Splashes.kospm",
-                        "compression": "Nemesis",
+                        "compression": "KosinskiPlus-M",
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -2652,7 +2745,7 @@
                 }
             ],
             "isDirectory": true,
-            "expanded": false,
+            "expanded": true,
             "config": {}
         },
         {

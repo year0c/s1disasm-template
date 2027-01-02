@@ -30,7 +30,7 @@ FixBugs = 1
 ;	| If 1, enables various bugfixes across the game and sound driver
 ;	|       (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
 
-CheatsEnabled = 0
+CheatsEnabled = 1
 ;	| If 1, all in-game cheats (Level Select, Debug Mode, Slow-Motion, Japanese Credits)
 ;	|       will be enabled by default, without requiring any title screen button inputs
 
@@ -585,15 +585,14 @@ VBlank_Lag:
 		bne.w	VBlank_Music				; if not, just update sound driver and resume operation
 
 .isLevel:
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.w	VBlank_Music				; if not, just update sound driver and resume operation
+		tst.b	(f_water).w				; does this level have water?
+		beq.w	VBlank_Music				; if not, just update sound driver and resume operation
 
-		; --- A lag frame has occurred while in Labyrinth Zone ---
+		; --- A lag frame has occurred in a level with water ---
 
 		move.w	(vdp_control_port).l,d0			; clear write-pending flag in VDP (prevents issues if 68k was reset while writing a command to VDP)
 
 		; Same as in the opening block of the VBlank routine, this time during a lag frame.
-		; This only happens if the level is LZ (note, Sonic 2/3/&K would change this so it runs in any level).
 		btst	#6,(v_megadrive).w			; is Mega Drive PAL?
 		beq.s	.paletteTransfer			; if not, branch
 		move.w	#$700,d0				; set to waste a bunch of cycles
@@ -2341,14 +2340,20 @@ Level_ClrRam:
 		move.w	#vreg_hintrate|223,(v_hblank_hreg).w	; set palette change position (for water)
 		move.w	(v_hblank_hreg).w,(a6)			; write to VDP
 
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_LoadPal				; if not, branch
-		move.w	#vreg_mode1|%010100,(a6)		; enable horizontal interrupts (HBlank)
-		moveq	#0,d0					; clear d0
-		move.b	(v_act).w,d0				; get current LZ act
-		add.w	d0,d0					; double for word-based indexing
-		lea	(WaterHeight).l,a1			; load water height array
-		move.w	(a1,d0.w),d0				; get water height entries for current LZ act
+		moveq	#0,d0
+		move.b	(v_zone).w,d0			; get current zone ID
+		lsl.w	#3,d0				; 4 words per zone = 8 bytes
+		moveq	#0,d1
+		move.b	(v_act).w,d1			; get current act
+		add.w	d1,d1				; 2 bytes per act
+		add.w	d1,d0				; combined byte offset
+		lea	(WaterHeight).l,a1		; load water height table
+		move.w	(a1,d0.w),d0			; get starting height for this zone and act
+		cmpi.w	#$FFFF,d0			; does this act have water?
+		beq.s	Level_LoadPal			; if not, skip water setup
+
+Level_SetWater:
+		move.w	#vreg_mode1|%010100,(a6)		; enable horizontal interrupts (HBlank) for the water palette
 		move.w	d0,(v_waterpos1).w			; set water height (actual)
 		move.w	d0,(v_waterpos2).w			; set water height (ignoring surface sway)
 		move.w	d0,(v_waterpos3).w			; set water height (target)
@@ -2360,17 +2365,18 @@ Level_LoadPal:
 		move.w	#30,(v_air).w				; set Sonic's air timer to 30 seconds
 		enable_ints					; enable interrupts
 
-		moveq	#palid_Sonic,d0				; load Sonic's palette...
-		bsr.w	PalLoad					; ...directly to active palette (for title cards)
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_GetBgm				; if not, branch
-		moveq	#palid_LZSonWater,d0			; palette number $F (LZ)
-		cmpi.b	#act4,(v_act).w				; check if on act 4 (for SBZ3/LZ4)?
-		bne.s	Level_WaterPal				; if not, branch
-		moveq	#palid_SBZ3SonWat,d0			; palette number $10 (SBZ3)
-
+		moveq	#palid_Sonic,d0
+		bsr.w	PalLoad
+		tst.b	(f_water).w				; does this level have water?
+		beq.s	Level_GetBgm				; if not, branch
+		moveq	#palid_LZSonWater,d0			; default underwater Sonic palette
+		cmpi.b	#id_LZ,(v_zone).w
+		bne.s	Level_WaterPal
+		cmpi.b	#act4,(v_act).w
+		bne.s	Level_WaterPal
+		moveq	#palid_SBZ3SonWat,d0
 Level_WaterPal:
-		bsr.w	PalLoad_Fade_Water			; load underwater palette
+		bsr.w	PalLoad_Fade_Water
 		tst.b	(v_lastlamp).w				; are we respawning from a checkpoint?
 		beq.s	Level_GetBgm				; if not, branch
 		move.b	(v_lamp_wtrstat).w,(f_wtr_state).w	; restore water state from checkpoint
@@ -2453,7 +2459,7 @@ Level_SkipTtlCard:
 		bsr.w	LoadTilesFromStart			; fully draw the foreground and background once before fade-in
 		jsr	(ConvertCollisionArray).l		; call a routine that immediately returns (this is a disabled development function)
 		bsr.w	ColIndexLoad				; set collision index for current zone
-		bsr.w	LZWaterFeatures				; initialize water features if zone is LZ
+		bsr.w	WaterFeatures				; initialize water features if zone is LZ
 
 		move.b	#id_SonicPlayer,(v_player).w		; load Sonic object
 
@@ -2472,8 +2478,8 @@ Level_ChkWater:
 		move.w	#0,(v_jpadhold2).w			; clear button input states for Sonic player object
 		move.w	#0,(v_jpadhold1).w			; clear actual button input states for controller 1
 
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_LoadObj				; if not, branch
+		tst.b	(f_water).w				; does this level have water?
+		beq.s	Level_LoadObj				; if not, branch
 		move.b	#id_WaterSurface,(v_watersurface1).w	; load water surface object A
 		move.w	#$60,(v_watersurface1+obX).w		; set base X-position for surface A
 		move.b	#id_WaterSurface,(v_watersurface2).w	; load water surface object B
@@ -2539,11 +2545,13 @@ Level_Demo:
 		move.w	#510,(v_generictimer).w			; run this specific demo for 0.5 seconds less
 
 Level_ChkWaterPal:
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ/SBZ3?
-		bne.s	Level_Delay				; if not, branch
-		moveq	#palid_LZWater,d0			; palette $B (LZ underwater)
-		cmpi.b	#act4,(v_act).w				; check if on act 4 (for SBZ3/LZ4)
-		bne.s	Level_WtrNotSbz				; if not, branch
+		tst.b	(f_water).w				; does this level have water?
+		beq.s	Level_Delay				; if not, branch
+		moveq	#palid_LZWater,d0			; default underwater palette $B
+		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
+		bne.s	Level_WtrNotSbz				; if not, use the default underwater palette
+		cmpi.b	#act4,(v_act).w				; check if on act 4 (SBZ3, which uses the LZ zone ID)
+		bne.s	Level_WtrNotSbz				; if not, keep the LZ palette
 		moveq	#palid_SBZ3Water,d0			; palette $D (SBZ3 underwater)
 
 Level_WtrNotSbz:
@@ -2590,7 +2598,7 @@ Level_MainLoop:
 		addq.w	#1,(v_framecount).w			; add 1 to level timer
 
 		bsr.w	MoveSonicInDemo				; simulate controls in demos (immediately returns outside demos)
-		bsr.w	LZWaterFeatures				; apply water features if in Labyrinth Zone
+		bsr.w	WaterFeatures				; apply water features if in Labyrinth Zone
 		jsr	(ExecuteObjects).l			; execute all objects in object RAM
 
 	if FixBugs
@@ -2680,7 +2688,7 @@ Level_FDLoop_NoDim:
 
 ; ===========================================================================
 ; >>> Misc level logic for specific circumstances
-	include	"_inc/LZWaterFeatures.asm"
+	include	"_inc/WaterFeatures.asm"
 	include	"_inc/MoveSonicInDemo.asm"
 
 
@@ -3826,7 +3834,6 @@ Map_PRock:	include	"_maps/Purple Rock.asm"
 		include	"_inc/Object Pointers.asm" ; includes Obj_Index
 		include	"_incObj/sub ObjectFall & SpeedToPos.asm"
 		include	"_incObj/sub DisplaySprite.asm"
-		include	"_incObj/sub DeleteObject.asm"
 		include	"_inc/BuildSprites.asm"
 		include	"_incObj/sub ChkObjectVisible.asm"
 		include	"_inc/ObjPosLoad.asm"
@@ -3902,8 +3909,6 @@ Map_Invincibility:	include	"_maps/Invincibility Stars.asm"
 		include	"_anim/Special Stage Entry (Unused).asm"
 Map_Vanish:	include	"_maps/Special Stage Entry (Unused).asm"
 Map_PathSwapper: include "_maps/Collision Switcher.asm"
-		include	"_anim/Water Splash.asm"
-Map_Splash:	include	"_maps/Water Splash.asm"
 
 
 ; ===========================================================================
@@ -4064,7 +4069,7 @@ SonicDynPLC:	include	"_maps/Sonic - Dynamic Gfx Script.asm"
 
 Art_Sonic:	binclude	"artunc/Sonic.unc"
 		even
-
+        
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
@@ -4170,10 +4175,6 @@ KosPM_GhzWall2:	binclude	"artkospm/GHZ Edge Wall.kospm"
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - LZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_Water:	binclude	"artkospm/LZ Water Surface.kospm"
-		even
-KosPM_Splash:	binclude	"artkospm/LZ Water & Splashes.kospm"
-		even
 KosPM_LzSpikeBall:binclude	"artkospm/LZ Spiked Ball & Chain.kospm"
 		even
 KosPM_FlapDoor:	binclude	"artkospm/LZ Flapping Door.kospm"

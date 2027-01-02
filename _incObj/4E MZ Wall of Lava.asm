@@ -106,7 +106,7 @@ LWall_Solid:	; Routine 2
 	if FixBugs
 		tst.b	lwall_flag(a0)				; is lava wall already moving?
 		bne.s	.show					; if yes, don't delete it
-		out_of_range.s	.startDelete			; is lava wall offscreen? if yes, branch to delete it
+		out_of_range jmp .startDelete			; is lava wall offscreen? if yes, jump to delete it
 	.show:	bra.w	DisplaySprite				; display lava wall sprite
 	else
 		; Objects shouldn't call DisplaySprite and DeleteObject on
@@ -114,14 +114,14 @@ LWall_Solid:	; Routine 2
 		bsr.w	DisplaySprite				; display lava wall sprite
 		tst.b	lwall_flag(a0)				; is lava wall already moving?
 		bne.s	.show					; if yes, don't delete it
-		out_of_range.s	.startDelete			; is lava wall offscreen? if yes, branch to delete it
+		out_of_range jmp .startDelete			; is lava wall offscreen? if yes, jump to delete it
 	.show:	rts						; return
 	endif
 ; ---------------------------------------------------------------------------
 
 .startDelete:
-		respawn_entry.s	.delete
-		bclr	#7,(a2)
+		respawn_entry	jmp .delete
+		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
 
 	.delete:
 		move.b	#8,obRoutine(a0)			; set to LWall_Delete
@@ -139,4 +139,5 @@ LWall_BackChild: ; Routine 6
 ; ===========================================================================
 
 LWall_Delete:	; Routine 8
-		bra.w	DeleteObject				; delete lava wall object
+		DeleteObject				; delete lava wall object
+        rts

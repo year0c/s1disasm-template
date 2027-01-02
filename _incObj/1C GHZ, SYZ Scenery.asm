@@ -19,7 +19,8 @@ Scen_Main:	; Routine 0
 		moveq	#0,d0					; clear d0 for word-addressing
 		move.b	obSubtype(a0),d0			; get subtype of scenery object
 		mulu.w	#$A,d0					; multiply by $A (size per Scen_Values entry)
-		lea	Scen_Values(pc,d0.w),a1			; load setup values for specified subtype
+		lea	Scen_Values(pc),a1		; load base address of setup values table
+		adda.w	d0,a1				; add index to get setup values for specified subtype
 		move.l	(a1)+,obMap(a0)				; load mappings address
 		move.w	(a1)+,obGfx(a0)				; load art tile and palette line
 		ori.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
@@ -32,7 +33,7 @@ Scen_Main:	; Routine 0
 ; ---------------------------------------------------------------------------
 
 Scen_ChkDel:	; Routine 2
-		out_of_range.w	DeleteObject			; delete object if it has gone offscreen
+		out_of_range DeleteObject			; delete object if it has gone offscreen (returns from the routine if so)
 		bra.w	DisplaySprite				; otherwise, keep displaying it
 ;
 ; ===========================================================================

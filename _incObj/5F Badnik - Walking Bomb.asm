@@ -45,7 +45,7 @@ Bom_Action:	; Routine 2
 		jsr	Bom_ActIndex(pc,d1.w)
 
 		lea	(Ani_Bomb).l,a1
-		bsr.w	AnimateSprite
+		jsr	(AnimateSprite).l
 		bra.w	RememberState
 ; ===========================================================================
 Bom_ActIndex:	dc.w Bom_Action_Waiting-Bom_ActIndex		; 0
@@ -154,7 +154,7 @@ Bom_Fuse:	; Routine 4
 		bsr.s	Bom_BurnFuseAndExplode			; advance fuse and spawn shrapnel once expired
 
 		lea	(Ani_Bomb).l,a1				; load animation script
-		bsr.w	AnimateSprite				; animate fuse
+		jsr	(AnimateSprite).l				; animate fuse
 		bra.w	RememberState				; display or delete fuse
 
 ; ---------------------------------------------------------------------------
@@ -213,10 +213,13 @@ Bom_Shrapnel:	; Routine 6
 		addi.w	#$18,obVelY(a0)				; make shrapnel fall faster
 
 		lea	(Ani_Bomb).l,a1				; load animation script
-		bsr.w	AnimateSprite				; animate shrapnel
+		jsr	(AnimateSprite).l				; animate shrapnel
 
 		tst.b	obRender(a0)				; has shrapnel gone offscreen?
-		bpl.w	DeleteObject				; if yes, delete it
+		bmi.s	.keepShrapnel				; if not, keep displaying shrapnel
+		DeleteObject					; if yes, delete it
+		rts						; end the object routine
+.keepShrapnel:
 		bra.w	DisplaySprite				; otherwise, display shrapnel
 ; ===========================================================================
 

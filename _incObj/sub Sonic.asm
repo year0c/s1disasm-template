@@ -43,6 +43,7 @@ Sonic_Main:	; Routine 0
 		move.w	#sonic_maxspeed,(v_sonspeedmax).w		; set Sonic's top speed
 		move.w	#sonic_acceleration,(v_sonspeedacc).w	; set Sonic's acceleration
 		move.w	#sonic_deceleration,(v_sonspeeddec).w	; set Sonic's deceleration
+		move.b	#id_SpinDust,(v_dustobj).w		; prepare Spin Dash dust object
 ; ---------------------------------------------------------------------------
 
 ; Obj01_Control:
@@ -240,8 +241,8 @@ Sonic_RecordPosition:
 ; ---------------------------------------------------------------------------
 
 Sonic_Water:
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		beq.s	.islabyrinth				; if yes, branch
+		tst.b	(f_water).w				; does this level have water?
+		bne.s	.haswater				; if yes, branch
 
 ; locret_12D80:
 .return:
@@ -249,7 +250,7 @@ Sonic_Water:
 ; ===========================================================================
 
 ; Obj01_InWater:
-.islabyrinth:
+.haswater:
 		move.w	(v_waterpos1).w,d0			; get current water height
 		cmp.w	obY(a0),d0				; is Sonic above the water?
 		bge.s	.abovewater				; if yes, branch
@@ -301,6 +302,7 @@ Sonic_Water:
 		asl.w	obVelY(a0)				; double Y-speed while exiting water
 		beq.w	.return					; if Sonic's new Y-speed is 0, don't load splash object
 		move.b	#id_Splash,(v_splash).w			; load splash object
+		clr.b	(v_splash+obRoutine).w			; always start at Spla_Main
 		cmpi.w	#-$1000,obVelY(a0)			; is Sonic's new upwards speed too fast for collision detection to handle? (red springs probably cause this)
 		bgt.s	.belowmaxspeed				; if not, branch
 		move.w	#-$1000,obVelY(a0)			; set maximum speed on leaving water
@@ -2407,3 +2409,5 @@ Sonic_LoadGfx:
 		rts						; return
 ; End of function Sonic_LoadGfx
 ; ===========================================================================
+
+	include	"_incObj/05 SpinDust.asm"

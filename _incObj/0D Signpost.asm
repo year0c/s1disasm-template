@@ -6,18 +6,20 @@
 Signpost:
 		moveq	#0,d0
 		move.b	obRoutine(a0),d0
-		move.w	Sign_Index(pc,d0.w),d1
-		jsr	Sign_Index(pc,d1.w)
+		lea	Sign_Index(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this routine
+		adda.w	d1,a1					; table base + offset = routine
+		jsr	(a1)
 		lea	(Ani_Sign).l,a1
 		bsr.w	AnimateSprite
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject in
 		; the same frame or else cause a null-pointer dereference.
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; deletes and returns if off-screen, otherwise falls through
 		bra.w	DisplaySprite
 	else
 		bsr.w	DisplaySprite
-		out_of_range.w	DeleteObject
+		out_of_range DeleteObject			; deletes and returns if off-screen, otherwise falls through
 		rts
 	endif
 ; ===========================================================================

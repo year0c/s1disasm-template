@@ -9,10 +9,11 @@ Prison:
         move.w  Pri_Index(pc,d0.w),d1
         jsr     Pri_Index(pc,d1.w)
 
-        out_of_range.s .delete
+        out_of_range	jmp .delete
         jmp     (DisplaySprite).l
 .delete:
-        jmp     (DeleteObject).l
+        DeleteObject
+        rts
 ; ===========================================================================
 
 Pri_Index:
@@ -232,7 +233,8 @@ Pri_EndAct:     ; Routine $E
     if FixBugs
         addq.l  #4,sp
     endif
-        jmp     (DeleteObject).l
+        DeleteObject
+        rts
 
     .return:
         rts

@@ -8,7 +8,7 @@ CirclingPlatform:
 		move.b	obRoutine(a0),d0
 		move.w	Circ_Index(pc,d0.w),d1
 		jsr	Circ_Index(pc,d1.w)
-		out_of_range.w	DeleteObject,circ_origX(a0)
+		out_of_range DeleteObject,circ_origX(a0)	; delete if offscreen (returns from the routine if so)
 		bra.w	DisplaySprite
 ; ===========================================================================
 Circ_Index:	dc.w Circ_Main-Circ_Index	; 0

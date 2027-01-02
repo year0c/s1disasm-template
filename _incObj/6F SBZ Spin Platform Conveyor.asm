@@ -8,10 +8,12 @@
 SpinConvey:
 		moveq	#0,d0
 		move.b	obRoutine(a0),d0
-		move.w	SpinC_Index(pc,d0.w),d1
-		jsr	SpinC_Index(pc,d1.w)
+		lea	SpinC_Index(pc),a1			; table base (no index, so no range limit)
+		move.w	(a1,d0.w),d1				; read word offset for this routine
+		adda.w	d1,a1					; table base + offset = routine
+		jsr	(a1)
 
-		out_of_range.s	.outOfRange,spinc_baseX(a0)	; has platform gone out of range? if yes, branch
+		out_of_range	jmp .outOfRange,spinc_baseX(a0)	; has platform gone out of range? if yes, branch
 
 	.display:
 		jmp	(DisplaySprite).l			; display platform object
@@ -33,7 +35,8 @@ SpinConvey:
 		bclr	#0,(a2,d0.w)				; clear flag that this group had been loaded to allow reloading it
 
 	.delete:
-		jmp	(DeleteObject).l			; delete spawner or platform object
+		DeleteObject
+        rts
 
 ; ===========================================================================
 SpinC_Index:	dc.w SpinC_Main-SpinC_Index
@@ -139,7 +142,8 @@ SpinC_Main_Spawner:
 		; and double-delete bugs.
 		addq.l	#4,sp					; skip returning to "SpinConvey"
 	endif
-		jmp	(DeleteObject).l			; delete spawner object
+		DeleteObject
+        rts
 ; ---------------------------------------------------------------------------
 
 	.spawn:
@@ -198,7 +202,7 @@ SpinC_Solid:	; Routine 2
 		move.w	d2,d3					; set platform collision height (stood-on)
 		addq.w	#1,d3					; +1px while stood-on
 		move.w	(sp)+,d4				; restore previous X-position as input for SolidObject
-		bra.w	SolidObject				; make platform solid
+		jmp	(SolidObject).l				; make platform solid
 ; ---------------------------------------------------------------------------
 
 .spinning:

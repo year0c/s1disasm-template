@@ -139,14 +139,14 @@ Cat_Head:	; Routine 2
 		move.b	d0,obFrame(a0)				; set frame
 
 	.display:
-		out_of_range.w	Cat_Despawn			; has Caterkiller gone offscreen? if yes, branch
+		out_of_range	jmp Cat_Despawn			; has Caterkiller gone offscreen? if yes, branch
 		jmp	(DisplaySprite).l			; display head sprite
 ; ---------------------------------------------------------------------------
 
 ; Cat_ChkGone:
 Cat_Despawn:
-		respawn_entry.s	.delete
-		bclr	#7,(a2)
+		respawn_entry	jmp .delete
+		bclr	#7,(a2)					; clear respawn table entry, so object can be loaded again
 
 	.delete:
 		move.b	#$A,obRoutine(a0)			; goto Cat_Delete next (also used as flag in .chk_broken)
@@ -154,7 +154,8 @@ Cat_Despawn:
 ; ===========================================================================
 
 Cat_Delete:	; Routine $A
-		jmp	(DeleteObject).l			; delete Caterkiller head
+		DeleteObject
+        rts			; delete Caterkiller head
 
 ; ===========================================================================
 Cat_HeadIndex:	dc.w Cat_Undulate-Cat_HeadIndex	; 0
